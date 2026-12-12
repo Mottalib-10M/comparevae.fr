@@ -1,0 +1,5 @@
+captures : / → /fr/, déjà capturée : ignorée
+découpe : pages coupées au plafond : 01-accueil, 01-accueil-replis, 03-fr-vtc-electrique, 03-fr-vtc-electrique-replis, 04-fr-velo-electrique-ou-voiture-replis, 05-fr-velo-electrique-femme, 05-fr-velo-electrique-femme-replis, 06-fr-btwin-f900e-replis, 07-fr-velo-electrique-pliant-replis, 08-fr-velo-electrique-ou-voiture-4-Je-la-ga-replis, 09-fr-vtc-electrique-20-2500, 09-fr-vtc-electrique-20-2500-replis, 10-fr-velo-cargo-electrique-7000-replis
+découpe : 107 image(s), 0 vide(s) retirée(s)
+découpe : 3 lot(s) de testeur écrits (lot-testeur-K.txt : son cas + accueil + menu + 3 page(s), le reste en référence)
+captures : 22 écran(s) de départ dans /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/comparevae.fr/reports/test-naif-2026-12-12-tour07/captures · fr-FR Europe/Paris · erreurs JS : 0
