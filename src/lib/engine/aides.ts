@@ -3,7 +3,9 @@ import DATA from '../../data/aides.json';
 
 export type TypeVelo = 'vae' | 'cargo' | 'pliant' | 'occasion' | 'adapte';
 /** `paliers` : plafond qui dépend du prix ([prix TTC au plus, plafond], dans l'ordre), sinon `plafond`. */
-export interface Regle { pct: number; plafond: number; base: 'HT' | 'TTC' | 'forfait'; paliers?: Array<[number, number]> }
+export interface Regle { pct: number; plafond: number; base: 'HT' | 'TTC' | 'forfait'; paliers?: Array<[number, number]>;
+  /** Plafond de la tranche de revenus la moins aidée (encore éligible) : le montant va alors de lui à `plafond`. */
+  plancherTranche?: number }
 export interface Aide {
   id: string; n: number; nom: { fr: string; en: string }; zone: { fr: string; en: string };
   source: string; statut: 'en_vigueur' | 'suspendue' | 'terminee';
@@ -24,4 +26,12 @@ export function montantAide(a: Aide, type: TypeVelo, prixTTC: number): number | 
   if (r.base === 'forfait') return Math.min(plafond, Math.max(0, prixTTC));
   const base = r.base === 'HT' ? prixTTC / (1 + TVA) : prixTTC;
   return Math.min(plafond, Math.max(0, base) * r.pct / 100);
+}
+/** Montant pour la tranche de revenus la moins aidée encore éligible (null si l'aide n'a pas de tranches). */
+export function montantAideBas(a: Aide, type: TypeVelo, prixTTC: number): number | null {
+  const r = a.regles[type];
+  if (!r || r.plancherTranche === undefined || a.statut !== 'en_vigueur') return null;
+  if (r.base === 'forfait') return Math.min(r.plancherTranche, Math.max(0, prixTTC));
+  const base = r.base === 'HT' ? prixTTC / (1 + TVA) : prixTTC;
+  return Math.min(r.plancherTranche, Math.max(0, base) * r.pct / 100);
 }

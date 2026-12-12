@@ -34,7 +34,7 @@ export function coutVoiture(kmAn: number, cv: number, electrique: boolean): numb
 export const coutRecharge = (wh: number) => (wh / 1000) * R.electricite.prix_kwh;
 
 export interface Trajet { km: number; jours: number; semaines: number; prix: number; aide: number; fmd: number; cv: number; electrique: boolean; ans: number; entretien: number; wh: number; whKm: number }
-export interface BilanTrajet { kmAn: number; voiture: number; veloAn: number; achatAn: number; energie: number; fmd: number; economie: number; moisRetour: number | null }
+export interface BilanTrajet { kmAn: number; voiture: number; veloAn: number; achatAn: number; energie: number; fmd: number; economie: number; gainAn: number; net: number; moisRetour: number | null }
 /**
  * Bilan annuel d'un trajet domicile-travail fait en VAE à la place de la voiture. Voiture : barème kilométrique sur
  * les km du trajet. Vélo : prix moins l'aide, réparti sur `ans`, plus l'entretien que vous indiquez et l'électricité.
@@ -51,7 +51,7 @@ export function bilanTrajet(t: Trajet): BilanTrajet {
   const veloAn = achatAn + Math.max(0, t.entretien) + energie;
   const economie = voiture + fmd - veloAn;
   // Mois pour que l'économie d'usage (voiture + forfait − entretien − électricité) rembourse le prix net du vélo.
-  const gainMois = (voiture + fmd - Math.max(0, t.entretien) - energie) / 12;
-  const moisRetour = gainMois > 0 ? Math.ceil(net / gainMois) : null;
-  return { kmAn, voiture, veloAn, achatAn, energie, fmd, economie, moisRetour };
+  const gainAn = voiture + fmd - Math.max(0, t.entretien) - energie;
+  const moisRetour = gainAn > 0 ? Math.ceil(net / (gainAn / 12)) : null;
+  return { kmAn, voiture, veloAn, achatAn, energie, fmd, economie, gainAn, net, moisRetour };
 }

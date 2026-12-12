@@ -23,6 +23,8 @@ export interface Velo {
   note: { fr: string; en: string };
   /** Précision affichée sous la photo (version photographiée, format). */
   carte?: { fr: string; en: string };
+  /** La photo montre un cadre bas (page cadre bas : seules ces photos y sont montrées). */
+  photoCadreBas?: boolean;
   photo: Photo;
 }
 export const VELOS = (DATA.velos as unknown as Velo[]).slice().sort((a, b) => a.n - b.n);

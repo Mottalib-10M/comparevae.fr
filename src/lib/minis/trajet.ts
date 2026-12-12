@@ -1,5 +1,7 @@
 import { bilanTrajet, whKm, R } from '../engine';
 import { T, eur, num, EX, vers, type L } from './_kit';
+import { formatEcart } from '../format';
+const formatEcartL = (x: number, l: L) => formatEcart(Math.round(x), 0, true, l);
 import type { MiniSpec } from '../mini-types';
 /** Coût d'un trajet domicile-travail en VAE contre la voiture (barème kilométrique, forfait mobilités durables). */
 export default (l: L): MiniSpec => ({
@@ -23,18 +25,19 @@ export default (l: L): MiniSpec => ({
   run: (v) => {
     const b = bilanTrajet({ km: v.km, jours: v.jours, semaines: v.semaines, prix: v.prix, aide: v.aide, fmd: v.fmd, cv: v.cv, electrique: v.carbu === 2, ans: v.ans, entretien: v.entretien, wh: EX.wh, whKm: whKm(2) });
     if (b.kmAn <= 0) return { head: [T(l, 'Économie par an', 'Saving per year'), T(l, 'distance à indiquer', 'distance needed')], rows: [], vide: true };
-    const gagne = b.economie >= 0;
+    const gagne = b.gainAn > 0;
     return {
-      head: [gagne ? (b.moisRetour !== null ? T(l, `Économie par an avec le vélo, remboursé en ${b.moisRetour} mois`, `Yearly saving with the bike, paid back in ${b.moisRetour} month${b.moisRetour > 1 ? 's' : ''}`) : T(l, 'Économie par an avec le vélo', 'Yearly saving with the bike')) : T(l, 'Surcoût par an avec le vélo', 'Extra cost per year with the bike'), eur(Math.abs(b.economie), l)],
+      head: [gagne ? (b.moisRetour !== null ? T(l, `Gagné chaque année sur la voiture : le vélo est payé en ${b.moisRetour} mois`, `Saved each year on the car: the bike pays for itself in ${b.moisRetour} month${b.moisRetour > 1 ? 's' : ''}`) : T(l, 'Gagné chaque année sur la voiture', 'Saved each year on the car')) : T(l, 'Le vélo coûte plus que la voiture chaque année', 'The bike costs more than the car each year'), eur(Math.abs(b.gainAn), l)],
       rows: [
-        [T(l, `Voiture sur ${num(b.kmAn, l)} km par an (barème kilométrique)`, `Car over ${num(b.kmAn, l)} km a year (mileage scale)`), eur(b.voiture, l)],
-        [T(l, `Vélo par an : achat réparti sur ${v.ans} ans, entretien, électricité`, `Bike per year: purchase spread over ${v.ans} years, upkeep, electricity`), eur(b.veloAn, l)],
-        ...(b.fmd > 0 ? [[T(l, 'Forfait mobilités durables reçu', 'Sustainable mobility allowance received'), eur(b.fmd, l)] as [string, string]] : []),
+        [T(l, `Voiture sur ${num(b.kmAn, l)} km par an (moyenne officielle des impôts)`, `Car over ${num(b.kmAn, l)} km a year (official tax average)`), eur(b.voiture, l)],
+        [T(l, 'Vélo : entretien et électricité par an', 'Bike: upkeep and electricity per year'), eur(b.voiture + b.fmd - b.gainAn, l)],
+        [T(l, `Bilan sur ${v.ans} ans, achat du vélo compris`, `Balance over ${v.ans} years, bike purchase included`), formatEcartL(b.gainAn * v.ans - b.net, l)],
       ],
       details: [
+        ...(b.fmd > 0 ? [[T(l, 'Forfait mobilités durables reçu, par an (compté dans le gain)', 'Sustainable mobility allowance received per year (counted in the saving)'), eur(b.fmd, l)] as [string, string]] : []),
         [T(l, 'Électricité du vélo par an', 'Bike electricity per year'), eur(b.energie, l, 2)],
-        [T(l, 'Prix du vélo moins l’aide, par an', 'Bike price minus grant, per year'), eur(b.achatAn, l)],
-        [T(l, 'Vélo remboursé en (prix moins l’aide ÷ ce que la voiture coûte de plus chaque mois)', 'Bike paid back in (price minus grant ÷ what the car costs more each month)'), b.moisRetour === null ? T(l, 'jamais à ce rythme', 'never at this rate') : T(l, `${b.moisRetour} mois`, `${b.moisRetour} month${b.moisRetour > 1 ? 's' : ''}`)],
+        [T(l, 'Prix du vélo moins l’aide', 'Bike price minus grant'), eur(b.net, l)],
+        [T(l, 'Vélo payé en (prix moins l’aide ÷ gain de chaque mois)', 'Bike paid for in (price minus grant ÷ monthly saving)'), b.moisRetour === null ? T(l, 'jamais à ce rythme', 'never at this rate') : T(l, `${b.moisRetour} mois`, `${b.moisRetour} month${b.moisRetour > 1 ? 's' : ''}`)],
       ],
       note: T(l, 'Coût de la voiture : la moyenne officielle utilisée par les impôts (barème kilométrique), qui compte carburant, entretien, assurance et usure. Si vous gardez la voiture, une partie de ces frais reste. Parking et péage ne sont pas comptés.', 'The French tax mileage scale covers the car’s depreciation, servicing, insurance and fuel: it is an average cost, not your bill. Parking and tolls are not included.'),
       sources: T(l, `Barème kilométrique 2026 (economie.gouv.fr) ; électricité à ${num(R.electricite.prix_kwh, l, 4)} € le kWh (Tarif Bleu EDF, option Base, 1er août 2026) ; forfait mobilités durables plafonné à ${num(R.fmd.plafond_annuel, l)} € (Service-Public).`, `2026 mileage scale (economie.gouv.fr); electricity at €${num(R.electricite.prix_kwh, l, 4)} per kWh (EDF Tarif Bleu, Base option, 1 August 2026); sustainable mobility allowance capped at €${num(R.fmd.plafond_annuel, l)} (Service-Public).`),

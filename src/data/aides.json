@@ -104,17 +104,20 @@
     "vae": {
      "pct": 50,
      "plafond": 400,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 100
     },
     "pliant": {
      "pct": 50,
      "plafond": 400,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 100
     },
     "occasion": {
      "pct": 50,
      "plafond": 400,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 100
     },
     "cargo": {
      "pct": 50,
@@ -125,12 +128,14 @@
        2500,
        700
       ]
-     ]
+     ],
+     "plancherTranche": 100
     },
     "adapte": {
      "pct": 50,
      "plafond": 1500,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 400
     }
    },
    "revenu": {
@@ -159,27 +164,32 @@
     "vae": {
      "pct": 100,
      "plafond": 250,
-     "base": "forfait"
+     "base": "forfait",
+     "plancherTranche": 100
     },
     "pliant": {
      "pct": 100,
      "plafond": 250,
-     "base": "forfait"
+     "base": "forfait",
+     "plancherTranche": 100
     },
     "occasion": {
      "pct": 100,
      "plafond": 250,
-     "base": "forfait"
+     "base": "forfait",
+     "plancherTranche": 100
     },
     "cargo": {
      "pct": 100,
      "plafond": 350,
-     "base": "forfait"
+     "base": "forfait",
+     "plancherTranche": 100
     },
     "adapte": {
      "pct": 100,
      "plafond": 350,
-     "base": "forfait"
+     "base": "forfait",
+     "plancherTranche": 100
     }
    },
    "revenu": {
@@ -208,22 +218,26 @@
     "vae": {
      "pct": 40,
      "plafond": 250,
-     "base": "HT"
+     "base": "HT",
+     "plancherTranche": 200
     },
     "occasion": {
      "pct": 40,
      "plafond": 250,
-     "base": "HT"
+     "base": "HT",
+     "plancherTranche": 200
     },
     "cargo": {
      "pct": 40,
      "plafond": 600,
-     "base": "HT"
+     "base": "HT",
+     "plancherTranche": 500
     },
     "adapte": {
      "pct": 40,
      "plafond": 600,
-     "base": "HT"
+     "base": "HT",
+     "plancherTranche": 500
     }
    },
    "revenu": {
@@ -239,8 +253,8 @@
    "id": "marseille",
    "n": 6,
    "nom": {
-    "fr": "Métropole Aix-Marseille-Provence (ZFE de Marseille)",
-    "en": "Aix-Marseille-Provence Metropolis (Marseille low-emission zone)"
+    "fr": "Aix-Marseille-Provence (ZFE de Marseille)",
+    "en": "Aix-Marseille-Provence (Marseille low-emission zone)"
    },
    "zone": {
     "fr": "Habiter la Métropole et vivre, travailler ou étudier dans la ZFE de Marseille",
@@ -293,17 +307,20 @@
     "vae": {
      "pct": 90,
      "plafond": 800,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 150
     },
     "occasion": {
      "pct": 90,
      "plafond": 800,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 150
     },
     "cargo": {
      "pct": 90,
      "plafond": 1500,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 300
     }
    },
    "revenu": {
@@ -332,7 +349,8 @@
     "vae": {
      "pct": 100,
      "plafond": 500,
-     "base": "forfait"
+     "base": "forfait",
+     "plancherTranche": 300
     },
     "cargo": {
      "pct": 100,
@@ -392,27 +410,32 @@
     "vae": {
      "pct": 50,
      "plafond": 500,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 300
     },
     "pliant": {
      "pct": 50,
      "plafond": 500,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 300
     },
     "occasion": {
      "pct": 50,
      "plafond": 500,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 300
     },
     "cargo": {
      "pct": 50,
      "plafond": 1000,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 600
     },
     "adapte": {
      "pct": 50,
      "plafond": 1500,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 800
     }
    },
    "revenu": {
@@ -428,8 +451,8 @@
    "id": "toulon",
    "n": 11,
    "nom": {
-    "fr": "Métropole Toulon Provence Méditerranée",
-    "en": "Toulon Provence Méditerranée Metropolis"
+    "fr": "Toulon Provence Méditerranée",
+    "en": "Toulon Provence Méditerranée"
    },
    "zone": {
     "fr": "Les communes de la Métropole TPM",
@@ -441,22 +464,26 @@
     "vae": {
      "pct": 40,
      "plafond": 300,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 100
     },
     "occasion": {
      "pct": 40,
      "plafond": 300,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 100
     },
     "cargo": {
      "pct": 40,
      "plafond": 1000,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 100
     },
     "adapte": {
      "pct": 40,
      "plafond": 1000,
-     "base": "TTC"
+     "base": "TTC",
+     "plancherTranche": 100
     }
    },
    "revenu": {
@@ -529,8 +556,8 @@
    "id": "occitanie",
    "n": 14,
    "nom": {
-    "fr": "Région Occitanie (éco-chèque mobilité)",
-    "en": "Occitanie Region (mobility eco-cheque)"
+    "fr": "Région Occitanie",
+    "en": "Occitanie Region"
    },
    "zone": {
     "fr": "Toute la région Occitanie",

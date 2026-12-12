@@ -1,4 +1,4 @@
-import { AIDES, aideN, montantAide, R, P, type TypeVelo } from '../engine';
+import { AIDES, aideN, montantAide, montantAideBas, R, P, type TypeVelo } from '../engine';
 import { T, eur, EX, vers, dateL, type L } from './_kit';
 import type { MiniSpec, MiniOut } from '../mini-types';
 /** Aide locale à l'achat : montant selon la collectivité, le type de vélo et son prix (aides.json). */
@@ -18,16 +18,17 @@ export default (l: L): MiniSpec => ({
     const a = aideN(v.aide);
     if (!a) return { head: [T(l, 'Aide', 'Grant'), T(l, 'collectivité à choisir', 'choose a local authority')], rows: [], vide: true };
     const t = TYPES[Math.max(0, Math.min(TYPES.length - 1, v.type - 1))][0];
-    const m = montantAide(a, t, v.prix), r = a.regles[t];
+    const m = montantAide(a, t, v.prix), r = a.regles[t], bas = montantAideBas(a, t, v.prix);
     const src = `${P.sources[a.source].label[l]} (${T(l, 'lu le', 'read on')} ${dateL(P.retrieved_at, l)})`;
     if (m === null || !r) return { head: [a.nom[l], T(l, 'pas d’aide pour ce type de vélo', 'no grant for this type of bike')], reponse: T(l, 'Pas d’aide pour ce vélo', 'No grant for this bike'), ton: 'defavorable',
       rows: [[T(l, 'Conditions', 'Conditions'), a.conditions[l]]], ensuite: { texte: T(l, 'Il n’existe plus d’aide de l’État depuis le 14 février 2025 : seules les collectivités en versent.', 'There has been no national grant since 14 February 2025: only local authorities pay one.'), lien: vers(l, 'prime-velo-electrique', 'Toutes les aides relevées', 'All the grants we checked') }, sources: src };
     return {
-      head: [a.revenu ? T(l, `${a.nom[l]} : au mieux, selon vos revenus`, `${a.nom[l]}: at best, depending on income`) : a.nom[l], eur(m, l)],
-      rows: [[T(l, 'Prix restant à payer', 'Price left to pay'), eur(Math.max(0, v.prix - m), l)], [T(l, 'Règle', 'Rule'), r.base === 'forfait' ? T(l, `forfait, ${eur(r.plafond, l)} au plus, jamais plus que le prix du vélo`, `flat amount, up to ${eur(r.plafond, l)}, never more than the bike’s price`) : T(l, `${r.pct} % du prix ${r.base === 'HT' ? 'hors taxes' : 'payé'}, ${eur(r.plafond, l)} au plus`, `${r.pct}% of the price ${r.base === 'HT' ? 'before VAT' : 'paid'}, up to ${eur(r.plafond, l)}`)]],
+      head: [a.revenu ? T(l, `${a.nom[l]} : selon vos revenus`, `${a.nom[l]}: depending on income`) : a.nom[l], bas !== null && bas < m ? T(l, `${eur(bas, l)} à ${eur(m, l)}`, `${eur(bas, l)} to ${eur(m, l)}`) : eur(m, l)],
+      rows: [[bas !== null && bas < m ? T(l, 'Prix restant à payer, aide la plus haute', 'Price left to pay, highest grant') : T(l, 'Prix restant à payer', 'Price left to pay'), eur(Math.max(0, v.prix - m), l)], [T(l, 'Règle', 'Rule'), r.base === 'forfait' ? T(l, `forfait, ${eur(r.plafond, l)} au plus, jamais plus que le prix du vélo`, `flat amount, up to ${eur(r.plafond, l)}, never more than the bike’s price`) : T(l, `${r.pct} % du prix ${r.base === 'HT' ? 'hors taxes' : 'payé'}, ${eur(r.plafond, l)} au plus`, `${r.pct}% of the price ${r.base === 'HT' ? 'before VAT' : 'paid'}, up to ${eur(r.plafond, l)}`)]],
       alert: a.revenu ? a.revenu[l] : undefined,
       details: [[T(l, 'Conditions', 'Conditions'), a.conditions[l]], [T(l, 'Aide de l’État', 'National grant'), T(l, `supprimée le ${dateL(R.bonus_etat_fin, l)}`, `ended on ${dateL(R.bonus_etat_fin, l)}`)]],
-      note: T(l, `Le montant affiché est le plus favorable du barème : vérifiez votre tranche sur votre avis d’impôt (revenu fiscal de référence ÷ nombre de parts, 1 part si vous vivez seul). Salarié ? Votre employeur peut aussi verser jusqu’à ${eur(R.fmd.plafond_annuel, l)} par an de forfait mobilités durables : demandez-le aux ressources humaines.`, `The amount shown is the most favourable in the scale: check your band on your tax notice (reference tax income ÷ number of shares, 1 share if you live alone). Employed? Your employer may also pay up to ${eur(R.fmd.plafond_annuel, l)} a year as a sustainable mobility allowance: ask HR.`),
+      ensuite: { texte: T(l, `Faites la demande auprès de ${a.nom.fr}, facture à votre nom, en suivant son règlement (délai, pièces).`, `Apply to ${a.nom.en} with the invoice in your name, following its rules (deadline, documents).`), lien: [T(l, 'La page officielle de l’aide →', 'The grant’s official page →'), P.sources[a.source].url] },
+      note: T(l, `Votre tranche se lit sur votre avis d’impôt (revenu fiscal de référence ÷ nombre de parts, 1 part si vous vivez seul). Salarié ? Votre employeur peut aussi verser jusqu’à ${eur(R.fmd.plafond_annuel, l)} par an de forfait mobilités durables : demandez-le aux ressources humaines.`, `Your band is on your tax notice (reference tax income ÷ number of shares, 1 share if you live alone). Employed? Your employer may also pay up to ${eur(R.fmd.plafond_annuel, l)} a year as a sustainable mobility allowance: ask HR.`),
       sources: src,
     };
   },

@@ -72,7 +72,8 @@
    "note": {
     "fr": "Moustache est une marque française, installée dans les Vosges, et le Game est son VTT électrique tout suspendu. Le 160 désigne la version à grand débattement, pour les descentes engagées ; la famille commence avec le Game 150, plus sage. Depuis la génération actuelle, la batterie ne sort plus par une découpe du tube diagonal : la marque décrit un cadre « no-cut », batterie retirée par une trappe devant le moteur, ce qui rigidifie le cadre. Son moteur Bosch CX de 120 Nm est le plus coupleux de nos fiches. Le prix de la version d’entrée 160.7 tient avec la batterie de 600 Wh ; la même avec 750 Wh coûte un peu plus cher. Au-delà de 5 000 €, l’essai et le réseau de revendeurs comptent autant que la fiche.",
     "en": "Moustache is a French brand based in the Vosges, and the Game is its full-suspension electric mountain bike. The 160 is the long-travel version, built for demanding descents; the family starts with the tamer Game 150. In the current generation the battery no longer comes out through a cut in the down tube: the brand describes a “no-cut” frame, with the battery removed through a hatch in front of the motor, which stiffens the frame. The 120 Nm Bosch CX motor is the strongest on our sheets. The entry 160.7 price is for the 600 Wh battery; the same bike with 750 Wh costs a little more. Above €5,000, a test ride and the dealer network matter as much as the sheet."
-   }
+   },
+   "photoCadreBas": false
   },
   {
    "id": "specialized-turbo-levo",
@@ -120,7 +121,8 @@
    "note": {
     "fr": "Le Turbo Levo est le VTT électrique tout suspendu de Specialized, et le Levo 4 sa quatrième génération. La version Alloy, à cadre aluminium, ouvre la gamme ; la photo montre la version S-Works en carbone, même géométrie et même moteur, présentée en salon. Specialized développe son propre moteur, annoncé à 105 Nm, et une batterie de 840 Wh, la plus grosse de nos fiches, qu’une batterie d’appoint de 280 Wh peut prolonger. La marque n’annonce pas d’autonomie en kilomètres, seulement en heures de sortie : notre estimation est donc la seule en kilomètres. Le cadre permet de régler la géométrie (angle de direction, hauteur du boîtier, longueur des bases), ce qui en fait un vélo à ajuster selon le terrain plus qu’un vélo de balade.",
     "en": "The Turbo Levo is Specialized’s full-suspension electric mountain bike, and the Levo 4 its fourth generation. The Alloy version, with an aluminium frame, opens the range; the photo shows the carbon S-Works version, with the same geometry and motor, displayed at a show. Specialized develops its own motor, rated at 105 Nm, and an 840 Wh battery, the largest on our sheets, which a 280 Wh range extender can stretch. The brand quotes range in hours of riding, not kilometres, so our estimate is the only figure in kilometres. The frame lets you adjust geometry (head angle, bottom bracket height, chainstay length), which makes it a bike to tune to the terrain rather than a leisure bike. Like every bike on this site within 250 W and 25 km/h, it needs no registration in France."
-   }
+   },
+   "photoCadreBas": false
   },
   {
    "id": "cube-ams-hybrid-one44",
@@ -168,7 +170,8 @@
    "note": {
     "fr": "Le Cube AMS Hybrid ONE44 appartient à la famille des VTT électriques légers : moteur Bosch SX de 60 Nm au lieu des 85 à 120 Nm d’un e-VTT classique, batterie de 400 Wh fixée dans le cadre, et 18,1 kg annoncés par la marque, le poids le plus bas de nos fiches. L’idée est d’avoir un vélo qui se pilote presque comme un VTT sans moteur, quitte à garder moins de réserve : avec notre règle, 400 Wh donnent nettement moins de kilomètres qu’un Levo ou un Game. Cube propose une batterie d’appoint de 250 Wh pour les longues sorties. La photo, prise en 2024, montre une version haut de gamme C:68X de la même plateforme ONE44 ; la version d’entrée C:62 garde le même cadre en carbone et le même moteur.",
     "en": "The Cube AMS Hybrid ONE44 belongs to the light e-MTB family: a 60 Nm Bosch SX motor instead of the 85 to 120 Nm of a classic e-MTB, a 400 Wh battery fixed in the frame, and 18.1 kg claimed by the brand, the lowest weight on our sheets. The idea is a bike that rides almost like an unpowered mountain bike, at the cost of less reserve: under our rule, 400 Wh gives clearly fewer kilometres than a Levo or a Game. Cube offers a 250 Wh range extender for long rides. The photo, taken in 2024, shows a high-end C:68X version of the same ONE44 platform; the entry C:62 version keeps the same carbon frame and motor. Within 250 W and 25 km/h, it is a bicycle in French law, with no registration."
-   }
+   },
+   "photoCadreBas": false
   },
   {
    "id": "specialized-turbo-tero",
@@ -224,7 +227,8 @@
    "carte": {
     "fr": "La photo montre le cadre droit ; la version à cadre bas (Step-Through) existe au même prix.",
     "en": "The photo shows the straight frame; the low step-through version costs the same."
-   }
+   },
+   "photoCadreBas": false
   },
   {
    "id": "uto-pro20",
@@ -280,7 +284,8 @@
    "carte": {
     "fr": "Pliant à petites roues de 20 pouces, pour adulte.",
     "en": "Folding bike with small 20-inch wheels, for adults."
-   }
+   },
+   "photoCadreBas": true
   },
   {
    "id": "tern-gsd",
@@ -331,7 +336,8 @@
    "note": {
     "fr": "Le Tern GSD est un vélo cargo rallongé, ou longtail, compact : à peine plus long qu’un vélo ordinaire, il porte deux enfants ou de grosses sacoches à l’arrière. La version S10 de la photo appartient à la troisième génération, au cadre redessiné et plus rigide d’après Tern, avec un ABS Bosch, rare sur un vélo. Son moteur Bosch Cargo Line de 85 Nm est réglé pour les démarrages chargés. La batterie de 545 Wh peut être doublée pour atteindre 1 090 Wh, et la marque annonce alors 90 à 196 km. À 37,32 kg à vide, c’est le vélo le plus lourd de nos fiches. Le prix public de 6 850 € était remisé sur la boutique de la marque le jour de notre lecture ; la version P10, moins équipée, commence à 5 800 €.",
     "en": "The Tern GSD is a compact longtail cargo bike: barely longer than an ordinary bike, it carries two children or big panniers at the back. The S10 version in the photo belongs to the third generation, with a frame Tern describes as redesigned and stiffer, and Bosch ABS, rare on a bicycle. Its 85 Nm Bosch Cargo Line motor is tuned for loaded starts. The 545 Wh battery can be doubled to 1,090 Wh, for which the brand quotes 90 to 196 km. At 37.32 kg empty, it is the heaviest bike on our sheets. The €6,850 list price was discounted on the brand’s own shop on the day we read it; the less equipped P10 version starts at €5,800."
-   }
+   },
+   "photoCadreBas": false
   }
  ]
 }

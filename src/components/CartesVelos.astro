@@ -13,7 +13,7 @@ const vs = ids.map(velo);
   <ul class="grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
     {vs.map((v) => { const href = ROUTES.some((r) => r.id === v.id) ? route(v.id, lang) : undefined; return (
       <li class="carte-velo">
-        <figure class="m-0"><img src={v.photo.fichier} width={v.photo.largeur} height={v.photo.hauteur} alt={v.photo.alt[lang]} loading="lazy" /></figure>
+        <figure class="m-0"><img src={v.photo.fichier} width={v.photo.largeur} height={v.photo.hauteur} alt={v.photo.alt[lang]} loading="eager" decoding="async" /></figure>
         <div class="flex flex-1 flex-col p-3">
           {href ? <a href={href} class="text-base font-semibold text-navy-900 underline decoration-bleu decoration-2 underline-offset-2">{v.marque} {v.modele}</a> : <span class="text-base font-semibold text-navy-900">{v.marque} {v.modele}</span>}
           <p class="mt-1 text-sm text-navy-800">{fr ? 'Dès' : 'From'} {formatMoney(v.prix, 0, lang)} · {fr ? 'batterie' : 'battery'} {formatNumber(v.wh, 0, lang)} Wh · ≈ {formatNumber(autonomie(v.wh, 2), 0, lang)} km {fr ? 'par charge' : 'per charge'}{v.poidsKg ? ` · ${formatNumber(v.poidsKg, v.poidsKg % 1 ? 1 : 0, lang)} kg` : ''}</p>
