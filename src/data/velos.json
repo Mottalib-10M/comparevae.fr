@@ -228,7 +228,11 @@
     "fr": "La photo montre le cadre droit ; la version à cadre bas (Step-Through) existe au même prix.",
     "en": "The photo shows the straight frame; the low step-through version costs the same."
    },
-   "photoCadreBas": false
+   "photoCadreBas": false,
+   "cadreBasPrix": {
+    "fr": "version à cadre bas (Step-Through) au même prix que le cadre droit",
+    "en": "step-through version at the same price as the straight frame"
+   }
   },
   {
    "id": "uto-pro20",
@@ -285,7 +289,11 @@
     "fr": "Pliant à petites roues de 20 pouces, pour adulte.",
     "en": "Folding bike with small 20-inch wheels, for adults."
    },
-   "photoCadreBas": true
+   "photoCadreBas": true,
+   "cadreBasPrix": {
+    "fr": "cadre ouvert d’origine, un seul prix",
+    "en": "open frame as standard, one price"
+   }
   },
   {
    "id": "tern-gsd",

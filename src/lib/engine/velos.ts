@@ -25,6 +25,8 @@ export interface Velo {
   carte?: { fr: string; en: string };
   /** La photo montre un cadre bas (page cadre bas : seules ces photos y sont montrées). */
   photoCadreBas?: boolean;
+  /** Ce que vaut le prix affiché pour la version à cadre bas (relevé chez la marque). */
+  cadreBasPrix?: { fr: string; en: string };
   photo: Photo;
 }
 export const VELOS = (DATA.velos as unknown as Velo[]).slice().sort((a, b) => a.n - b.n);

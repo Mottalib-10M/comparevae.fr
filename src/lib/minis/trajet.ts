@@ -1,7 +1,5 @@
 import { bilanTrajet, whKm, R } from '../engine';
 import { T, eur, num, EX, vers, type L } from './_kit';
-import { formatEcart } from '../format';
-const formatEcartL = (x: number, l: L) => formatEcart(Math.round(x), 0, true, l);
 import type { MiniSpec } from '../mini-types';
 /** Coût d'un trajet domicile-travail en VAE contre la voiture (barème kilométrique, forfait mobilités durables). */
 export default (l: L): MiniSpec => ({
@@ -27,11 +25,11 @@ export default (l: L): MiniSpec => ({
     if (b.kmAn <= 0) return { head: [T(l, 'Économie par an', 'Saving per year'), T(l, 'distance à indiquer', 'distance needed')], rows: [], vide: true };
     const gagne = b.gainAn > 0;
     return {
-      head: [gagne ? (b.moisRetour !== null ? T(l, `Gagné chaque année sur la voiture : le vélo est payé en ${b.moisRetour} mois`, `Saved each year on the car: the bike pays for itself in ${b.moisRetour} month${b.moisRetour > 1 ? 's' : ''}`) : T(l, 'Gagné chaque année sur la voiture', 'Saved each year on the car')) : T(l, 'Le vélo coûte plus que la voiture chaque année', 'The bike costs more than the car each year'), eur(Math.abs(b.gainAn), l)],
+      head: [gagne ? (b.moisRetour !== null ? T(l, `Économisé chaque année si le vélo remplace la voiture : vélo payé en ${b.moisRetour} mois`, `Saved each year if the bike replaces the car: bike paid for in ${b.moisRetour} month${b.moisRetour > 1 ? 's' : ''}`) : T(l, 'Économisé chaque année si le vélo remplace la voiture', 'Saved each year if the bike replaces the car')) : T(l, 'Le vélo coûte plus que la voiture chaque année', 'The bike costs more than the car each year'), eur(Math.abs(b.gainAn), l)],
       rows: [
-        [T(l, `Voiture sur ${num(b.kmAn, l)} km par an (moyenne officielle des impôts)`, `Car over ${num(b.kmAn, l)} km a year (official tax average)`), eur(b.voiture, l)],
+        [T(l, `Ce que coûte la voiture sur ${num(b.kmAn, l)} km par an (essence, entretien, assurance, usure)`, `What the car costs over ${num(b.kmAn, l)} km a year (fuel, servicing, insurance, wear)`), eur(b.voiture, l)],
         [T(l, 'Vélo : entretien et électricité par an', 'Bike: upkeep and electricity per year'), eur(b.voiture + b.fmd - b.gainAn, l)],
-        [T(l, `Bilan sur ${v.ans} ans, achat du vélo compris`, `Balance over ${v.ans} years, bike purchase included`), formatEcartL(b.gainAn * v.ans - b.net, l)],
+        b.gainAn * v.ans - b.net >= 0 ? [T(l, `Économisé sur ${v.ans} ans, achat du vélo déduit`, `Saved over ${v.ans} years, bike purchase deducted`), eur(b.gainAn * v.ans - b.net, l)] : [T(l, `Perdu sur ${v.ans} ans, achat du vélo compris`, `Lost over ${v.ans} years, bike purchase included`), eur(b.net - b.gainAn * v.ans, l)],
       ],
       details: [
         ...(b.fmd > 0 ? [[T(l, 'Forfait mobilités durables reçu, par an (compté dans le gain)', 'Sustainable mobility allowance received per year (counted in the saving)'), eur(b.fmd, l)] as [string, string]] : []),
