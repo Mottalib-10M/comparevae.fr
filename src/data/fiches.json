@@ -280,5 +280,334 @@
     }
    ]
   }
+ },
+ "btwin-f900e": {
+  "related": [
+   "velo-cargo-electrique",
+   "tern-gsd",
+   "o2feel-equo"
+  ],
+  "fr": {
+   "title": "Btwin F900E : vélo cargo biporteur Decathlon, prix et avis",
+   "description": "Btwin F900E, vélo cargo électrique biporteur de Decathlon, deux enfants : moteur Brose de 90 Nm, batterie de 630 Wh, 66 kg, prix public et autonomie en France.",
+   "h1": "Btwin F900E : la fiche du vélo cargo biporteur",
+   "intro": "Le F900E est le biporteur de Decathlon, une caisse à l’avant pour deux enfants. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "faqs": [
+    {
+     "q": "Quel est le prix du Btwin F900E famille ?",
+     "a": "Decathlon affichait la version famille, avec capote, à 4 999,99 € sur sa page française le 12 décembre 2026. La version Box, sans capote, était à 4 299,99 €. Plusieurs collectivités versent une aide plus forte pour un vélo cargo que pour un vélo classique : voyez l’outil de la page des aides."
+    },
+    {
+     "q": "Combien d’enfants peut-on transporter dans le F900E ?",
+     "a": "La caisse avant est équipée d’une banquette et de ceintures pour deux enfants dans la version famille. Le poids total autorisé et l’âge minimal sont indiqués par Decathlon sur la fiche du produit et dans la notice : lisez-les avant le premier trajet, et prévoyez un casque, obligatoire pour les enfants passagers de moins de 12 ans."
+    },
+    {
+     "q": "Où garer un vélo cargo de 66 kg ?",
+     "a": "Au rez-de-chaussée : local à vélos, garage, cour. Avec 66 kg et la longueur d’un biporteur, il ne monte pas dans un escalier ni dans un ascenseur ordinaire. C’est le premier point à vérifier avant l’achat, avant même le budget, car un cargo qu’on ne peut pas ranger finit dehors."
+    }
+   ]
+  },
+  "en": {
+   "title": "Btwin F900E: Decathlon Front-Box Cargo E-Bike in France",
+   "description": "Btwin F900E, Decathlon’s electric front-box cargo bike in France for two children: 90 Nm Brose motor, 630 Wh battery, 66 kg, list price and recalculated range.",
+   "h1": "Btwin F900E: the front-box cargo bike sheet",
+   "intro": "The F900E is Decathlon’s front-box cargo bike, with a box at the front for two children. Enter your ride: the tool shows how many days a charge lasts.",
+   "faqs": [
+    {
+     "q": "What does the Btwin F900E family cost?",
+     "a": "Decathlon listed the family version, with canopy, at €4,999.99 on its French page on 12 December 2026. The Box version, without a canopy, was €4,299.99. Several local authorities pay a higher grant for a cargo bike than for a regular bike: see the tool on the grants page."
+    },
+    {
+     "q": "How many children can ride in the F900E?",
+     "a": "The front box has a bench and belts for two children in the family version. The maximum total weight and minimum age are given by Decathlon on the product page and in the manual: read them before the first ride, and bring a helmet, compulsory in France for child passengers under 12."
+    },
+    {
+     "q": "Where do you park a 66 kg cargo bike?",
+     "a": "On the ground floor: bike room, garage, courtyard. At 66 kg and the length of a front-box bike, it will not go up stairs or into an ordinary lift. That is the first thing to check before buying, even before the budget, because a cargo bike you cannot store ends up outside."
+    }
+   ]
+  }
+ },
+ "o2feel-equo": {
+  "related": [
+   "velo-cargo-electrique",
+   "btwin-f900e",
+   "tern-gsd"
+  ],
+  "fr": {
+   "title": "O2feel Equo 5 : vélo cargo longtail français, prix 2026",
+   "description": "O2feel Equo 5 Adventure, vélo cargo électrique longtail de la marque française : moteur Shimano EP6 Cargo, batterie de 540 ou 835 Wh, prix public et autonomie.",
+   "h1": "O2feel Equo 5 Adventure : la fiche du cargo rallongé",
+   "intro": "L’Equo 5 Adventure est le vélo cargo rallongé d’O2feel : les enfants voyagent à l’arrière. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "faqs": [
+    {
+     "q": "Quel est le prix de l’O2feel Equo 5 Adventure ?",
+     "a": "O2feel l’affichait à 4 399 € sur sa page le 12 décembre 2026. La batterie existe en deux tailles, 540 et 835 Wh ; le prix affiché correspond à la configuration de départ. Une aide locale pour vélo cargo peut en réduire le coût : l’outil de la page des aides en calcule le montant."
+    },
+    {
+     "q": "Combien pèse l’O2feel Equo ?",
+     "a": "O2feel ne publie pas le poids de l’Equo 5 Adventure sur sa page, ni le couple de son moteur Shimano EP6 Cargo. Nous laissons ces cases vides plutôt que de reprendre un chiffre de revendeur. Demandez-le en magasin, surtout si le vélo doit être rangé en étage ou porté sur une marche."
+    },
+    {
+     "q": "Pourquoi ne pas reprendre les 230 km annoncés ?",
+     "a": "O2feel annonce « jusqu’à 230 km » sans dire avec quelle batterie ni dans quelles conditions ; c’est très au-dessus de ce que donnent les autres marques pour la même capacité. Nous appliquons à l’Equo notre règle commune, la même pour tous les vélos, ce qui donne une estimation plus prudente et comparable."
+    }
+   ]
+  },
+  "en": {
+   "title": "O2feel Equo 5: French Longtail Cargo E-Bike, Price 2026",
+   "description": "O2feel Equo 5 Adventure, the French brand’s electric longtail cargo bike: Shimano EP6 Cargo motor, 540 or 835 Wh battery, list price and range in France.",
+   "h1": "O2feel Equo 5 Adventure: the longtail cargo bike sheet",
+   "intro": "The Equo 5 Adventure is O2feel’s longtail cargo bike: children ride on the back. Enter your ride: the tool shows how many days a charge lasts.",
+   "faqs": [
+    {
+     "q": "What does the O2feel Equo 5 Adventure cost?",
+     "a": "O2feel listed it at €4,399 on its page on 12 December 2026. The battery comes in two sizes, 540 and 835 Wh; the listed price is for the starting configuration. A local cargo bike grant can lower the cost: the tool on the grants page works out the amount."
+    },
+    {
+     "q": "How much does the O2feel Equo weigh?",
+     "a": "O2feel does not publish the weight of the Equo 5 Adventure on its page, nor the torque of its Shimano EP6 Cargo motor. We leave those fields empty rather than copy a retailer’s figure. Ask in the shop, especially if the bike will be stored upstairs or lifted over a step."
+    },
+    {
+     "q": "Why not use the quoted 230 km?",
+     "a": "O2feel quotes “up to 230 km” without saying with which battery or in what conditions; that is far above what other brands give for the same capacity. We apply our common rule to the Equo, the same for every bike, which gives a more cautious and comparable estimate."
+    }
+   ]
+  }
+ },
+ "brompton-g-line": {
+  "related": [
+   "velo-electrique-pliant",
+   "uto-pro20",
+   "velo-electrique-ville"
+  ],
+  "fr": {
+   "title": "Brompton Electric G Line : vélo pliant électrique, prix",
+   "description": "Brompton Electric G Line, vélo électrique pliant à roues de 20 pouces : 19,5 kg, batterie de 345 Wh, jusqu’à 90 km annoncés, prix public et autonomie en France.",
+   "h1": "Brompton Electric G Line : la fiche du pliant à grandes roues",
+   "intro": "Le G Line est le Brompton électrique à roues de 20 pouces, plus stable que le pliant classique. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "faqs": [
+    {
+     "q": "Quel est le prix du Brompton Electric G Line ?",
+     "a": "La page française de Brompton affichait 4 299 € pour la version G Line City+ à quatre vitesses le 12 décembre 2026, la seule configuration dont nous avons pu lire le prix. Les versions plus équipées coûtent davantage. C’est l’un des vélos pliants électriques les plus chers du marché."
+    },
+    {
+     "q": "Quelle différence entre le G Line et un Brompton classique ?",
+     "a": "Le G Line a des roues de 20 pouces au lieu de 16, des pneus larges et des freins à disque : il roule mieux sur les pavés et les chemins. En contrepartie, il est moins compact une fois plié. Le Brompton électrique classique reste le choix pour le métro et les petits placards."
+    },
+    {
+     "q": "Où se recharge la batterie du G Line ?",
+     "a": "La batterie de 345 Wh se loge dans un sac fixé à l’avant du cadre : on la détache et on la recharge au bureau ou à la maison, sans monter le vélo. Brompton annonce jusqu’à 90 km ; notre règle commune donne une estimation plus prudente en usage mixte."
+    }
+   ]
+  },
+  "en": {
+   "title": "Brompton Electric G Line: Folding E-Bike in France, Price",
+   "description": "Brompton Electric G Line, the folding e-bike with 20-inch wheels in France: 19.5 kg, 345 Wh battery, up to 90 km quoted, the brand’s list price and real range.",
+   "h1": "Brompton Electric G Line: the big-wheel folding bike sheet",
+   "intro": "The G Line is Brompton’s electric folder with 20-inch wheels, steadier than the classic model. Enter your ride: the tool shows how many days a charge lasts.",
+   "faqs": [
+    {
+     "q": "What does the Brompton Electric G Line cost?",
+     "a": "Brompton’s French page listed €4,299 for the four-speed G Line City+ on 12 December 2026, the only configuration whose price we could read. Better-equipped versions cost more. At that price, it is one of the most expensive folding e-bikes on the market."
+    },
+    {
+     "q": "How does the G Line differ from a classic Brompton?",
+     "a": "The G Line has 20-inch wheels instead of 16, wide tyres and disc brakes: it rides better on cobbles and tracks. In return, it is less compact when folded. The classic electric Brompton remains the choice for the metro and small cupboards."
+    },
+    {
+     "q": "Where is the G Line’s battery charged?",
+     "a": "The 345 Wh battery sits in a bag clipped to the front of the frame: you detach it and charge it at the office or at home, without carrying the bike. Brompton quotes up to 90 km; our common rule gives a more cautious mixed-use estimate."
+    }
+   ]
+  }
+ },
+ "vanmoof-s6": {
+  "related": [
+   "velo-electrique-ville",
+   "velo-electrique-femme",
+   "assurance-velo-electrique"
+  ],
+  "fr": {
+   "title": "VanMoof S6 : vélo électrique urbain connecté, prix 2026",
+   "description": "VanMoof S6, vélo électrique urbain connecté : moteur avant de 68 Nm, batterie de 487 Wh, 23,5 kg, antivol intégré, prix et autonomie recalculée en France.",
+   "h1": "VanMoof S6 : la fiche du vélo de ville connecté",
+   "intro": "Le VanMoof S6 intègre antivol, alarme et localisation dans un cadre épuré. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "faqs": [
+    {
+     "q": "Quel est le prix du VanMoof S6 ?",
+     "a": "VanMoof l’affichait à 3 298 € sur son site français le 12 décembre 2026, avec un bandeau annonçant une hausse de 200 € à venir. La version S6 Open, à cadre bas, est au même prix. Vérifiez le prix du jour avant d’acheter, il a déjà changé plusieurs fois."
+    },
+    {
+     "q": "VanMoof existe-t-il encore après sa faillite ?",
+     "a": "Oui. La marque néerlandaise a fait faillite en 2023 et a été reprise ; elle vend aujourd’hui le S6 et assure le service par ses ateliers et des réparateurs agréés. Pour un vélo aussi intégré, renseignez-vous sur l’atelier le plus proche de chez vous avant l’achat."
+    },
+    {
+     "q": "Faut-il assurer un VanMoof S6 ?",
+     "a": "L’assurance n’est pas obligatoire pour un vélo à assistance électrique, d’après Service-Public, mais un vélo de plus de 3 000 € est une cible de vol. L’alarme et la localisation intégrées aident à le retrouver ; une assurance vol reste à comparer avec la garantie de la marque."
+    }
+   ]
+  },
+  "en": {
+   "title": "VanMoof S6 in France: Connected City E-Bike, Price 2026",
+   "description": "VanMoof S6 in France: connected city e-bike with a 68 Nm front motor, 487 Wh battery, 23.5 kg and built-in lock, the brand’s list price and recalculated range.",
+   "h1": "VanMoof S6: the connected city bike sheet",
+   "intro": "The VanMoof S6 builds a lock, alarm and tracking into a clean frame. Enter your ride: the tool shows how many days a charge lasts.",
+   "faqs": [
+    {
+     "q": "What does the VanMoof S6 cost?",
+     "a": "VanMoof listed it at €3,298 on its French site on 12 December 2026, with a banner announcing a €200 rise to come. The step-through S6 Open costs the same. Check the price on the day before buying; it has already changed several times."
+    },
+    {
+     "q": "Does VanMoof still exist after its bankruptcy?",
+     "a": "Yes. The Dutch brand went bankrupt in 2023 and was taken over; it now sells the S6 and provides service through its own workshops and approved repairers. For such an integrated bike, find out where the nearest workshop is before buying."
+    },
+    {
+     "q": "Should a VanMoof S6 be insured?",
+     "a": "Insurance is not compulsory for a pedal-assist e-bike, according to Service-Public, but a bike over €3,000 is a theft target. The built-in alarm and tracking help to find it; theft insurance is still worth comparing with the brand’s own cover."
+    }
+   ]
+  }
+ },
+ "engwe-mapfour-n1-pro": {
+  "related": [
+   "velo-electrique-ville",
+   "vtc-electrique",
+   "velo-electrique-ou-voiture"
+  ],
+  "fr": {
+   "title": "Engwe MapFour N1 Pro : vélo électrique carbone, prix 2026",
+   "description": "Engwe MapFour N1 Pro, vélo électrique de ville en carbone : 19 kg, moteur au pédalier de 80 Nm, batterie de 360 Wh, prix affiché et autonomie en France.",
+   "h1": "Engwe MapFour N1 Pro : la fiche du vélo de ville en carbone",
+   "intro": "Le MapFour N1 Pro réunit cadre carbone, 19 kg et moteur au pédalier pour moins de 2 000 € affichés. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "faqs": [
+    {
+     "q": "Quel est le prix de l’Engwe MapFour N1 Pro ?",
+     "a": "Engwe l’affichait à 1 699 € sur son site français le 12 décembre 2026, avec un prix barré de 2 899 €. C’est un prix promotionnel, qui peut changer d’une semaine à l’autre. Comparez le prix du jour, livraison comprise, et vérifiez qu’un atelier près de chez vous accepte d’entretenir un vélo acheté en ligne."
+    },
+    {
+     "q": "Un Engwe est-il légal en France ?",
+     "a": "Le MapFour N1 Pro est annoncé avec un moteur de 250 W et une assistance coupée à 25 km/h : ce sont les limites d’un vélo à assistance électrique, d’après Service-Public. Certains autres modèles de la marque, plus puissants ou avec accélérateur, sortent de cette catégorie ; vérifiez la fiche avant l’achat."
+    },
+    {
+     "q": "Quelle autonomie avec 360 Wh ?",
+     "a": "Engwe annonce 100 km, une valeur maximale. Avec notre règle commune, une batterie de 360 Wh donne une estimation bien plus courte en usage mixte, suffisante pour un trajet quotidien en ville, plus juste pour de longues balades. L’outil ci-dessus la convertit en jours de trajet."
+    }
+   ]
+  },
+  "en": {
+   "title": "Engwe MapFour N1 Pro: Carbon City E-Bike in France 2026",
+   "description": "Engwe MapFour N1 Pro in France: carbon city e-bike weighing 19 kg, 80 Nm mid motor, 360 Wh battery, the listed promotional price and a range recalculated by us.",
+   "h1": "Engwe MapFour N1 Pro: the carbon city bike sheet",
+   "intro": "The MapFour N1 Pro combines a carbon frame, 19 kg and a mid motor for under €2,000 listed. Enter your ride: the tool shows how many days a charge lasts.",
+   "faqs": [
+    {
+     "q": "What does the Engwe MapFour N1 Pro cost?",
+     "a": "Engwe listed it at €1,699 on its French site on 12 December 2026, with a crossed-out price of €2,899. That is a promotional price that can change from week to week. Compare the price on the day, delivery included, and check that a workshop near you will service a bike bought online."
+    },
+    {
+     "q": "Is an Engwe legal in France?",
+     "a": "The MapFour N1 Pro is listed with a 250 W motor and assistance cut at 25 km/h: those are the limits of a pedal-assist e-bike, according to Service-Public. Some other models from the brand, more powerful or with a throttle, fall outside that category; check the sheet before buying."
+    },
+    {
+     "q": "What range from 360 Wh?",
+     "a": "Engwe quotes 100 km, a maximum figure. With our common rule, a 360 Wh battery gives a much shorter mixed-use estimate, enough for a daily city commute, tighter for long rides. The tool above turns it into days of commuting."
+    }
+   ]
+  }
+ },
+ "canyon-pathlite-on": {
+  "related": [
+   "vtc-electrique",
+   "velo-electrique-femme",
+   "specialized-turbo-tero"
+  ],
+  "fr": {
+   "title": "Canyon Pathlite:ON 7 : VTC électrique cadre bas, prix 2026",
+   "description": "Canyon Pathlite:ON 7 SUV à cadre bas, VTC électrique : moteur Bosch Performance Line CX, batterie de 600 Wh, 28,3 kg, prix en France et autonomie recalculée.",
+   "h1": "Canyon Pathlite:ON 7 SUV : la fiche du VTC à cadre bas",
+   "intro": "Vendu en ligne, le Canyon Pathlite:ON 7 SUV est un VTC électrique équipé pour la randonnée. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "faqs": [
+    {
+     "q": "Quel est le prix du Canyon Pathlite:ON 7 SUV ?",
+     "a": "Canyon affichait la version 7 à cadre bas à 2 999 € sur son site français le 12 décembre 2026. La gamme Pathlite:ON SUV monte jusqu’à 5 999 € pour la version 9, avec une batterie de 800 Wh et un équipement plus haut de gamme. Canyon vend en direct : pas de magasin pour l’essai."
+    },
+    {
+     "q": "Le Pathlite:ON convient-il pour la balade ?",
+     "a": "Oui, c’est son usage : garde-boue, porte-bagages, éclairage et pneus assez larges pour les voies vertes et les chemins faciles. Le cadre bas facilite les arrêts fréquents. Son poids, 28,3 kg, se sent surtout pour le ranger ou le charger sur une voiture, moins sur la route."
+    },
+    {
+     "q": "Quelle autonomie pour le Pathlite:ON 7 ?",
+     "a": "Canyon annonce « jusqu’à 160 km » avec la batterie de 800 Wh des versions hautes, sans chiffre pour la batterie de 600 Wh de la version 7. Nous appliquons notre règle commune à ces 600 Wh : l’estimation en usage mixte est plus courte, mais comparable à celle des autres vélos."
+    }
+   ]
+  },
+  "en": {
+   "title": "Canyon Pathlite:ON 7: Step-Through Hybrid E-Bike, France",
+   "description": "Canyon Pathlite:ON 7 SUV step-through in France: equipped hybrid e-bike with a Bosch Performance Line CX motor, 600 Wh battery, 28.3 kg, list price and range.",
+   "h1": "Canyon Pathlite:ON 7 SUV: the step-through hybrid sheet",
+   "intro": "Sold online, the Canyon Pathlite:ON 7 SUV is a hybrid e-bike equipped for touring. Enter your ride: the tool shows how many days a charge lasts.",
+   "faqs": [
+    {
+     "q": "What does the Canyon Pathlite:ON 7 SUV cost?",
+     "a": "Canyon listed the step-through version 7 at €2,999 on its French site on 12 December 2026. The Pathlite:ON SUV range goes up to €5,999 for version 9, with an 800 Wh battery and higher-end parts. Canyon sells direct: there is no store for a test ride."
+    },
+    {
+     "q": "Is the Pathlite:ON good for leisure rides?",
+     "a": "Yes, that is its purpose: mudguards, rack, lights and tyres wide enough for greenways and easy tracks. The step-through frame makes frequent stops easier. Its 28.3 kg weight is felt mostly when storing it or loading it onto a car, less on the road."
+    },
+    {
+     "q": "What range does the Pathlite:ON 7 have?",
+     "a": "Canyon quotes “up to 160 km” with the 800 Wh battery of the higher versions, with no figure for the 600 Wh battery of version 7. We apply our common rule to those 600 Wh: the mixed-use estimate is shorter, but comparable with the other bikes."
+    }
+   ]
+  }
+ },
+ "btwin-ld-e": {
+  "related": [
+   "velo-electrique-ville",
+   "velo-electrique-femme",
+   "velo-electrique-ou-voiture"
+  ],
+  "fr": {
+   "title": "Btwin LD 920 E et 940 E : vélo électrique Decathlon, prix",
+   "description": "Btwin LD 920 E et LD 940 E Connect, vélos de ville électriques Decathlon à vitesses automatiques : batterie de 694 Wh, cadre haut ou bas, prix en France.",
+   "h1": "Btwin LD 920 E et LD 940 E Connect : la fiche du vélo de ville automatique",
+   "intro": "Le même vélo de ville électrique de Decathlon, à vitesses automatiques, en cadre haut (LD 920 E) ou bas (LD 940 E Connect). Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "faqs": [
+    {
+     "q": "Quel est le prix des Btwin LD 920 E et LD 940 E Connect ?",
+     "a": "Decathlon affichait le LD 920 E, à cadre haut, à 2 499,99 € et le LD 940 E Connect, à cadre bas, à 2 799,99 € sur ses pages françaises le 12 décembre 2026, sans remise. Les deux ont le même moteur et la même batterie ; le second ajoute l’application et l’antivol électronique. Une aide locale peut réduire ce prix."
+    },
+    {
+     "q": "Comment marchent les vitesses automatiques du LD 940 E ?",
+     "a": "Le moteur Owuru, placé au pédalier, intègre une transmission à variation continue : il ajuste seul le développement selon la vitesse et l’effort. Il n’y a donc pas de manette de vitesses. C’est confortable en ville, aux feux et dans les côtes courtes, et cela réduit l’usure d’une chaîne qui saute de pignon en pignon."
+    },
+    {
+     "q": "Le LD 920 E ou le LD 940 E est-il lourd ?",
+     "a": "Decathlon annonce 26 kg pour le LD 920 E et 26,5 kg pour le LD 940 E Connect, en taille L et batterie comprise. C’est dans la moyenne haute des vélos de ville électriques de nos fiches, à cause de la grosse batterie et du moteur automatique. Si le vélo doit monter un étage chaque jour, essayez de le porter en magasin."
+    }
+   ]
+  },
+  "en": {
+   "title": "Btwin LD 920 E and 940 E: Decathlon E-Bike in France",
+   "description": "Btwin LD 920 E and LD 940 E Connect, Decathlon’s electric city bikes in France with automatic gears: 694 Wh battery, high or low frame, list price and range.",
+   "h1": "Btwin LD 920 E and LD 940 E Connect: the automatic city bike sheet",
+   "intro": "The same Decathlon electric city bike with automatic gears, in a high frame (LD 920 E) or a step-through (LD 940 E Connect). Enter your ride: the tool shows how many days a charge lasts.",
+   "faqs": [
+    {
+     "q": "What do the Btwin LD 920 E and LD 940 E Connect cost?",
+     "a": "Decathlon listed the high-frame LD 920 E at €2,499.99 and the step-through LD 940 E Connect at €2,799.99 on its French pages on 12 December 2026, with no discount. Both share the motor and battery; the second adds the app and the electronic lock. A local grant can lower the price."
+    },
+    {
+     "q": "How do the LD 940 E’s automatic gears work?",
+     "a": "The Owuru motor, at the pedals, includes a continuously variable transmission: it adjusts the gearing by itself according to speed and effort. So there is no gear lever. It is comfortable in town, at traffic lights and on short climbs, and it reduces the wear of a chain jumping between sprockets."
+    },
+    {
+     "q": "Is the LD 920 E or LD 940 E heavy?",
+     "a": "Decathlon quotes 26 kg for the LD 920 E and 26.5 kg for the LD 940 E Connect, in size L with the battery. That is at the heavier end of the city e-bikes on our sheets, because of the large battery and the automatic motor. If the bike has to go up a floor every day, try lifting it in the store."
+    }
+   ]
+  }
  }
 }

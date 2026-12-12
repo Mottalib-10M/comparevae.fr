@@ -1,0 +1,127 @@
+
+> comparevae.fr@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && node scripts/check-google.mjs . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> comparevae.fr@0.1.0 prebuild
+> node scripts/date-maj.mjs
+
+date-maj : 2026-12-12 (inchangée)
+
+> comparevae.fr@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+05:33:41 [types] Generated 16ms
+05:33:41 [build] output: "static"
+05:33:41 [build] mode: "static"
+05:33:41 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/comparevae.fr/dist/
+05:33:41 [build] Collecting build info...
+05:33:41 [build] ✓ Completed in 31ms.
+05:33:41 [build] Building static entrypoints...
+05:33:42 [vite] ✓ built in 1.20s
+05:33:43 [vite] ✓ built in 539ms
+05:33:43 [build] Rearranging server assets...
+
+ generating static routes 
+05:33:43   ├─ /404.html (+12ms) 
+05:33:43   ├─ /embed/velo-ou-voiture/index.html (+17ms) 
+05:33:43   ├─ /en/about/index.html (+7ms) 
+05:33:43   ├─ /en/contact/index.html (+5ms) 
+05:33:43   ├─ /en/cookies/index.html (+4ms) 
+05:33:43   ├─ /en/editorial-policy/index.html (+4ms) 
+05:33:43   ├─ /en/legal-notice/index.html (+3ms) 
+05:33:43   ├─ /en/method/index.html (+6ms) 
+05:33:43   ├─ /en/privacy/index.html (+4ms) 
+05:33:43   ├─ /en/widget/index.html (+3ms) 
+05:33:43   ├─ /en/moustache-game-160/index.html (+14ms) 
+05:33:43   ├─ /en/e-bike-grant-france/index.html (+6ms) 
+05:33:43   ├─ /en/city-e-bike/index.html (+6ms) 
+05:33:43   ├─ /en/electric-mountain-bike/index.html (+5ms) 
+05:33:43   ├─ /en/electric-fat-bike-france/index.html (+4ms) 
+05:33:43   ├─ /en/specialized-turbo-levo-4/index.html (+4ms) 
+05:33:43   ├─ /en/e-bike-vs-car-cost/index.html (+4ms) 
+05:33:43   ├─ /en/folding-e-bike/index.html (+4ms) 
+05:33:43   ├─ /en/cube-ams-hybrid-one44/index.html (+5ms) 
+05:33:43   ├─ /en/electric-balance-bike-france/index.html (+3ms) 
+05:33:43   ├─ /en/speed-pedelec-france/index.html (+3ms) 
+05:33:43   ├─ /en/electric-cargo-bike/index.html (+3ms) 
+05:33:43   ├─ /en/unrestricting-e-bike-france/index.html (+3ms) 
+05:33:43   ├─ /en/specialized-turbo-tero/index.html (+4ms) 
+05:33:43   ├─ /en/step-through-e-bike/index.html (+5ms) 
+05:33:43   ├─ /en/used-e-bike-france/index.html (+4ms) 
+05:33:43   ├─ /en/e-bike-insurance-france/index.html (+3ms) 
+05:33:43   ├─ /en/uto-pro20-folding-e-bike/index.html (+3ms) 
+05:33:43   ├─ /en/e-bike-battery-range/index.html (+3ms) 
+05:33:43   ├─ /en/tern-gsd-cargo-bike/index.html (+3ms) 
+05:33:43   ├─ /en/e-bike-comparison/index.html (+3ms) 
+05:33:43   ├─ /en/index.html (+7ms) 
+05:33:43   ├─ /fr/a-propos/index.html (+3ms) 
+05:33:43   ├─ /fr/confidentialite/index.html (+2ms) 
+05:33:43   ├─ /fr/contact/index.html (+2ms) 
+05:33:43   ├─ /fr/cookies/index.html (+2ms) 
+05:33:43   ├─ /fr/mentions-legales/index.html (+2ms) 
+05:33:43   ├─ /fr/methode/index.html (+3ms) 
+05:33:43   ├─ /fr/politique-editoriale/index.html (+3ms) 
+05:33:43   ├─ /fr/widget/index.html (+2ms) 
+05:33:43   ├─ /fr/moustache-game-160/index.html (+3ms) 
+05:33:43   ├─ /fr/prime-velo-electrique/index.html (+3ms) 
+05:33:43   ├─ /fr/velo-electrique-ville/index.html (+3ms) 
+05:33:43   ├─ /fr/vtt-electrique/index.html (+3ms) 
+05:33:43   ├─ /fr/fatbike-electrique/index.html (+3ms) 
+05:33:43   ├─ /fr/specialized-turbo-levo-4/index.html (+3ms) 
+05:33:43   ├─ /fr/velo-electrique-ou-voiture/index.html (+4ms) 
+05:33:43   ├─ /fr/velo-electrique-pliant/index.html (+3ms) 
+05:33:43   ├─ /fr/cube-ams-hybrid-one44/index.html (+3ms) 
+05:33:43   ├─ /fr/draisienne-electrique/index.html (+3ms) 
+05:33:43   ├─ /fr/speed-bike/index.html (+3ms) 
+05:33:43   ├─ /fr/velo-cargo-electrique/index.html (+3ms) 
+05:33:43   ├─ /fr/debridage-velo-electrique/index.html (+4ms) 
+05:33:43   ├─ /fr/specialized-turbo-tero/index.html (+3ms) 
+05:33:43   ├─ /fr/velo-electrique-femme/index.html (+4ms) 
+05:33:43   ├─ /fr/velo-electrique-occasion/index.html (+3ms) 
+05:33:43   ├─ /fr/assurance-velo-electrique/index.html (+3ms) 
+05:33:43   ├─ /fr/uto-pro20/index.html (+3ms) 
+05:33:43   ├─ /fr/batterie-velo-electrique/index.html (+3ms) 
+05:33:43   ├─ /fr/tern-gsd/index.html (+2ms) 
+05:33:43   ├─ /fr/comparatif-velo-electrique/index.html (+2ms) 
+05:33:43   ├─ /fr/index.html (+4ms) 
+05:33:43   ├─ /index.html (+5ms) 
+05:33:43 ✓ Completed in 297ms.
+
+05:33:43 [build] ✓ Completed in 2.08s.
+05:33:43 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+05:33:43 [build] 63 page(s) built in 2.14s
+05:33:43 [build] Complete!
+typo-nbsp: 1551 espace(s) rendue(s) insécable(s) dans 33 page(s)
+typo-nbsp: 3 décimale(s) passée(s) à la virgule
+check-snippets : 48 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/comparevae.fr
+
+
+ Test Files  13 passed (13)
+      Tests  181 passed (181)
+   Start at  05:33:48
+   Duration  1.18s (transform 1.84s, setup 0ms, import 3.31s, tests 1.47s, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+. : 48 pages indexables, 0 à corriger
+
+. : 48 pages comparées, 0 paire(s) trop proches, 0 question(s) recyclée(s)
+
+. : 62 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
+. : 64 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 47 source(s) (35 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 0 injoignable(s), 4 bloquée(s) aux robots
+  ? 403 https://www.iledefrance-mobilites.fr/editorial/aide-achat-velos  (à vérifier à la main)
+  ? 403 https://www.economie.gouv.fr/dgccrf/trottinettes-electriques-les-conseils-pour-un-achat-et-une-utilisation-en-toute-securite  (à vérifier à la main)
+  ? 403 https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/bicyclette-et-velo-assistance-electrique-conseils-pour-un-achat-en  (à vérifier à la main)
+  ? 403 https://www.economie.gouv.fr/particuliers/bareme-kilometrique  (à vérifier à la main)
+. : 44 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 48 pages, 48 avec hreflang, 0 à corriger
+. : 24 page(s) en langue locale, 0 sans version anglaise
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 60 sites comparés.

@@ -211,6 +211,15 @@
    },
    "published": "2026-08-11",
    "retrieved": "2026-12-12"
+  },
+  "dgec_carburants": {
+   "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/NPG-2026.12.04.pdf",
+   "label": {
+    "fr": "Ministère de la Transition écologique (DGEC) : prix moyens des carburants, semaine du 4 décembre 2026",
+    "en": "French Ministry for Ecological Transition (DGEC): average fuel prices, week of 4 December 2026"
+   },
+   "published": "2026-12-04",
+   "retrieved": "2026-12-12"
   }
  },
  "exemple": {
@@ -234,7 +243,12 @@
    "mode": 2,
    "budget": 3500,
    "usage": 0,
-   "sante": 100
+   "sante": 100,
+   "voiture": 1,
+   "conso": 6,
+   "conso_kwh": 17,
+   "sortie": 25,
+   "sorties": 2
   }
  }
 }

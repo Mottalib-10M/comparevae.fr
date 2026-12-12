@@ -105,5 +105,13 @@
     "age_min": 14,
     "vitesse_max_kmh": 25,
     "_source": "sp_edpm (F308, vérifié le 11 août 2026) : âge, vitesse, assurance RC obligatoire, piste cyclable quand elle existe"
+  },
+  "carburant": {
+    "_source": "DGEC, note hebdomadaire des prix des produits pétroliers du 4 décembre 2026 (prix TTC moyen national)",
+    "url": "https://www.ecologie.gouv.fr/sites/default/files/documents/NPG-2026.12.04.pdf",
+    "semaine": "2026-12-04",
+    "sp95_e10": 1.901,
+    "gazole": 2.0104,
+    "lu": "2026-12-12"
   }
 }

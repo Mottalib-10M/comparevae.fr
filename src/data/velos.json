@@ -20,6 +20,30 @@
   "tern": {
    "nom": "Tern",
    "url": "https://www.ternbicycles.com/fr"
+  },
+  "btwin": {
+   "nom": "Btwin (Decathlon)",
+   "url": "https://www.decathlon.fr"
+  },
+  "o2feel": {
+   "nom": "O2feel",
+   "url": "https://www.o2feel.com"
+  },
+  "brompton": {
+   "nom": "Brompton",
+   "url": "https://fr.brompton.com"
+  },
+  "vanmoof": {
+   "nom": "VanMoof",
+   "url": "https://www.vanmoof.com/fr-FR"
+  },
+  "engwe": {
+   "nom": "Engwe",
+   "url": "https://engwe.com/fr"
+  },
+  "canyon": {
+   "nom": "Canyon",
+   "url": "https://www.canyon.com/fr-fr"
   }
  },
  "velos": [
@@ -346,6 +370,415 @@
     "en": "The Tern GSD is a compact longtail cargo bike: barely longer than an ordinary bike, it carries two children or big panniers at the back. The S10 version in the photo belongs to the third generation, with a frame Tern describes as redesigned and stiffer, and Bosch ABS, rare on a bicycle. Its 85 Nm Bosch Cargo Line motor is tuned for loaded starts. The 545 Wh battery can be doubled to 1,090 Wh, for which the brand quotes 90 to 196 km. At 37.32 kg empty, it is the heaviest bike on our sheets. The €6,850 list price was discounted on the brand’s own shop on the day we read it; the less equipped P10 version starts at €5,800."
    },
    "photoCadreBas": false
+  },
+  {
+   "id": "btwin-ld-e",
+   "n": 7,
+   "chemin": {
+    "fr": "/fr/btwin-ld-920-e-940-e/",
+    "en": "/en/btwin-ld-920-e-940-e-city-e-bike/"
+   },
+   "marque": "Btwin",
+   "marqueId": "btwin",
+   "modele": "LD 920 E et LD 940 E Connect",
+   "millesime": null,
+   "categories": [
+    "ville",
+    "trekking"
+   ],
+   "cadreBas": true,
+   "prix": 2499.99,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Owuru, moteur central automatique",
+    "position": "pedalier",
+    "coupleNm": 65
+   },
+   "wh": 694,
+   "whMax": null,
+   "autonomie": [
+    80,
+    130
+   ],
+   "poidsKg": 26,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.decathlon.fr/p/velo-ville-electrique-a-moteur-automatique-owuru-cadre-haut-ld-920-e/302291/m8526893",
+   "lu": "2026-12-12",
+   "photo": {
+    "fichier": "/photos/btwin-ld-940-e-connect.webp",
+    "largeur": 1000,
+    "hauteur": 922,
+    "alt": {
+     "fr": "Btwin LD 940 E Connect beige à cadre bas, vélo de ville électrique de Decathlon, sur un podium d’exposition",
+     "en": "Beige Btwin LD 940 E Connect step-through electric city bike from Decathlon on a display stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:VELO_2025,_Berlin_%28P1047029%29.jpg"
+   },
+   "note": {
+    "fr": "Le LD 920 E et le LD 940 E Connect sont le même vélo de ville électrique de Btwin, la marque de vélos de Decathlon, en deux cadres : haut et incliné pour le premier, bas pour le second, photographié ici. Leur moteur Owuru, placé au pédalier, change de rapport tout seul : pas de manette de vitesses, on pédale et le vélo s’adapte. La batterie de 694 Wh, intégrée au cadre, est la plus grosse des vélos de ville de nos fiches à moins de 3 000 €, et Decathlon annonce de 80 à 130 km. Le LD 920 E coûte 2 499,99 € et pèse 26 kg ; le LD 940 E Connect, 300 € de plus, ajoute une application et un antivol électronique. Le réseau de magasins Decathlon facilite l’essai et l’entretien.",
+    "en": "The LD 920 E and the LD 940 E Connect are the same electric city bike from Btwin, Decathlon’s bicycle brand, in two frames: a high sloping frame for the first, a step-through for the second, shown here. Their Owuru motor, at the pedals, changes gear by itself: there is no gear lever, you pedal and the bike adapts. The 694 Wh battery, built into the frame, is the largest of the city bikes on our sheets under €3,000, and Decathlon quotes 80 to 130 km. The LD 920 E costs €2,499.99 and weighs 26 kg; the LD 940 E Connect, €300 more, adds an app and an electronic lock. Decathlon’s network of stores makes test rides and servicing easy to find across France."
+   },
+   "carte": {
+    "fr": "Photo : le LD 940 E Connect, à cadre bas.",
+    "en": "Photo: the step-through LD 940 E Connect."
+   },
+   "photoCadreBas": true,
+   "cadreBasPrix": {
+    "fr": "cadre bas (LD 940 E Connect) : 2 799,99 €",
+    "en": "step-through (LD 940 E Connect): €2,799.99"
+   }
+  },
+  {
+   "id": "btwin-f900e",
+   "n": 8,
+   "chemin": {
+    "fr": "/fr/btwin-f900e/",
+    "en": "/en/btwin-f900e-cargo-bike/"
+   },
+   "marque": "Btwin",
+   "marqueId": "btwin",
+   "modele": "F900E biporteur famille",
+   "millesime": null,
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": true,
+   "prix": 4999.99,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Brose S Mag",
+    "position": "pedalier",
+    "coupleNm": 90
+   },
+   "wh": 630,
+   "whMax": null,
+   "autonomie": [
+    40,
+    80
+   ],
+   "poidsKg": 66,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.decathlon.fr/p/velo-cargo-electrique-biporteur-famille-f900e-jaune/329211/c233c382m8892001",
+   "lu": "2026-12-12",
+   "photo": {
+    "fichier": "/photos/btwin-f900e-famille.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Vélo cargo biporteur Btwin F900E jaune, caisse avant fermée par une capote, devant un stand Decathlon",
+     "en": "Yellow Btwin F900E front-box cargo bike with a canopy over the box, by a Decathlon stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:BTWin_cargo_pedelec,_Cycling_World_Europe_2025,_Meerbusch_%28P1045119%29.jpg"
+   },
+   "note": {
+    "fr": "Le F900E est le vélo cargo biporteur de Decathlon : une caisse à l’avant, avec banquette et ceintures pour les enfants, et une capote contre la pluie dans la version famille photographiée. Le moteur Brose S Mag de 90 Nm, au pédalier, est le plus puissant des cargos de nos fiches avec ceux de Tern. Decathlon annonce de 40 à 80 km avec la batterie de 630 Wh, selon le mode et la charge. Il pèse 66 kg : c’est un vélo qui se gare au rez-de-chaussée, pas qui se monte dans un escalier. La version sans capote, dite Box, coûte moins cher. Pour une famille qui veut remplacer une seconde voiture, c’est le cargo le plus facile à essayer en magasin.",
+    "en": "The F900E is Decathlon’s front-box cargo bike: a box at the front, with a bench and belts for children, and a rain canopy in the family version shown. The 90 Nm Brose S Mag mid motor is the strongest of the cargo bikes on our sheets alongside Tern’s. Decathlon quotes 40 to 80 km from the 630 Wh battery, depending on mode and load. It weighs 66 kg: this bike is parked on the ground floor, not carried up stairs. The version without a canopy, called Box, costs less. For a family replacing a second car, it is the cargo bike that is easiest to try in a store anywhere in France. Its low frame also makes stopping and starting with children on board much easier."
+   },
+   "carte": {
+    "fr": "Biporteur : caisse avant pour deux enfants.",
+    "en": "Front-box cargo bike for two children."
+   },
+   "photoCadreBas": true,
+   "cadreBasPrix": {
+    "fr": "cadre bas d’origine",
+    "en": "low frame as standard"
+   }
+  },
+  {
+   "id": "o2feel-equo",
+   "n": 9,
+   "chemin": {
+    "fr": "/fr/o2feel-equo-5/",
+    "en": "/en/o2feel-equo-5-longtail/"
+   },
+   "marque": "O2feel",
+   "marqueId": "o2feel",
+   "modele": "Equo 5 Adventure",
+   "millesime": null,
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": true,
+   "prix": 4399,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Shimano EP6 Cargo",
+    "position": "pedalier",
+    "coupleNm": null
+   },
+   "wh": 540,
+   "whMax": 835,
+   "autonomie": null,
+   "poidsKg": null,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.o2feel.com/equo-5-adventure/",
+   "lu": "2026-12-12",
+   "photo": {
+    "fichier": "/photos/o2feel-equo-5-adventure.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Vélo cargo longtail O2feel Equo Adventure beige, banquette arrière, rambardes et panier avant, sur un salon",
+     "en": "Beige O2feel Equo Adventure longtail cargo bike with rear bench, rails and front basket at a show"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2024,_Meerbusch_%28P1170871%29.jpg"
+   },
+   "note": {
+    "fr": "L’Equo est le vélo cargo rallongé, ou longtail, d’O2feel, marque française installée près de Lille. Les enfants s’assoient à l’arrière sur une banquette protégée par des rambardes, et le vélo garde la longueur d’un vélo de randonnée un peu allongé : il passe mieux dans un couloir qu’un biporteur. Le moteur est un Shimano EP6 Cargo au pédalier ; O2feel ne publie ni son couple ni le poids du vélo. La batterie existe en 540 Wh et en 835 Wh, d’après le nom des batteries proposées. La marque annonce « jusqu’à 230 km » sans dire avec laquelle : nous ne retenons pas ce chiffre et appliquons notre règle commune. La couleur photographiée a depuis changé. Demandez le poids en magasin avant l’achat, puisque la marque ne le publie pas.",
+    "en": "The Equo is the extended or longtail cargo bike from O2feel, a French brand based near Lille. Children sit at the back on a bench protected by rails, and the bike keeps the length of a slightly stretched touring bike: it fits a hallway better than a front-box cargo bike. The motor is a Shimano EP6 Cargo at the pedals; O2feel publishes neither its torque nor the bike’s weight. The battery comes in 540 Wh and 835 Wh, according to the names of the batteries offered. The brand quotes “up to 230 km” without saying with which battery: we do not use that figure and apply our common rule instead. The colour shown has since changed. Ask the dealer for the weight before buying, since the brand does not publish it."
+   },
+   "carte": {
+    "fr": "Longtail : enfants assis à l’arrière.",
+    "en": "Longtail: children ride on the back."
+   },
+   "photoCadreBas": true,
+   "cadreBasPrix": {
+    "fr": "cadre mixte d’origine",
+    "en": "mid-step frame as standard"
+   }
+  },
+  {
+   "id": "brompton-g-line",
+   "n": 10,
+   "chemin": {
+    "fr": "/fr/brompton-electric-g-line/",
+    "en": "/en/brompton-electric-g-line-folding/"
+   },
+   "marque": "Brompton",
+   "marqueId": "brompton",
+   "modele": "Electric G Line",
+   "millesime": null,
+   "categories": [
+    "pliant",
+    "ville"
+   ],
+   "cadreBas": false,
+   "prix": 4299,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Moteur dans le moyeu arrière, 250 W",
+    "position": "roue_ar",
+    "coupleNm": null
+   },
+   "wh": 345,
+   "whMax": null,
+   "autonomie": [
+    90,
+    90
+   ],
+   "poidsKg": 19.5,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://fr.brompton.com/electric-g-line",
+   "lu": "2026-12-12",
+   "photo": {
+    "fichier": "/photos/brompton-electric-g-line.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Vélo électrique pliant Brompton Electric G Line orange, roues de 20 pouces, déplié sur un stand",
+     "en": "Orange Brompton Electric G Line folding e-bike with 20-inch wheels, unfolded on a stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Brompton,_Cyclingworld_Europe_2025,_Meerbusch_%28P1045033%29.jpg"
+   },
+   "note": {
+    "fr": "Le G Line est le pliant le plus « vélo » de Brompton : des roues de 20 pouces au lieu de 16, des pneus larges et des freins à disque, pour rouler aussi sur les chemins. Il se plie en trois mouvements, moins compact qu’un Brompton classique mais plus stable. Le moteur est dans le moyeu arrière et la batterie de 345 Wh se porte dans un sac à l’avant, qu’on emporte pour la recharger au bureau. Brompton annonce jusqu’à 90 km et 19,5 kg. Le prix de 4 299 € est celui de la version City+ à quatre vitesses, seule configuration dont nous avons pu lire le prix ; la photo montre une version à huit vitesses. C’est un pliant cher, pensé pour le train et le coffre.",
+    "en": "The G Line is Brompton’s most “bike-like” folder: 20-inch wheels instead of 16, wide tyres and disc brakes, so it also rides on tracks. It folds in three moves, less compact than a classic Brompton but more stable. The motor sits in the rear hub and the 345 Wh battery rides in a front bag that you take with you to charge at the office. Brompton quotes up to 90 km and 19.5 kg. The €4,299 price is for the four-speed City+ version, the only configuration whose price we could read; the photo shows an eight-speed version. It is an expensive folder, built for trains and car boots. Its folded size suits a car boot or a train luggage rack better than a metro carriage at rush hour, and it rolls on its rack wheels when folded."
+   },
+   "carte": {
+    "fr": "Pliant à roues de 20 pouces, pour adulte.",
+    "en": "Folding bike with 20-inch wheels, for adults."
+   },
+   "photoCadreBas": false
+  },
+  {
+   "id": "vanmoof-s6",
+   "n": 11,
+   "chemin": {
+    "fr": "/fr/vanmoof-s6/",
+    "en": "/en/vanmoof-s6-city-e-bike/"
+   },
+   "marque": "VanMoof",
+   "marqueId": "vanmoof",
+   "modele": "S6",
+   "millesime": null,
+   "categories": [
+    "ville"
+   ],
+   "cadreBas": true,
+   "prix": 3298,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Moteur dans le moyeu avant, capteur de couple",
+    "position": "roue_av",
+    "coupleNm": 68
+   },
+   "wh": 487,
+   "whMax": null,
+   "autonomie": [
+    60,
+    150
+   ],
+   "poidsKg": 23.5,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.vanmoof.com/fr-FR/our-rides/s6",
+   "lu": "2026-12-12",
+   "photo": {
+    "fichier": "/photos/vanmoof-s6.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Vélo électrique urbain VanMoof S6 bleu à cadre droit, garde-boue intégrés, sur un stand de salon",
+     "en": "Blue VanMoof S6 straight-frame city e-bike with integrated mudguards on a show stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Van_Moof,_Eurobike_2025,_Frankfurt_am_Main_%28P1048305%29.jpg"
+   },
+   "note": {
+    "fr": "Le S6 est le vélo de ville connecté de VanMoof, marque néerlandaise reprise après sa faillite de 2023. Tout est intégré : éclairage, garde-boue, antivol électronique, alarme et localisation par application. Le moteur est dans la roue avant, avec un capteur de couple qui dose l’assistance selon votre effort ; la batterie de 487 Wh est annoncée pour 60 à 150 km. Il pèse 23,5 kg. La version S6 Open, à cadre bas, est au même prix. Le revers des vélos aussi intégrés : les pièces et les réparations passent par la marque et ses ateliers agréés, ce qui compte plus qu’ailleurs pour un vélo qu’on garde plusieurs années. Le site de la marque annonçait une hausse de 200 € à venir.",
+    "en": "The S6 is the connected city bike from VanMoof, the Dutch brand taken over after its 2023 bankruptcy. Everything is built in: lights, mudguards, electronic lock, alarm and app tracking. The motor sits in the front wheel, with a torque sensor that meters the assistance to your effort; the 487 Wh battery is quoted for 60 to 150 km. It weighs 23.5 kg. The S6 Open, with a step-through frame, costs the same. The downside of such integrated bikes: parts and repairs go through the brand and its approved workshops, which matters more than elsewhere for a bike you keep for years. The brand’s site announced a €200 price rise to come. Check where the nearest approved workshop is before ordering one online."
+   },
+   "carte": {
+    "fr": "Cadre droit ; existe en cadre bas (S6 Open).",
+    "en": "Straight frame; also step-through (S6 Open)."
+   },
+   "photoCadreBas": false,
+   "cadreBasPrix": {
+    "fr": "S6 Open au même prix",
+    "en": "S6 Open at the same price"
+   }
+  },
+  {
+   "id": "engwe-mapfour-n1-pro",
+   "n": 12,
+   "chemin": {
+    "fr": "/fr/engwe-mapfour-n1-pro/",
+    "en": "/en/engwe-mapfour-n1-pro-city-e-bike/"
+   },
+   "marque": "Engwe",
+   "marqueId": "engwe",
+   "modele": "MapFour N1 Pro",
+   "millesime": null,
+   "categories": [
+    "ville"
+   ],
+   "cadreBas": false,
+   "prix": 1699,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Moteur central 250 W",
+    "position": "pedalier",
+    "coupleNm": 80
+   },
+   "wh": 360,
+   "whMax": null,
+   "autonomie": [
+    100,
+    100
+   ],
+   "poidsKg": 19,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://engwe.com/fr/products/engwe-n1-pro",
+   "lu": "2026-12-12",
+   "photo": {
+    "fichier": "/photos/engwe-mapfour-n1-pro.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Vélo électrique urbain Engwe MapFour N1 noir en carbone, moteur au pédalier, exposé sur un salon",
+     "en": "Black carbon Engwe MapFour N1 city e-bike with a mid motor at a show"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Engwe,_Eurobike_2025,_Frankfurt_am_Main_%28P1048367%29.jpg"
+   },
+   "note": {
+    "fr": "Le MapFour N1 Pro est le vélo de ville d’Engwe, marque chinoise vendue surtout en ligne. Il réunit ce qui coûte d’ordinaire bien plus cher : cadre en carbone, 19 kg, moteur au pédalier de 80 Nm. Le jour de notre lecture, Engwe l’affichait à 1 699 € au lieu de 2 899 € barrés : c’est le prix promotionnel que nous retenons, et il peut changer vite. La batterie de 360 Wh est petite ; Engwe annonce 100 km, une valeur maximale que notre règle commune ramène plus bas. Le vélo vient sans porte-bagages ni garde-boue sur la photo. Achat en ligne veut dire montage, réglage et service après-vente à distance : vérifiez qu’un atelier près de chez vous accepte de l’entretenir.",
+    "en": "The MapFour N1 Pro is the city bike from Engwe, a Chinese brand sold mostly online. It combines what usually costs far more: a carbon frame, 19 kg and an 80 Nm mid motor. On the day we read it, Engwe listed it at €1,699 instead of a crossed-out €2,899: that promotional price is the one we use, and it can change quickly. The 360 Wh battery is small; Engwe quotes 100 km, a maximum figure that our common rule brings down. The bike in the photo has no rack or mudguards. Buying online means assembly, adjustment and after-sales service at a distance: check that a workshop near you will service it. Its light weight is the main argument for anyone who carries the bike up stairs."
+   },
+   "carte": {
+    "fr": "Cadre carbone, 19 kg, vendu en ligne.",
+    "en": "Carbon frame, 19 kg, sold online."
+   },
+   "photoCadreBas": false
+  },
+  {
+   "id": "canyon-pathlite-on",
+   "n": 13,
+   "chemin": {
+    "fr": "/fr/canyon-pathlite-on-7/",
+    "en": "/en/canyon-pathlite-on-7-step-through/"
+   },
+   "marque": "Canyon",
+   "marqueId": "canyon",
+   "modele": "Pathlite:ON 7 SUV cadre bas",
+   "millesime": null,
+   "categories": [
+    "trekking",
+    "ville"
+   ],
+   "cadreBas": true,
+   "prix": 2999,
+   "prixMax": 5999,
+   "moteur": {
+    "nom": "Bosch Performance Line CX",
+    "position": "pedalier",
+    "coupleNm": null
+   },
+   "wh": 600,
+   "whMax": 800,
+   "autonomie": null,
+   "poidsKg": 28.34,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.canyon.com/fr-fr/velo-electrique/vtc-electrique/pathlite-on/suv/pathlite-on-7-suv-step-through/3896.html",
+   "lu": "2026-12-12",
+   "photo": {
+    "fichier": "/photos/canyon-pathlite-on-suv-step-through.webp",
+    "largeur": 1000,
+    "hauteur": 666,
+    "alt": {
+     "fr": "VTC électrique Canyon Pathlite:ON à cadre bas rouge, porte-bagages et garde-boue, sur un stand",
+     "en": "Red step-through Canyon Pathlite:ON hybrid e-bike with rack and mudguards on a stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Canyon,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170786%29.jpg"
+   },
+   "note": {
+    "fr": "Le Pathlite:ON SUV est le VTC électrique de Canyon, marque allemande qui vend en direct, sans magasin. La version SUV ajoute garde-boue, porte-bagages et éclairage : c’est un vélo de randonnée et de chemins, à l’aise sur les voies vertes. La version 7 à cadre bas coûte 2 999 € avec un moteur Bosch Performance Line CX, l’un des plus coupleux du marché ; la gamme monte à 5 999 €. Canyon annonce « jusqu’à 160 km » avec la batterie de 800 Wh, sans le chiffre de la batterie de 600 Wh : nous appliquons notre règle commune. Il pèse 28,3 kg, lourd mais stable chargé. Le vélo photographié, exposé sur un stand de pneus, porte d’autres pneus et une autre couleur.",
+    "en": "The Pathlite:ON SUV is the hybrid e-bike from Canyon, a German brand that sells direct, without stores. The SUV version adds mudguards, a rack and lights: a touring and trail bike, at ease on greenways. The step-through version 7 costs €2,999 with a Bosch Performance Line CX motor, one of the strongest on the market; the range goes up to €5,999. Canyon quotes “up to 160 km” with the 800 Wh battery, without a figure for the 600 Wh one: we apply our common rule. It weighs 28.3 kg, heavy but stable when loaded. The bike in the photo, shown on a tyre maker’s stand, has different tyres and another colour. Without a shop there is no test ride before delivery, so read the size chart carefully."
+   },
+   "carte": {
+    "fr": "Cadre bas, équipé pour la randonnée.",
+    "en": "Step-through, equipped for touring."
+   },
+   "photoCadreBas": true,
+   "cadreBasPrix": {
+    "fr": "version cadre bas, prix de la fiche",
+    "en": "step-through version, price shown"
+   }
   }
  ]
 }

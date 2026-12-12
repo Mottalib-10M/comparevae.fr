@@ -33,7 +33,9 @@ export function coutVoiture(kmAn: number, cv: number, electrique: boolean): numb
 /** Électricité d'une recharge complète et coût au kilomètre, au prix du kWh de référence. */
 export const coutRecharge = (wh: number) => (wh / 1000) * R.electricite.prix_kwh;
 
-export interface Trajet { km: number; jours: number; semaines: number; prix: number; aide: number; fmd: number; cv: number; electrique: boolean; ans: number; entretien: number; wh: number; whKm: number }
+export interface Trajet { km: number; jours: number; semaines: number; prix: number; aide: number; fmd: number; cv: number; electrique: boolean; ans: number; entretien: number; wh: number; whKm: number;
+  /** Voiture gardée : seule l'énergie de ces trajets est économisée (litres ou kWh pour 100 km × prix de l'unité). */
+  garde?: { conso100: number; prixUnite: number } }
 export interface BilanTrajet { kmAn: number; voiture: number; veloAn: number; achatAn: number; energie: number; fmd: number; economie: number; gainAn: number; net: number; moisRetour: number | null }
 /**
  * Bilan annuel d'un trajet domicile-travail fait en VAE à la place de la voiture. Voiture : barème kilométrique sur
@@ -42,7 +44,7 @@ export interface BilanTrajet { kmAn: number; voiture: number; veloAn: number; ac
  */
 export function bilanTrajet(t: Trajet): BilanTrajet {
   const kmAn = Math.max(0, t.km) * 2 * Math.max(0, t.jours) * Math.max(0, t.semaines);
-  const voiture = coutVoiture(kmAn, t.cv, t.electrique);
+  const voiture = t.garde ? kmAn / 100 * Math.max(0, t.garde.conso100) * Math.max(0, t.garde.prixUnite) : coutVoiture(kmAn, t.cv, t.electrique);
   const net = Math.max(0, t.prix - Math.max(0, t.aide));
   const ans = Math.max(1, t.ans);
   const achatAn = net / ans;

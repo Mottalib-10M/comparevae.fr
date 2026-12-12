@@ -1,0 +1,35 @@
+import { VELOS, autonomie, coutRecharge, whKm } from '../engine';
+import { T, eur, num, EX, vers, type L } from './_kit';
+import type { MiniSpec, MiniOut } from '../mini-types';
+/** Balades et loisirs (voiture gardée, retraite) : les fiches qui font la sortie sans recharger, les plus légères d'abord. */
+const MARGE = 1.25; // batterie jamais vidée jusqu'au bout : un quart de réserve pour le vent, les côtes, le froid.
+export default (l: L): MiniSpec => ({
+  title: T(l, 'Pour vos balades : quel vélo, et combien de sorties par charge ?', 'For your rides: which bike, and how many rides per charge?'),
+  cta: '',
+  lignesLibres: 'Liste de vélos qui font la sortie : le prix est une ligne parmi d’autres, pas un montant à payer.',
+  exemple: (v) => T(l, `Exemple : sorties de ${num(v.sortie, l)} km, ${v.sorties} par semaine, budget de ${eur(v.budget, l)}`, `Example: ${num(v.sortie, l)} km rides, ${v.sorties} a week, ${eur(v.budget, l)} budget`),
+  ensuite: { texte: T(l, 'Essayez le plus léger de la liste chez un vélociste : le poids se sent surtout à l’arrêt, pour le sortir et le ranger.', 'Try the lightest bike on the list at a bike shop: weight is felt mostly when stopped, getting it out and putting it away.'), lien: vers(l, 'prime-velo-electrique', 'Les aides à l’achat', 'Purchase grants') },
+  memeEnsuite: 'Quel que soit le vélo retenu, l’étape suivante est l’essai, puis l’aide locale.',
+  inputs: [
+    { id: 'sortie', label: T(l, 'Longueur d’une sortie (aller et retour)', 'Length of a ride (there and back)'), def: EX.sortie, max: 200, unit: 'km', decimals: 0 },
+    { id: 'sorties', label: T(l, 'Sorties par semaine', 'Rides per week'), def: EX.sorties, max: 7, liste: true, options: [1, 2, 3, 4, 5, 6, 7].map((j) => ({ value: String(j), label: String(j) })) },
+    { id: 'budget', label: T(l, 'Budget maximum', 'Maximum budget'), def: EX.budget, max: 20000, unit: '€', remember: 'cvae-budget' },
+    { id: 'cadre', label: T(l, 'Cadre bas, facile à enjamber', 'Low step-through frame'), def: 1, options: [{ value: '1', label: T(l, 'Peu importe', 'Doesn’t matter') }, { value: '2', label: T(l, 'Oui', 'Yes') }] },
+  ],
+  run: (v): MiniOut => {
+    const besoin = v.sortie * MARGE;
+    const ok = VELOS.filter((x) => !x.categories.includes('speed') && !x.categories.includes('cargo') && x.prix <= v.budget && (v.cadre !== 2 || x.cadreBas) && autonomie(x.wh, 2) >= besoin)
+      .sort((a, b) => (a.poidsKg ?? 99) - (b.poidsKg ?? 99) || a.prix - b.prix);
+    const lien = (x: (typeof VELOS)[number]) => (x.chemin ? x.chemin[l] : undefined);
+    const kmAn = v.sortie * v.sorties * 52, elec = (kmAn * whKm(2) / 1000) * (coutRecharge(1000));
+    const nom = (x: (typeof VELOS)[number]) => `${x.marque} ${x.modele}`;
+    const rows = ok.slice(0, 8).map((x) => [nom(x), `${x.poidsKg ? `${num(x.poidsKg, l, x.poidsKg % 1 ? 1 : 0)} kg · ` : ''}${eur(x.prix, l)} · ${T(l, `${Math.floor(autonomie(x.wh, 2) / v.sortie)} sortie${Math.floor(autonomie(x.wh, 2) / v.sortie) > 1 ? 's' : ''} par charge`, `${Math.floor(autonomie(x.wh, 2) / v.sortie)} ride${Math.floor(autonomie(x.wh, 2) / v.sortie) > 1 ? 's' : ''} per charge`)}`] as [string, string]);
+    const pied = T(l, `Électricité pour ${num(kmAn, l)} km par an : environ ${eur(elec, l)}. Le vrai coût d’un vélo de loisir est son prix et son entretien, pas sa recharge.`, `Electricity for ${num(kmAn, l)} km a year: about ${eur(elec, l)}. The real cost of a leisure bike is its price and upkeep, not charging.`);
+    if (!ok.length) return { head: [T(l, 'Vélos qui font la sortie sans recharger', 'Bikes that do the ride without recharging'), T(l, 'aucun', 'none')], reponse: T(l, 'Aucune fiche pour ce choix', 'No sheet for this choice'), ton: 'attention', rows: [[T(l, 'Essayez un budget plus haut ou une sortie plus courte', 'Try a higher budget or a shorter ride'), '—']], pied };
+    return {
+      head: [T(l, 'Vélos qui font la sortie sans recharger, les plus légers d’abord', 'Bikes that do the ride without recharging, lightest first'), ok.length === 1 ? T(l, '1 vélo', '1 bike') : T(l, `${ok.length} vélos`, `${ok.length} bikes`)],
+      rows, liens: Object.fromEntries(ok.slice(0, 8).filter(lien).map((x) => [nom(x), lien(x)!])), pied,
+      note: T(l, `Autonomie estimée en assistance moyenne, avec un quart de réserve : une sortie de ${num(v.sortie, l)} km demande ${num(Math.ceil(besoin), l)} km d’autonomie. Les côtes, le vent et le froid la réduisent.`, `Range estimated in medium assistance, with a quarter in reserve: a ${num(v.sortie, l)} km ride needs ${num(Math.ceil(besoin), l)} km of range. Hills, wind and cold reduce it.`),
+    };
+  },
+});
