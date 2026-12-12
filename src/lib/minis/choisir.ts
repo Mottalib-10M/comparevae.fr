@@ -1,0 +1,40 @@
+import { VELOS, MARQUES, autonomie, type Categorie } from '../engine';
+import { T, eur, num, EX, vers, type L } from './_kit';
+import type { MiniSpec, MiniOut } from '../mini-types';
+/** « Quel vélo pour moi ? » : les fiches qui répondent au type, au budget, au cadre et à la marque, du moins cher au plus cher. */
+export const TYPES: Array<[Categorie, string, string]> = [['ville', 'Ville et trajets', 'City and commuting'], ['trekking', 'Polyvalent, chemins faciles', 'All-rounder, easy trails'], ['vtt', 'VTT électrique', 'Electric mountain bike'], ['cargo', 'Cargo, enfants, charges', 'Cargo, children, loads'], ['pliant', 'Pliant', 'Folding'], ['fatbike', 'Fatbike', 'Fat bike'], ['speed', 'Speed bike (45 km/h)', 'Speed pedelec (45 km/h)']];
+const IDS_MARQUES = Object.keys(MARQUES).sort();
+export default (l: L): MiniSpec => ({
+  title: T(l, 'Quel vélo électrique pour vous ?', 'Which e-bike for you?'),
+  cta: '',
+  lignesLibres: 'Liste de vélos qui répondent aux critères : le prix est une ligne parmi d’autres, pas un montant à payer.',
+  exemple: (v) => T(l, `Exemple : tous les types, budget de ${eur(v.budget, l)}`, `Example: all types, ${eur(v.budget, l)} budget`),
+  ensuite: { texte: T(l, 'Ouvrez la fiche d’un vélo pour voir sa photo, son moteur et son autonomie selon votre usage, puis essayez-le chez un vélociste.', 'Open a bike’s sheet to see its photo, motor and range for your use, then try it at a bike shop.') },
+  memeEnsuite: 'Quel que soit le vélo retenu, l’étape suivante est sa fiche, puis un essai.',
+  inputs: [
+    { id: 'type', label: T(l, 'Type de vélo', 'Type of bike'), def: 0, options: [{ value: '0', label: T(l, 'Tous les types', 'All types') }, ...TYPES.map((t, i) => ({ value: String(i + 1), label: T(l, t[1], t[2]) }))] },
+    { id: 'budget', label: T(l, 'Budget maximum', 'Maximum budget'), def: EX.budget, max: 20000, unit: '€', remember: 'cvae-budget' },
+    { id: 'cadre', label: T(l, 'Cadre bas, facile à enjamber', 'Low step-through frame'), def: 1, avance: true, options: [{ value: '1', label: T(l, 'Peu importe', 'Doesn’t matter') }, { value: '2', label: T(l, 'Oui, indispensable', 'Yes, essential') }] },
+    { id: 'marque', label: T(l, 'Marque', 'Brand'), def: 0, avance: true, options: [{ value: '0', label: T(l, 'Toutes les marques', 'All brands') }, ...IDS_MARQUES.map((m, i) => ({ value: String(i + 1), label: MARQUES[m].nom }))] },
+  ],
+  run: (v): MiniOut => {
+    const cat = v.type > 0 ? TYPES[v.type - 1]?.[0] : null, marque = v.marque > 0 ? IDS_MARQUES[v.marque - 1] : null;
+    const dansType = VELOS.filter((x) => (!cat || x.categories.includes(cat)) && (!marque || x.marqueId === marque) && (v.cadre !== 2 || x.cadreBas));
+    const ok = dansType.filter((x) => x.prix <= v.budget).sort((a, b) => a.prix - b.prix);
+    const lien = (x: (typeof VELOS)[number]) => (x.chemin ? x.chemin[l] : undefined);
+    if (!ok.length) {
+      const moinsCher = dansType.slice().sort((a, b) => a.prix - b.prix)[0];
+      return { head: [T(l, 'Vélos dans votre budget', 'Bikes within your budget'), T(l, 'aucun', 'none')], reponse: T(l, 'Aucune fiche à ce prix', 'No sheet at this price'), ton: 'attention',
+        rows: moinsCher ? [[T(l, `Le moins cher de ce choix : ${moinsCher.marque} ${moinsCher.modele}`, `Cheapest in this selection: ${moinsCher.marque} ${moinsCher.modele}`), eur(moinsCher.prix, l)]] : [[T(l, 'Ce choix', 'This selection'), T(l, 'aucun vélo dans nos fiches', 'no bike on our sheets')]],
+        liens: moinsCher && lien(moinsCher) ? { [T(l, `Le moins cher de ce choix : ${moinsCher.marque} ${moinsCher.modele}`, `Cheapest in this selection: ${moinsCher.marque} ${moinsCher.modele}`)]: lien(moinsCher)! } : undefined,
+        ensuite: { texte: T(l, 'Une aide locale peut réduire le prix : regardez ce que verse votre ville ou votre région.', 'A local grant can lower the price: check what your city or region pays.'), lien: vers(l, 'prime-velo-electrique', 'Les aides à l’achat', 'Purchase grants') } };
+    }
+    const rows = ok.slice(0, 8).map((x) => [`${x.marque} ${x.modele}`, `${eur(x.prix, l)} · ${num(x.wh, l)} Wh · ≈ ${num(autonomie(x.wh, 2), l)} km`] as [string, string]);
+    const liens = Object.fromEntries(ok.slice(0, 8).filter(lien).map((x) => [`${x.marque} ${x.modele}`, lien(x)!]));
+    return {
+      head: [T(l, 'Vélos dans votre budget', 'Bikes within your budget'), ok.length === 1 ? T(l, '1 vélo', '1 bike') : T(l, `${ok.length} vélos`, `${ok.length} bikes`)],
+      rows, liens,
+      note: ok.length > 8 ? T(l, `Les 8 moins chers sur ${ok.length} ; tous sont dans le tableau de l’accueil.`, `The 8 cheapest of ${ok.length}; all are in the table on the home page.`) : T(l, 'Prix public lu chez chaque marque ; autonomie estimée en mode mixte, même règle pour tous.', 'List price read on each brand’s site; range estimated in mixed mode, same rule for all.'),
+    };
+  },
+});

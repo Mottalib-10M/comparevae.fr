@@ -1,0 +1,329 @@
+{
+ "_lisezmoi": "Fiches des vélos : chiffres lus sur le site de la marque le 2026-12-12 (reports/etude-ve-velo-pays-2026-12-12/construction/specs-velo-fr.json), photos sous licence libre vérifiées à l'œil (photos-velo-fr/ et relevé Commons du même jour). Prix = prix public de la marque, prix barré quand la marque affiche une remise.",
+ "marques": {
+  "moustache": {
+   "nom": "Moustache",
+   "url": "https://moustachebikes.com/fr-FR"
+  },
+  "specialized": {
+   "nom": "Specialized",
+   "url": "https://www.specialized.com/fr/fr"
+  },
+  "cube": {
+   "nom": "Cube",
+   "url": "https://www.cube.eu/fr-fr"
+  },
+  "uto": {
+   "nom": "UTO (ex-Eovolt)",
+   "url": "https://utobikes.com"
+  },
+  "tern": {
+   "nom": "Tern",
+   "url": "https://www.ternbicycles.com/fr"
+  }
+ },
+ "velos": [
+  {
+   "id": "moustache-game",
+   "n": 1,
+   "chemin": {
+    "fr": "/fr/moustache-game-160/",
+    "en": "/en/moustache-game-160/"
+   },
+   "marque": "Moustache",
+   "marqueId": "moustache",
+   "modele": "Game 160.7",
+   "millesime": "2025",
+   "categories": [
+    "vtt"
+   ],
+   "cadreBas": false,
+   "prix": 5529,
+   "prixMax": 9299,
+   "moteur": {
+    "nom": "Bosch Performance Line CX",
+    "position": "pedalier",
+    "coupleNm": 120
+   },
+   "wh": 600,
+   "whMax": 750,
+   "autonomie": [
+    97,
+    97
+   ],
+   "poidsKg": 24.2,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://moustachebikes.com/fr-FR/velos-electriques/samedi-29-game/game-150-5",
+   "lu": "2026-12-12",
+   "photo": {
+    "fichier": "/photos/moustache-game.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Moustache Game 160 blanc, VTT électrique tout suspendu, sur un stand de salon",
+     "en": "White Moustache Game 160 full-suspension e-MTB on a show stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_(P1045037).jpg"
+   },
+   "note": {
+    "fr": "Moustache est une marque française, installée dans les Vosges, et le Game est son VTT électrique tout suspendu. Le 160 désigne la version à grand débattement, pour les descentes engagées ; la famille commence avec le Game 150, plus sage. Depuis la génération actuelle, la batterie ne sort plus par une découpe du tube diagonal : la marque décrit un cadre « no-cut », batterie retirée par une trappe devant le moteur, ce qui rigidifie le cadre. Son moteur Bosch CX de 120 Nm est le plus coupleux de nos fiches. Le prix de la version d’entrée 160.7 tient avec la batterie de 600 Wh ; la même avec 750 Wh coûte un peu plus cher. Au-delà de 5 000 €, l’essai et le réseau de revendeurs comptent autant que la fiche.",
+    "en": "Moustache is a French brand based in the Vosges, and the Game is its full-suspension electric mountain bike. The 160 is the long-travel version, built for demanding descents; the family starts with the tamer Game 150. In the current generation the battery no longer comes out through a cut in the down tube: the brand describes a “no-cut” frame, with the battery removed through a hatch in front of the motor, which stiffens the frame. The 120 Nm Bosch CX motor is the strongest on our sheets. The entry 160.7 price is for the 600 Wh battery; the same bike with 750 Wh costs a little more. Above €5,000, a test ride and the dealer network matter as much as the sheet."
+   }
+  },
+  {
+   "id": "specialized-turbo-levo",
+   "n": 2,
+   "chemin": {
+    "fr": "/fr/specialized-turbo-levo-4/",
+    "en": "/en/specialized-turbo-levo-4/"
+   },
+   "marque": "Specialized",
+   "marqueId": "specialized",
+   "modele": "Turbo Levo 4 Alloy",
+   "millesime": null,
+   "categories": [
+    "vtt"
+   ],
+   "cadreBas": false,
+   "prix": 5499,
+   "prixMax": 14499,
+   "moteur": {
+    "nom": "Specialized 3.1",
+    "position": "pedalier",
+    "coupleNm": 105
+   },
+   "wh": 840,
+   "whMax": 1120,
+   "autonomie": null,
+   "poidsKg": 26.08,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.specialized.com/fr/fr/turbo-levo-4-alloy/p/4221348",
+   "lu": "2026-12-12",
+   "photo": {
+    "fichier": "/photos/specialized-turbo-levo-4.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Specialized Turbo Levo 4 en version S-Works carbone, VTT électrique tout suspendu exposé en salon",
+     "en": "Specialized Turbo Levo 4 in its carbon S-Works version, full-suspension e-MTB at a show"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:S-Works_Turbo_Levo_4,_VELO_2025,_Berlin_(P1047023).jpg"
+   },
+   "note": {
+    "fr": "Le Turbo Levo est le VTT électrique tout suspendu de Specialized, et le Levo 4 sa quatrième génération. La version Alloy, à cadre aluminium, ouvre la gamme ; la photo montre la version S-Works en carbone, même géométrie et même moteur, présentée en salon. Specialized développe son propre moteur, annoncé à 105 Nm, et une batterie de 840 Wh, la plus grosse de nos fiches, qu’une batterie d’appoint de 280 Wh peut prolonger. La marque n’annonce pas d’autonomie en kilomètres, seulement en heures de sortie : notre estimation est donc la seule en kilomètres. Le cadre permet de régler la géométrie (angle de direction, hauteur du boîtier, longueur des bases), ce qui en fait un vélo à ajuster selon le terrain plus qu’un vélo de balade.",
+    "en": "The Turbo Levo is Specialized’s full-suspension electric mountain bike, and the Levo 4 its fourth generation. The Alloy version, with an aluminium frame, opens the range; the photo shows the carbon S-Works version, with the same geometry and motor, displayed at a show. Specialized develops its own motor, rated at 105 Nm, and an 840 Wh battery, the largest on our sheets, which a 280 Wh range extender can stretch. The brand quotes range in hours of riding, not kilometres, so our estimate is the only figure in kilometres. The frame lets you adjust geometry (head angle, bottom bracket height, chainstay length), which makes it a bike to tune to the terrain rather than a leisure bike."
+   }
+  },
+  {
+   "id": "cube-ams-hybrid-one44",
+   "n": 3,
+   "chemin": {
+    "fr": "/fr/cube-ams-hybrid-one44/",
+    "en": "/en/cube-ams-hybrid-one44/"
+   },
+   "marque": "Cube",
+   "marqueId": "cube",
+   "modele": "AMS Hybrid ONE44 C:62 Pro 400X",
+   "millesime": "2027",
+   "categories": [
+    "vtt"
+   ],
+   "cadreBas": false,
+   "prix": 4399,
+   "prixMax": 8199,
+   "moteur": {
+    "nom": "Bosch Performance Line SX",
+    "position": "pedalier",
+    "coupleNm": 60
+   },
+   "wh": 400,
+   "whMax": 650,
+   "autonomie": null,
+   "poidsKg": 18.1,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.cube.eu/fr-fr/cube-ams-hybrid-one44-c-62-pro-400x-blackline/104020",
+   "lu": "2026-12-12",
+   "photo": {
+    "fichier": "/photos/cube-ams-hybrid-one44.webp",
+    "largeur": 1000,
+    "hauteur": 666,
+    "alt": {
+     "fr": "Cube AMS Hybrid ONE44 kaki, VTT électrique léger tout suspendu, sur le podium Cube d’un salon",
+     "en": "Khaki Cube AMS Hybrid ONE44, light full-suspension e-MTB, on Cube’s stand at a show"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cube_AMS_Hybrid_One44_C68X,_Cyclingworld_Europe_2024,_Meerbusch_(P1170854).jpg"
+   },
+   "note": {
+    "fr": "Le Cube AMS Hybrid ONE44 appartient à la famille des VTT électriques légers : moteur Bosch SX de 60 Nm au lieu des 85 à 120 Nm d’un e-VTT classique, batterie de 400 Wh fixée dans le cadre, et 18,1 kg annoncés par la marque, le poids le plus bas de nos fiches. L’idée est d’avoir un vélo qui se pilote presque comme un VTT sans moteur, quitte à garder moins de réserve : avec notre règle, 400 Wh donnent nettement moins de kilomètres qu’un Levo ou un Game. Cube propose une batterie d’appoint de 250 Wh pour les longues sorties. La photo, prise en 2024, montre une version haut de gamme C:68X de la même plateforme ONE44 ; la version d’entrée C:62 garde le même cadre en carbone et le même moteur.",
+    "en": "The Cube AMS Hybrid ONE44 belongs to the light e-MTB family: a 60 Nm Bosch SX motor instead of the 85 to 120 Nm of a classic e-MTB, a 400 Wh battery fixed in the frame, and 18.1 kg claimed by the brand, the lowest weight on our sheets. The idea is a bike that rides almost like an unpowered mountain bike, at the cost of less reserve: under our rule, 400 Wh gives clearly fewer kilometres than a Levo or a Game. Cube offers a 250 Wh range extender for long rides. The photo, taken in 2024, shows a high-end C:68X version of the same ONE44 platform; the entry C:62 version keeps the same carbon frame and motor."
+   }
+  },
+  {
+   "id": "specialized-turbo-tero",
+   "n": 4,
+   "chemin": {
+    "fr": "/fr/specialized-turbo-tero/",
+    "en": "/en/specialized-turbo-tero/"
+   },
+   "marque": "Specialized",
+   "marqueId": "specialized",
+   "modele": "Turbo Tero 4.0 EQ",
+   "millesime": null,
+   "categories": [
+    "ville",
+    "trekking"
+   ],
+   "cadreBas": true,
+   "prix": 3499,
+   "prixMax": 6199,
+   "moteur": {
+    "nom": "Specialized 2.0",
+    "position": "pedalier",
+    "coupleNm": 70
+   },
+   "wh": 710,
+   "whMax": null,
+   "autonomie": [
+    140,
+    140
+   ],
+   "poidsKg": 25.6,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.specialized.com/fr/fr/turbo-tero-30/p/188111",
+   "lu": "2026-12-12",
+   "photo": {
+    "fichier": "/photos/specialized-turbo-tero.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Specialized Turbo Tero bordeaux, vélo électrique polyvalent à cadre droit, exposé devant un mur végétal",
+     "en": "Burgundy Specialized Turbo Tero, all-round e-bike with a straight frame, shown in front of a plant wall"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Specialized_Turbo_Tero,_Cycling_World_Europe_2025,_Meerbusch_(P1045273).jpg"
+   },
+   "note": {
+    "fr": "Le Turbo Tero est le vélo électrique polyvalent de Specialized : assez robuste pour les chemins, assez équipé pour la ville. La version 4.0 EQ, « EQ » pour équipée, ajoute garde-boue, porte-bagages et éclairage, ce qui en fait un vélo de trajet quotidien autant que de balade. Elle existe en cadre droit, celui de la photo, et en cadre bas (Step-Through) au même prix. Sa batterie de 710 Wh est grosse pour un vélo de ville, d’où l’autonomie « jusqu’à 140 km » que la marque annonce ; notre règle donne moins en usage mixte, ce qui reste beaucoup pour un trajet de travail. À 25,6 kg en taille M, il se porte mal dans un escalier : c’est un vélo de garage ou de local à vélos.",
+    "en": "The Turbo Tero is Specialized’s all-round e-bike: sturdy enough for trails, equipped enough for town. The 4.0 EQ version, “EQ” for equipped, adds mudguards, a rack and lights, making it as much a daily commuter as a leisure bike. It comes with a straight frame, as in the photo, and with a low step-through frame at the same price. Its 710 Wh battery is large for a city bike, hence the “up to 140 km” the brand quotes; our rule gives less in mixed use, which is still plenty for a commute. At 25.6 kg in size M it is awkward up stairs: it is a bike for a garage or a bike room."
+   }
+  },
+  {
+   "id": "uto-pro20",
+   "n": 5,
+   "chemin": {
+    "fr": "/fr/uto-pro20/",
+    "en": "/en/uto-pro20-folding-e-bike/"
+   },
+   "marque": "UTO",
+   "marqueId": "uto",
+   "modele": "PRO20 (ex-Eovolt Afternoon Pro)",
+   "millesime": null,
+   "categories": [
+    "pliant",
+    "ville"
+   ],
+   "cadreBas": true,
+   "prix": 2999,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bafang, moyeu à deux vitesses",
+    "position": "moyeu",
+    "coupleNm": 40
+   },
+   "wh": 352.8,
+   "whMax": null,
+   "autonomie": [
+    70,
+    70
+   ],
+   "poidsKg": 21,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://utobikes.com/products/pro20",
+   "lu": "2026-12-12",
+   "photo": {
+    "fichier": "/photos/eovolt-afternoon-pro.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Vélo électrique pliant Eovolt Afternoon Pro (aujourd’hui UTO PRO20) bleu-gris, déplié, sur un salon",
+     "en": "Blue-grey Eovolt Afternoon Pro folding e-bike (now UTO PRO20), unfolded, at a show"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Eovolt_Afternoon_Pro,_Cycling_World_Europe_2025,_Meerbusch_(P1045297).jpg"
+   },
+   "note": {
+    "fr": "L’UTO PRO20 est l’ancien Eovolt Afternoon Pro : la marque française de vélos pliants Eovolt s’appelle désormais UTO, et son ancien site renvoie vers le nouveau. La photo montre le vélo sous son ancien nom, en salon en 2025. C’est un pliant à roues de 20 pouces, avec un moteur Bafang dans le moyeu à deux vitesses de 40 Nm et une batterie de 352,8 Wh. La marque annonce « jusqu’à 70 km » et 21 kg batterie comprise : un poids qui se porte sur quelques marches, pas sur cinq étages. La version vendue au prix relevé est une édition limitée gris satiné, annoncée à 200 exemplaires ; la disponibilité peut donc changer vite. Pour un trajet qui combine train et vélo, c’est le seul pliant de nos fiches.",
+    "en": "The UTO PRO20 is the former Eovolt Afternoon Pro: the French folding-bike brand Eovolt is now called UTO, and its old website redirects to the new one. The photo shows the bike under its old name, at a show in 2025. It is a folder with 20-inch wheels, a 40 Nm two-speed Bafang hub motor and a 352.8 Wh battery. The brand quotes “up to 70 km” and 21 kg including the battery: a weight you can carry up a few steps, not five floors. The version sold at the recorded price is a limited satin-grey edition announced at 200 units, so availability may change quickly. For a commute that combines train and bike, it is the only folder on our sheets."
+   }
+  },
+  {
+   "id": "tern-gsd",
+   "n": 6,
+   "chemin": {
+    "fr": "/fr/tern-gsd/",
+    "en": "/en/tern-gsd-cargo-bike/"
+   },
+   "marque": "Tern",
+   "marqueId": "tern",
+   "modele": "GSD S10",
+   "millesime": null,
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": false,
+   "prix": 6850,
+   "prixMax": 6950,
+   "moteur": {
+    "nom": "Bosch Cargo Line",
+    "position": "pedalier",
+    "coupleNm": 85
+   },
+   "wh": 545,
+   "whMax": 1090,
+   "autonomie": [
+    45,
+    98
+   ],
+   "poidsKg": 37.32,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.ternbicycles.com/fr/bikes/473/gsd-p10",
+   "lu": "2026-12-12",
+   "photo": {
+    "fichier": "/photos/tern-gsd.webp",
+    "largeur": 744,
+    "hauteur": 466,
+    "alt": {
+     "fr": "Tern GSD S10 bleu, vélo cargo électrique rallongé (longtail), vu de profil",
+     "en": "Blue Tern GSD S10, electric longtail cargo bike, side view"
+    },
+    "auteur": "TaipeiCyclist",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:GSD_S10_at_Eurobike_2025.png"
+   },
+   "note": {
+    "fr": "Le Tern GSD est un vélo cargo rallongé, ou longtail, compact : à peine plus long qu’un vélo ordinaire, il porte deux enfants ou de grosses sacoches à l’arrière. La version S10 de la photo appartient à la troisième génération, au cadre redessiné et plus rigide d’après Tern, avec un ABS Bosch, rare sur un vélo. Son moteur Bosch Cargo Line de 85 Nm est réglé pour les démarrages chargés. La batterie de 545 Wh peut être doublée pour atteindre 1 090 Wh, et la marque annonce alors 90 à 196 km. À 37,32 kg à vide, c’est le vélo le plus lourd de nos fiches. Le prix public de 6 850 € était remisé sur la boutique de la marque le jour de notre lecture ; la version P10, moins équipée, commence à 5 800 €.",
+    "en": "The Tern GSD is a compact longtail cargo bike: barely longer than an ordinary bike, it carries two children or big panniers at the back. The S10 version in the photo belongs to the third generation, with a frame Tern describes as redesigned and stiffer, and Bosch ABS, rare on a bicycle. Its 85 Nm Bosch Cargo Line motor is tuned for loaded starts. The 545 Wh battery can be doubled to 1,090 Wh, for which the brand quotes 90 to 196 km. At 37.32 kg empty, it is the heaviest bike on our sheets. The €6,850 list price was discounted on the brand’s own shop on the day we read it; the less equipped P10 version starts at €5,800."
+   }
+  }
+ ]
+}

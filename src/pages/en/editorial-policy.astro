@@ -1,0 +1,19 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES, LANG_TAGS } from '../../data/site-config';
+import { displayDate } from '../../lib/format';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="Where the bike prices come from, how range is recalculated, who answers for the figures, how often sheets and grants are re-read and how a mistake gets corrected on the site." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false} hero={{ h1: 'Editorial policy and corrections', intro: '' }}>
+  <div class="prose prose-slate max-w-none">
+    <p>Bike prices move often, model ranges change every season, and a local grant can close overnight. This page explains how we keep the sheets up to date and what we do when a figure is wrong.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every figure and calculation on the site. Report a number that does not match its source to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>The brand’s price, dated</h2><p>The price on a sheet is the list price shown by the brand on its website, on the date given under the sheet, for the entry version. We do not use shop discounts or refurbished prices. When a brand does not publish a figure, the box says “not published”.</p>
+    <h2>One rule for range</h2><p>Brands’ quoted ranges cannot be compared with one another; we show them as published, and next to them an estimated range using the same rule for all, explained in the <a href={route('method', lang)}>method</a>. It is always called “estimated”.</p>
+    <h2>Review schedule</h2><p>Bike sheets and local grants are re-read at least every three months, and whenever a reader reports a change; a grant that announces an end date is re-read on that date. Highway code rules are re-read once a year. Automated tests check every calculation.</p>
+    <h2>No invented reviews</h2><p>We have not tried every bike on the site and publish no score or ranking of comfort or quality. The sheets say what the brand publishes and what can be worked out from it.</p>
+    <h2>Corrections</h2><p>A confirmed mistake is corrected without delay and the page date changes with it.</p>
+    <p class="text-sm">Last updated: {displayDate(LAST_UPDATED, LANG_TAGS[lang])}.</p>
+  </div>
+</PageLayout>

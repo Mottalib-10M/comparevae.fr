@@ -1,0 +1,19 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES, LANG_TAGS } from '../../data/site-config';
+import { displayDate } from '../../lib/format';
+import { route } from '../../i18n/routes';
+const lang = 'fr';
+---
+<PageLayout title={`Politique éditoriale – ${SITE_NAMES[lang]}`} description="D’où viennent les prix des vélos, comment l’autonomie est recalculée, qui répond des chiffres, à quel rythme les fiches et les aides sont relues et comment une erreur est corrigée." lang={lang} noindex={true} breadcrumbs={[{ label: 'Politique éditoriale' }]} showAuthor={false} hero={{ h1: 'Politique éditoriale et corrections', intro: '' }}>
+  <div class="prose prose-slate max-w-none">
+    <p>Un prix de vélo bouge souvent, une gamme change chaque saison, une aide locale peut fermer du jour au lendemain. Cette page dit comment nous tenons les fiches à jour et ce que nous faisons quand un chiffre est faux.</p>
+    <h2>Responsabilité</h2><p>{AUTHOR_NAME} répond de chaque chiffre et de chaque calcul du site. Signalez un nombre qui ne correspond pas à sa source à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Le prix de la marque, daté</h2><p>Le prix d’une fiche est le prix public affiché par la marque sur son site, à la date indiquée sous la fiche, pour la version d’entrée de gamme. Nous ne reprenons ni les promotions d’une boutique ni les prix du reconditionné. Quand la marque ne publie pas une donnée, la case dit « non publié ».</p>
+    <h2>Une seule règle pour l’autonomie</h2><p>Les autonomies annoncées par les marques ne se comparent pas entre elles ; nous les affichons telles quelles, et à côté une autonomie estimée avec la même règle pour tous, expliquée dans la <a href={route('method', lang)}>méthode</a>. Elle est toujours appelée « estimée ».</p>
+    <h2>Rythme de relecture</h2><p>Les fiches des vélos et les aides locales sont relues au moins tous les trois mois, et dès qu’un lecteur signale un changement ; une aide qui annonce une date de fin est relue à cette date. Les règles du code de la route sont relues une fois par an. Des tests automatiques vérifient chaque calcul.</p>
+    <h2>Pas d’avis inventé</h2><p>Nous n’avons pas essayé tous les vélos du site et nous ne publions ni note ni classement de confort ou de qualité. Les fiches disent ce que publie la marque et ce que l’on peut en calculer.</p>
+    <h2>Corrections</h2><p>Une erreur confirmée est corrigée sans délai et la date de la page change avec elle.</p>
+    <p class="text-sm">Dernière mise à jour : {displayDate(LAST_UPDATED, LANG_TAGS[lang])}.</p>
+  </div>
+</PageLayout>

@@ -1,0 +1,33 @@
+import { AIDES, aideN, montantAide, R, P, type TypeVelo } from '../engine';
+import { T, eur, EX, vers, dateL, type L } from './_kit';
+import type { MiniSpec, MiniOut } from '../mini-types';
+/** Aide locale à l'achat : montant selon la collectivité, le type de vélo et son prix (aides.json). */
+const TYPES: Array<[TypeVelo, string, string]> = [['vae', 'Vélo à assistance électrique', 'Electric bike'], ['cargo', 'Vélo cargo électrique', 'Electric cargo bike'], ['pliant', 'Vélo pliant', 'Folding bike'], ['occasion', 'Occasion ou reconditionné', 'Used or refurbished'], ['adapte', 'Vélo adapté (handicap)', 'Adapted bike (disability)']];
+export default (l: L): MiniSpec => ({
+  title: T(l, 'Votre aide à l’achat', 'Your purchase grant'),
+  cta: '',
+  exemple: (v) => T(l, `Exemple : vélo à assistance électrique de ${eur(v.prix, l)}`, `Example: ${eur(v.prix, l)} electric bike`),
+  ensuite: { texte: T(l, 'Déposez la demande sur le site de la collectivité, facture au nom du demandeur, dans le délai qu’elle fixe.', 'Apply on the local authority’s site, with the invoice in the applicant’s name, within the deadline it sets.') },
+  memeEnsuite: 'Toutes les aides se demandent auprès de la collectivité, facture à l’appui : l’étape suivante ne change pas.',
+  inputs: [
+    { id: 'aide', label: T(l, 'Où habitez-vous ?', 'Where do you live?'), def: 0, choisir: T(l, 'Choisir une collectivité', 'Choose a local authority'), options: AIDES.map((a) => ({ value: String(a.n), label: a.nom[l] })), remember: 'cvae-aide' },
+    { id: 'type', label: T(l, 'Type de vélo', 'Type of bike'), def: 1, options: TYPES.map((t, i) => ({ value: String(i + 1), label: T(l, t[1], t[2]) })) },
+    { id: 'prix', label: T(l, 'Prix payé, TTC', 'Price paid, incl. VAT'), def: EX.prix, max: 20000, unit: '€', remember: 'cvae-prix' },
+  ],
+  run: (v): MiniOut => {
+    const a = aideN(v.aide);
+    if (!a) return { head: [T(l, 'Aide', 'Grant'), T(l, 'collectivité à choisir', 'choose a local authority')], rows: [], vide: true };
+    const t = TYPES[Math.max(0, Math.min(TYPES.length - 1, v.type - 1))][0];
+    const m = montantAide(a, t, v.prix), r = a.regles[t];
+    const src = `${P.sources[a.source].label[l]} (${T(l, 'lu le', 'read on')} ${dateL(P.retrieved_at, l)})`;
+    if (m === null || !r) return { head: [a.nom[l], T(l, 'pas d’aide pour ce type de vélo', 'no grant for this type of bike')], reponse: T(l, 'Pas d’aide pour ce vélo', 'No grant for this bike'), ton: 'defavorable',
+      rows: [[T(l, 'Conditions', 'Conditions'), a.conditions[l]]], ensuite: { texte: T(l, 'Il n’existe plus d’aide de l’État depuis le 14 février 2025 : seules les collectivités en versent.', 'There has been no national grant since 14 February 2025: only local authorities pay one.'), lien: vers(l, 'prime-velo-electrique', 'Toutes les aides relevées', 'All the grants we checked') }, sources: src };
+    return {
+      head: [a.revenu ? T(l, `${a.nom[l]} : au mieux, selon vos revenus`, `${a.nom[l]}: at best, depending on income`) : a.nom[l], eur(m, l)],
+      rows: [[T(l, 'Prix restant à payer', 'Price left to pay'), eur(Math.max(0, v.prix - m), l)], [T(l, 'Règle', 'Rule'), T(l, `${r.pct} % du prix ${r.base === 'HT' ? 'hors taxes' : 'payé'}, ${eur(r.plafond, l)} au plus`, `${r.pct}% of the price ${r.base === 'HT' ? 'before VAT' : 'paid'}, up to ${eur(r.plafond, l)}`)]],
+      alert: a.revenu ? a.revenu[l] : undefined,
+      details: [[T(l, 'Conditions', 'Conditions'), a.conditions[l]], [T(l, 'Aide de l’État', 'National grant'), T(l, `supprimée le ${dateL(R.bonus_etat_fin, l)}`, `ended on ${dateL(R.bonus_etat_fin, l)}`)]],
+      sources: src,
+    };
+  },
+});

@@ -1,0 +1,20 @@
+{
+ "accent": "#123C8C",
+ "symbol": "V",
+ "variants": [
+  {
+   "file": "og-fr.png",
+   "title": "Vélo électrique\nfiches, autonomie, coût réel",
+   "subtitle": "Prix de la marque · Batterie en Wh · VAE légal ou non · Aides locales",
+   "badge": "Comparateur indépendant · 2026",
+   "brand": "Compare VAE"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Electric bikes in France\nspecs, range, real cost",
+   "subtitle": "Brand list price · Battery Wh · Legal e-bike or not · Local grants",
+   "badge": "Independent comparison · 2026",
+   "brand": "Compare VAE"
+  }
+ ]
+}

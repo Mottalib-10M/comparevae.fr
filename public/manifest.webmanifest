@@ -1,0 +1,21 @@
+{
+ "name": "Compare VAE",
+ "short_name": "Compare VAE",
+ "description": "Vélo électrique en France : fiches modèles au prix de la marque, autonomie recalculée, catégories, règles du VAE, aides locales et coût contre la voiture.",
+ "start_url": "/fr/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#123C8C",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

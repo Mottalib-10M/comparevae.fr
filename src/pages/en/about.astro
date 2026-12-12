@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LANG_TAGS, AUTHOR_ROLE } from '../../data/site-config';
+import { displayDate } from '../../lib/format';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { P } from '../../lib/engine/params';
+import { VELOS, AIDES } from '../../lib/engine';
+const lang = 'en';
+const d = (i: string) => displayDate(i, LANG_TAGS[lang]);
+const nMarques = new Set(VELOS.map((v) => v.marqueId)).size;
+---
+<PageLayout title="Compare VAE: who publishes the comparison and how it is made" description="Who publishes Compare VAE, why an e-bike comparison that sells nothing, where the prices, ranges, rules and grants come from in France, and how to get in touch." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]} hero={{ h1: 'About Compare VAE', intro: AUTHOR_ROLE[lang] }}>
+  <div class="prose prose-slate max-w-none">
+    <p>Compare VAE is published by {AUTHOR_NAME}. VAE stands for vélo à assistance électrique, the French term for a pedal-assisted e-bike. The site compares {VELOS.length} e-bikes from {nMarques} brands sold in France, each with its photo, list price and spec sheet, and answers the questions that come before buying: what real range, is it a legal e-bike, what grant in my town, and how much do I save compared with the car.</p>
+    <h2>Why this comparison</h2>
+    <p>Search for an e-bike in France and the top results are shops and brands: each shows its own range of bikes and its own range figures, worked out its own way. We sell no bike. We record each brand’s published sheet, bring every range figure back to the same rule and say, for each model, whether it stays a bicycle in law or becomes a moped.</p>
+    <h2>Where the figures come from</h2>
+    <p>Price, motor, battery, weight and quoted range: each brand’s website, with the page cited and dated on every sheet. Rules for e-bikes, speed pedelecs and unrestricting: Service-Public, the DGCCRF consumer authority and the City of Paris. Purchase grants: the official page of {AIDES.length} local authorities. Car costs: the Ministry of the Economy’s mileage scale. Electricity: EDF’s Tarif Bleu price grid. Everything was read on {d(P.retrieved_at)}. Photos come from Wikimedia Commons or Flickr under free licences, with the author named under each image.</p>
+    <h2>What we are not</h2>
+    <p>{AUTHOR_NAME} is not a bike shop, a bike brand, an insurer or a government body. The site takes no commission, runs no affiliate links and passes on no data. It does not replace a test ride at a bike shop or reading the rules of a grant.</p>
+    <h2>Funding and data</h2><p>The site is free and needs no sign-up. The tools work in your browser: nothing you type is sent anywhere. If advertising ever appears, it will never sit above a tool or be presented as a bike recommendation.</p>
+    <h2>In French and English</h2><p>Every page exists in French and in English, for people living in France who are new to the local rules: the VAE category, speed pedelecs, metropolitan grants, the employer mobility allowance. French terms are kept and explained.</p>
+    <h2>Write to us</h2><p>A price has changed, a model has been replaced, a grant has closed: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a>, the <a href={route('method', lang)}>method</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+    <p class="text-sm text-navy-700">Sheets and rules read on <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+</PageLayout>

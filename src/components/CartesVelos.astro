@@ -1,0 +1,24 @@
+---
+/** Les vélos d'une marque ou d'une catégorie, en photo, avec prix, batterie et autonomie estimée ; lien vers la fiche. */
+import { velo, autonomie } from '../lib/engine';
+import { formatMoney, formatNumber } from '../lib/format';
+import { route, ROUTES, type Locale } from '../i18n/routes';
+interface Props { ids: string[]; lang: Locale; titre?: string }
+const { ids, lang, titre } = Astro.props;
+const fr = lang === 'fr';
+const vs = ids.map(velo);
+---
+<section class="mt-2" aria-label={titre ?? (fr ? 'Les vélos en photo' : 'The bikes in pictures')}>
+  {titre && <h2 class="titre-section mb-4 text-xl font-bold text-navy-900">{titre}</h2>}
+  <ul class="grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+    {vs.map((v) => { const href = ROUTES.some((r) => r.id === v.id) ? route(v.id, lang) : undefined; return (
+      <li class="carte-velo">
+        <img src={v.photo.fichier} width={v.photo.largeur} height={v.photo.hauteur} alt={v.photo.alt[lang]} loading="lazy" />
+        <div class="flex flex-1 flex-col p-3">
+          {href ? <a href={href} class="text-base font-semibold text-navy-900 underline decoration-bleu decoration-2 underline-offset-2">{v.marque} {v.modele}</a> : <span class="text-base font-semibold text-navy-900">{v.marque} {v.modele}</span>}
+          <p class="mt-1 text-sm text-navy-800">{fr ? 'Dès' : 'From'} {formatMoney(v.prix, 0, lang)} · {formatNumber(v.wh, 0, lang)} Wh · ≈ {formatNumber(autonomie(v.wh, 2), 0, lang)} km{v.poidsKg ? ` · ${formatNumber(v.poidsKg, v.poidsKg % 1 ? 1 : 0, lang)} kg` : ''}</p>
+          <p class="mt-auto pt-2 text-xs text-navy-600">{fr ? 'Photo' : 'Photo'} : {v.photo.auteur}, <a href={v.photo.licenceUrl} rel="nofollow noopener" target="_blank" class="underline">{v.photo.licence}</a></p>
+        </div>
+      </li>); })}
+  </ul>
+</section>

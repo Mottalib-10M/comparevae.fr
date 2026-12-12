@@ -1,0 +1,20 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES, LANG_TAGS } from '../../data/site-config';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { displayDate } from '../../lib/format';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Compare VAE: report a price or model that has changed, a closed grant, ask about the method or embed the commute cost calculator on your site." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false} hero={{ h1: 'Contact', intro: '' }}>
+  <div class="prose prose-slate max-w-none">
+    <p>One address, checked every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We sell no bikes and give no quotes: we cannot reserve a model or point you to a shop.</p>
+    <h2>Report a price, model or grant that has changed</h2>
+    <p>Tell us the bike or the local authority, the figure and the address of the official page where you read it. Do not send invoices or tax notices: we do not need them. What happens next is described in the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>Embed the calculator</h2>
+    <p>Employers, cycling associations, local authorities and blogs can embed the “e-bike or car” calculator for free with an iframe. The code is on the <a href={route('widget', lang)}>Embed the calculator</a> page.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of {SITE_NAMES[lang]}; details are in the <a href={route('terms', lang)}>legal notice</a>. Last updated: {displayDate(LAST_UPDATED, LANG_TAGS[lang])}.</p>
+  </div>
+</PageLayout>

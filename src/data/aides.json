@@ -1,0 +1,558 @@
+{
+ "_lisezmoi": "Aides locales à l'achat d'un vélo, lues sur la page officielle de chaque collectivité le 2026-12-12. pct = pourcentage de la base (HT ou TTC = prix payé), plafond en euros. Une aide sans page lisible n'entre pas ici.",
+ "tva": 0.2,
+ "aides": [
+  {
+   "id": "idfm",
+   "n": 1,
+   "nom": {
+    "fr": "Île-de-France Mobilités",
+    "en": "Île-de-France Mobilités"
+   },
+   "zone": {
+    "fr": "Toute l'Île-de-France",
+    "en": "The whole Île-de-France region"
+   },
+   "source": "idfm_aide",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 50,
+     "plafond": 400,
+     "base": "TTC"
+    },
+    "pliant": {
+     "pct": 50,
+     "plafond": 400,
+     "base": "TTC"
+    },
+    "cargo": {
+     "pct": 50,
+     "plafond": 600,
+     "base": "TTC"
+    },
+    "occasion": {
+     "pct": 50,
+     "plafond": 400,
+     "base": "TTC"
+    },
+    "adapte": {
+     "pct": 50,
+     "plafond": 1200,
+     "base": "TTC"
+    }
+   },
+   "revenu": null,
+   "conditions": {
+    "fr": "Résider en Île-de-France, être majeur, acheter chez un professionnel un vélo neuf ou reconditionné conforme aux normes, et le garder 3 ans sans le revendre. « Occasion » ne vaut ici que pour un vélo reconditionné vendu par un professionnel.",
+    "en": "Live in Île-de-France, be an adult, buy a new or refurbished bike that meets the standards from a professional seller, and keep it for 3 years without selling it. “Used” here only means a refurbished bike sold by a professional."
+   }
+  },
+  {
+   "id": "paris",
+   "n": 2,
+   "nom": {
+    "fr": "Ville de Paris",
+    "en": "City of Paris"
+   },
+   "zone": {
+    "fr": "Paris (résidence principale)",
+    "en": "Paris (main residence)"
+   },
+   "source": "paris_aides",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 50,
+     "plafond": 400,
+     "base": "HT"
+    },
+    "cargo": {
+     "pct": 33,
+     "plafond": 600,
+     "base": "HT"
+    },
+    "adapte": {
+     "pct": 50,
+     "plafond": 1500,
+     "base": "HT"
+    }
+   },
+   "revenu": {
+    "fr": "Revenu fiscal de référence par part de 10 000 € au plus (sauf vélo adapté).",
+    "en": "Reference tax income of €10,000 or less per tax share (except adapted bikes)."
+   },
+   "conditions": {
+    "fr": "Être majeur et habiter Paris (résidence principale), vélo neuf acheté après le 15 octobre 2022, homologué EN 15194 pour un VAE, sans batterie au plomb. Pas d'aide pour un vélo d'occasion. Versement en 4 à 6 mois.",
+    "en": "Be an adult living in Paris (main residence), new bike bought after 15 October 2022, EN 15194 approved for an e-bike, no lead battery. No grant for a used bike. Paid within 4 to 6 months."
+   }
+  },
+  {
+   "id": "lyon",
+   "n": 3,
+   "nom": {
+    "fr": "Métropole de Lyon",
+    "en": "Lyon Metropolis"
+   },
+   "zone": {
+    "fr": "Les 58 communes de la Métropole de Lyon",
+    "en": "The 58 towns of Lyon Metropolis"
+   },
+   "source": "aide_lyon",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 50,
+     "plafond": 400,
+     "base": "TTC"
+    },
+    "pliant": {
+     "pct": 50,
+     "plafond": 400,
+     "base": "TTC"
+    },
+    "occasion": {
+     "pct": 50,
+     "plafond": 400,
+     "base": "TTC"
+    },
+    "cargo": {
+     "pct": 50,
+     "plafond": 900,
+     "base": "TTC",
+     "paliers": [
+      [
+       2500,
+       700
+      ]
+     ]
+    },
+    "adapte": {
+     "pct": 50,
+     "plafond": 1500,
+     "base": "TTC"
+    }
+   },
+   "revenu": {
+    "fr": "400 € si le revenu fiscal de référence par part ne dépasse pas 12 231 €, 100 € jusqu’à 26 200 € par part (cargo : 700 € ou 900 € selon le prix, adapté : 1 500 €, au mieux).",
+    "en": "€400 if the reference tax income per share is at most €12,231, €100 up to €26,200 per share (cargo: €700 or €900 depending on price, adapted: €1,500, at best)."
+   },
+   "conditions": {
+    "fr": "Dès 16 ans, résidence principale dans la Métropole, achat dans un commerce implanté sur le territoire (pas sur internet), VAE ou pliant de 3 200 € TTC au plus, achats de 2026 demandés avant le 31 janvier 2027 sur Toodego, une aide tous les 4 ans.",
+    "en": "Aged 16 or over, main residence in the Metropolis, bought from a shop located there (not online), e-bike or folding bike at most €3,200 incl. VAT, 2026 purchases claimed on Toodego by 31 January 2027, one grant every 4 years."
+   }
+  },
+  {
+   "id": "bordeaux",
+   "n": 4,
+   "nom": {
+    "fr": "Bordeaux Métropole",
+    "en": "Bordeaux Metropolis"
+   },
+   "zone": {
+    "fr": "Habiter ou travailler dans l’une des 28 communes",
+    "en": "Live or work in one of the 28 towns"
+   },
+   "source": "aide_bordeaux",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 100,
+     "plafond": 250,
+     "base": "forfait"
+    },
+    "pliant": {
+     "pct": 100,
+     "plafond": 250,
+     "base": "forfait"
+    },
+    "occasion": {
+     "pct": 100,
+     "plafond": 250,
+     "base": "forfait"
+    },
+    "cargo": {
+     "pct": 100,
+     "plafond": 350,
+     "base": "forfait"
+    },
+    "adapte": {
+     "pct": 100,
+     "plafond": 350,
+     "base": "forfait"
+    }
+   },
+   "revenu": {
+    "fr": "Forfait de 250 € si le revenu fiscal de référence par part ne dépasse pas 7 100 €, 200 € jusqu’à 15 400 €, 100 € jusqu’à 24 900 € (cargo et adapté : 350, 250 ou 100 €).",
+    "en": "Flat €250 if the reference tax income per share is at most €7,100, €200 up to €15,400, €100 up to €24,900 (cargo and adapted: €350, €250 or €100)."
+   },
+   "conditions": {
+    "fr": "Vélo neuf ou d’occasion acheté chez un professionnel depuis moins d’un an, certificat d’homologation ; les dernières aides 2026 sont instruites dans la limite des crédits.",
+    "en": "New or used bike bought from a professional less than a year ago, approval certificate; the last 2026 grants are processed while funds last."
+   }
+  },
+  {
+   "id": "toulouse",
+   "n": 5,
+   "nom": {
+    "fr": "Toulouse Métropole",
+    "en": "Toulouse Metropolis"
+   },
+   "zone": {
+    "fr": "Les 37 communes de Toulouse Métropole",
+    "en": "The 37 towns of Toulouse Metropolis"
+   },
+   "source": "aide_toulouse",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 40,
+     "plafond": 250,
+     "base": "HT"
+    },
+    "occasion": {
+     "pct": 40,
+     "plafond": 250,
+     "base": "HT"
+    },
+    "cargo": {
+     "pct": 40,
+     "plafond": 600,
+     "base": "HT"
+    },
+    "adapte": {
+     "pct": 40,
+     "plafond": 600,
+     "base": "HT"
+    }
+   },
+   "revenu": {
+    "fr": "Plafond de 250 € si le revenu fiscal de référence par part ne dépasse pas 18 800 €, 200 € jusqu’à 35 052 € (cargo ou adapté électrique : 600 ou 500 €).",
+    "en": "Cap of €250 if the reference tax income per share is at most €18,800, €200 up to €35,052 (electric cargo or adapted: €600 or €500)."
+   },
+   "conditions": {
+    "fr": "Majeur, résidence principale dans la métropole, un vélo par personne, vélo marqué et gardé 3 ans, attestation du vendeur pour l’occasion ; dans la limite des crédits.",
+    "en": "Adult, main residence in the metropolis, one bike per person, bike marked and kept 3 years, seller’s certificate for a used bike; while funds last."
+   }
+  },
+  {
+   "id": "marseille",
+   "n": 6,
+   "nom": {
+    "fr": "Métropole Aix-Marseille-Provence (ZFE de Marseille)",
+    "en": "Aix-Marseille-Provence Metropolis (Marseille low-emission zone)"
+   },
+   "zone": {
+    "fr": "Habiter la Métropole et vivre, travailler ou étudier dans la ZFE de Marseille",
+    "en": "Live in the Metropolis and live, work or study in the Marseille low-emission zone"
+   },
+   "source": "aide_marseille",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 50,
+     "plafond": 400,
+     "base": "TTC"
+    },
+    "occasion": {
+     "pct": 50,
+     "plafond": 400,
+     "base": "TTC"
+    },
+    "cargo": {
+     "pct": 50,
+     "plafond": 800,
+     "base": "TTC"
+    },
+    "adapte": {
+     "pct": 50,
+     "plafond": 800,
+     "base": "TTC"
+    }
+   },
+   "revenu": null,
+   "conditions": {
+    "fr": "Majeur, facture d’un professionnel postérieure au 1er novembre 2024 avec numéro d’identification du vélo, pas de revente pendant 2 ans, aides ouvertes jusqu’au 31 octobre 2027 d’après le règlement.",
+    "en": "Adult, invoice from a professional dated after 1 November 2024 with the bike’s identification number, no resale for 2 years, grants open until 31 October 2027 according to the rules."
+   }
+  },
+  {
+   "id": "nantes",
+   "n": 7,
+   "nom": {
+    "fr": "Nantes Métropole",
+    "en": "Nantes Metropolis"
+   },
+   "zone": {
+    "fr": "Les communes de Nantes Métropole",
+    "en": "The towns of Nantes Metropolis"
+   },
+   "source": "aide_nantes",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 90,
+     "plafond": 800,
+     "base": "TTC"
+    },
+    "occasion": {
+     "pct": 90,
+     "plafond": 800,
+     "base": "TTC"
+    },
+    "cargo": {
+     "pct": 90,
+     "plafond": 1500,
+     "base": "TTC"
+    }
+   },
+   "revenu": {
+    "fr": "Quotient familial de 900 au plus : 90 % du prix plafonné à 800 € jusqu’à 350, 70 % et 500 € jusqu’à 500, 50 % et 250 € jusqu’à 750, 30 % et 150 € jusqu’à 900 (cargo : 1 500 € au mieux).",
+    "en": "Family quotient of 900 or less: 90% of the price capped at €800 up to 350, 70% and €500 up to 500, 50% and €250 up to 750, 30% and €150 up to 900 (cargo: €1,500 at best)."
+   },
+   "conditions": {
+    "fr": "Majeur domicilié dans la métropole, achat chez un professionnel du cycle depuis moins d’un an, une aide tous les 3 ans ; avance au vélociste partenaire si le quotient ne dépasse pas 500.",
+    "en": "Adult living in the metropolis, bought from a bike professional less than a year ago, one grant every 3 years; paid upfront to a partner shop if the quotient is 500 or less."
+   }
+  },
+  {
+   "id": "strasbourg",
+   "n": 8,
+   "nom": {
+    "fr": "Eurométropole de Strasbourg",
+    "en": "Strasbourg Eurometropolis"
+   },
+   "zone": {
+    "fr": "Les 33 communes de l’Eurométropole",
+    "en": "The 33 towns of the Eurometropolis"
+   },
+   "source": "aide_strasbourg",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 100,
+     "plafond": 500,
+     "base": "forfait"
+    },
+    "cargo": {
+     "pct": 100,
+     "plafond": 500,
+     "base": "forfait"
+    }
+   },
+   "revenu": {
+    "fr": "VAE neuf : 300 à 500 € selon le revenu fiscal de référence par part (26 200 € au plus) ; cargo électrique neuf : 500 € sans condition de revenu.",
+    "en": "New e-bike: €300 to €500 depending on the reference tax income per share (€26,200 at most); new electric cargo bike: €500 with no income condition."
+   },
+   "conditions": {
+    "fr": "Dispositif VAE terminé le 31 décembre 2026. Achat chez un revendeur partenaire « Véloptimiste » de l’Eurométropole, demande dans les 3 mois, pas de revente pendant 3 ans ; pas d’aide pour un VAE d’occasion.",
+    "en": "The e-bike scheme ends on 31 December 2026. Bought from a “Véloptimiste” partner shop in the Eurometropolis, apply within 3 months, no resale for 3 years; no grant for a used e-bike."
+   }
+  },
+  {
+   "id": "montpellier",
+   "n": 9,
+   "nom": {
+    "fr": "Montpellier Méditerranée Métropole",
+    "en": "Montpellier Metropolis"
+   },
+   "zone": {
+    "fr": "Habitants de la Métropole, plus de 18 ans",
+    "en": "Residents of the Metropolis, aged over 18"
+   },
+   "source": "aide_montpellier",
+   "statut": "en_vigueur",
+   "regles": {
+    "occasion": {
+     "pct": 50,
+     "plafond": 200,
+     "base": "TTC"
+    }
+   },
+   "revenu": null,
+   "conditions": {
+    "fr": "Seulement pour un VAE d’occasion ou un kit, acheté dans un commerce de la Métropole jusqu’au 31 décembre 2026 ; aucune aide affichée pour un VAE neuf ; pas de revente avant 3 ans.",
+    "en": "Only for a used e-bike or a conversion kit, bought from a shop in the Metropolis until 31 December 2026; no grant shown for a new e-bike; no resale within 3 years."
+   }
+  },
+  {
+   "id": "rouen",
+   "n": 10,
+   "nom": {
+    "fr": "Métropole Rouen Normandie",
+    "en": "Rouen Normandie Metropolis"
+   },
+   "zone": {
+    "fr": "Les 71 communes de la Métropole",
+    "en": "The 71 towns of the Metropolis"
+   },
+   "source": "aide_rouen",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 50,
+     "plafond": 500,
+     "base": "TTC"
+    },
+    "pliant": {
+     "pct": 50,
+     "plafond": 500,
+     "base": "TTC"
+    },
+    "occasion": {
+     "pct": 50,
+     "plafond": 500,
+     "base": "TTC"
+    },
+    "cargo": {
+     "pct": 50,
+     "plafond": 1000,
+     "base": "TTC"
+    },
+    "adapte": {
+     "pct": 50,
+     "plafond": 1500,
+     "base": "TTC"
+    }
+   },
+   "revenu": {
+    "fr": "50 % plafonné à 500 € si le revenu fiscal de référence par part ne dépasse pas 15 400 €, sinon 30 % plafonné à 300 € (cargo : 1 000 ou 600 €).",
+    "en": "50% capped at €500 if the reference tax income per share is at most €15,400, otherwise 30% capped at €300 (cargo: €1,000 or €600)."
+   },
+   "conditions": {
+    "fr": "Avoir loué un vélo LOVÉLO au moins un mois AVANT l’achat, vélo de 4 000 € TTC au plus acheté chez un professionnel, pas de revente pendant 5 ans ; « occasion » = reconditionné.",
+    "en": "You must have rented a LOVÉLO bike for at least a month BEFORE buying, bike at most €4,000 incl. VAT bought from a professional, no resale for 5 years; “used” means refurbished."
+   }
+  },
+  {
+   "id": "toulon",
+   "n": 11,
+   "nom": {
+    "fr": "Métropole Toulon Provence Méditerranée",
+    "en": "Toulon Provence Méditerranée Metropolis"
+   },
+   "zone": {
+    "fr": "Les communes de la Métropole TPM",
+    "en": "The towns of the TPM Metropolis"
+   },
+   "source": "aide_toulon",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 40,
+     "plafond": 300,
+     "base": "TTC"
+    },
+    "occasion": {
+     "pct": 40,
+     "plafond": 300,
+     "base": "TTC"
+    },
+    "cargo": {
+     "pct": 40,
+     "plafond": 1000,
+     "base": "TTC"
+    },
+    "adapte": {
+     "pct": 40,
+     "plafond": 1000,
+     "base": "TTC"
+    }
+   },
+   "revenu": {
+    "fr": "40 % du prix plafonné à 300 € si le revenu fiscal de référence par part ne dépasse pas 18 000 € ; au-delà, forfait de 100 €.",
+    "en": "40% of the price capped at €300 if the reference tax income per share is at most €18,000; above that, a flat €100."
+   },
+   "conditions": {
+    "fr": "VAE conforme EN 15194 acheté chez un professionnel, une aide par foyer fiscal pour 8 ans, même en cas de vol, pas de revente avant 5 ans.",
+    "en": "EN 15194 compliant e-bike bought from a professional, one grant per tax household every 8 years, even after theft, no resale within 5 years."
+   }
+  },
+  {
+   "id": "saintetienne",
+   "n": 12,
+   "nom": {
+    "fr": "Saint-Étienne Métropole",
+    "en": "Saint-Étienne Metropolis"
+   },
+   "zone": {
+    "fr": "Habitants de la Métropole",
+    "en": "Residents of the Metropolis"
+   },
+   "source": "aide_saintetienne",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 100,
+     "plafond": 200,
+     "base": "forfait"
+    }
+   },
+   "revenu": null,
+   "conditions": {
+    "fr": "VAE neuf facturé à partir du 1er janvier 2026, jusqu’à épuisement de l’enveloppe, aucune aide de la Métropole reçue de 2016 à 2025, pas de revente pendant 3 ans. Le règlement complet n’a pas pu être lu : la condition de revenu éventuelle n’est pas indiquée ici.",
+    "en": "New e-bike invoiced from 1 January 2026, until the budget runs out, no Metropolis grant received from 2016 to 2025, no resale for 3 years. The full rules could not be read: any income condition is not shown here."
+   }
+  },
+  {
+   "id": "angers",
+   "n": 13,
+   "nom": {
+    "fr": "Angers Loire Métropole",
+    "en": "Angers Loire Metropolis"
+   },
+   "zone": {
+    "fr": "Habitants du territoire",
+    "en": "Residents of the area"
+   },
+   "source": "aide_angers",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 25,
+     "plafond": 200,
+     "base": "TTC"
+    },
+    "cargo": {
+     "pct": 25,
+     "plafond": 400,
+     "base": "TTC"
+    }
+   },
+   "revenu": null,
+   "conditions": {
+    "fr": "Vélo adulte neuf ; demande en ligne avec un compte A’tout ou par dossier papier.",
+    "en": "New adult bike; apply online with an A’tout account or on paper."
+   }
+  },
+  {
+   "id": "occitanie",
+   "n": 14,
+   "nom": {
+    "fr": "Région Occitanie (éco-chèque mobilité)",
+    "en": "Occitanie Region (mobility eco-cheque)"
+   },
+   "zone": {
+    "fr": "Toute la région Occitanie",
+    "en": "The whole Occitanie region"
+   },
+   "source": "aide_occitanie",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 100,
+     "plafond": 200,
+     "base": "forfait"
+    }
+   },
+   "revenu": {
+    "fr": "Revenu fiscal de référence par part de 14 089 € au plus.",
+    "en": "Reference tax income of €14,089 or less per share."
+   },
+   "conditions": {
+    "fr": "VAE neuf acheté chez un professionnel installé en Occitanie, dossier dans les 6 mois, pas de revente dans les 12 mois ; se cumule avec l’aide de Toulouse Métropole.",
+    "en": "New e-bike bought from a professional based in Occitanie, apply within 6 months, no resale within 12 months; can be combined with Toulouse Metropolis’s grant."
+   }
+  }
+ ]
+}

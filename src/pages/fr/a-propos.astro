@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LANG_TAGS, AUTHOR_ROLE } from '../../data/site-config';
+import { displayDate } from '../../lib/format';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { P } from '../../lib/engine/params';
+import { VELOS, AIDES } from '../../lib/engine';
+const lang = 'fr';
+const d = (i: string) => displayDate(i, LANG_TAGS[lang]);
+const nMarques = new Set(VELOS.map((v) => v.marqueId)).size;
+---
+<PageLayout title="Compare VAE : qui édite le comparateur et comment il est fait" description="Qui édite Compare VAE, pourquoi un comparateur de vélos électriques qui ne vend rien, d’où viennent les prix, les autonomies, les règles et les aides, et comment nous écrire." lang={lang} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Accueil', path: route('home', lang) }, { name: 'À propos', path: route('about', lang) }])]} breadcrumbs={[{ label: 'À propos' }]} hero={{ h1: 'À propos de Compare VAE', intro: AUTHOR_ROLE[lang] }}>
+  <div class="prose prose-slate max-w-none">
+    <p>Compare VAE est édité par {AUTHOR_NAME}. Le site compare {VELOS.length} vélos à assistance électrique de {nMarques} marques vendues en France, chacun avec sa photo, son prix public et sa fiche technique, et il répond aux questions qui viennent avant l’achat : quelle autonomie réelle, est-ce bien un VAE au sens de la loi, quelle aide dans ma ville, et combien je gagne par rapport à la voiture.</p>
+    <h2>Pourquoi ce comparateur</h2>
+    <p>Quand on cherche « vélo électrique », les premiers résultats sont des boutiques et des marques : chacune présente sa gamme et ses propres autonomies, calculées à sa façon. Nous ne vendons aucun vélo. Nous relevons la fiche publiée par chaque marque, nous ramenons toutes les autonomies à la même règle et nous disons, pour chaque modèle, s’il reste un vélo ou s’il devient un cyclomoteur.</p>
+    <h2>D’où viennent les chiffres</h2>
+    <p>Prix, moteur, batterie, poids et autonomie annoncée : le site de chaque marque, page citée et datée sur chaque fiche. Règles du VAE, du speed bike et du débridage : Service-Public, la DGCCRF et la Ville de Paris. Aides à l’achat : la page officielle de {AIDES.length} collectivités. Coût de la voiture : le barème kilométrique du ministère de l’Économie. Électricité : la grille du Tarif Bleu d’EDF. Tout a été lu le {d(P.retrieved_at)}. Les photos viennent de Wikimedia Commons ou de Flickr, sous licence libre, avec le nom de l’auteur sous chaque image.</p>
+    <h2>Ce que nous ne sommes pas</h2>
+    <p>{AUTHOR_NAME} n’est ni un vendeur de vélos, ni une marque, ni un assureur, ni une administration. Le site ne touche aucune commission, ne propose aucun lien d’affiliation et ne transmet aucune donnée. Il ne remplace ni l’essai du vélo chez un vélociste ni la lecture du règlement d’une aide.</p>
+    <h2>Financement et données</h2><p>Le site est gratuit et sans inscription. Les outils calculent dans votre navigateur : rien de ce que vous saisissez n’est envoyé. Si de la publicité paraît un jour, elle ne sera jamais placée au-dessus d’un outil, ni présentée comme un choix de vélo.</p>
+    <h2>En anglais</h2><p>Chaque page existe aussi en anglais, pour les personnes installées en France qui découvrent les règles locales : catégorie VAE, speed bike, aides des métropoles, forfait mobilités durables. Les termes français y sont gardés et expliqués.</p>
+    <h2>Nous écrire</h2><p>Un prix a changé, un modèle est remplacé, une aide a fermé : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Voir aussi la <a href={route('editorial', lang)}>politique éditoriale</a>, la <a href={route('method', lang)}>méthode</a> et les <a href={route('terms', lang)}>mentions légales</a>.</p>
+    <p class="text-sm text-navy-700">Fiches et règles lues le <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>.</p>
+  </div>
+</PageLayout>

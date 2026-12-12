@@ -1,0 +1,240 @@
+{
+ "_lisezmoi": "Paramètres du site (MASTERFACTORY §4) : sources datées et personnage d'exemple. Règles et prix de référence : regles-2026.json ; fiches des vélos : velos.json ; aides locales : aides.json. Chaque source porte published (date affichée par la page) et retrieved (date de lecture).",
+ "year": 2026,
+ "retrieved_at": "2026-12-12",
+ "valid_from": "2026-01-01",
+ "valid_to": "2026-12-31",
+ "sources": {
+  "sp_bonus": {
+   "url": "https://www.service-public.gouv.fr/particuliers/actualites/A15906",
+   "label": {
+    "fr": "Service-Public : bonus vélo et prime à la conversion, fin en février 2025",
+    "en": "Service-Public: e-bike bonus and scrappage grant ended in February 2025"
+   },
+   "published": "2026-05-18",
+   "retrieved": "2026-12-12"
+  },
+  "sp_immat": {
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F32294",
+   "label": {
+    "fr": "Service-Public : faut-il immatriculer un vélo électrique ?",
+    "en": "Service-Public: does an electric bike need registering?"
+   },
+   "published": "2024-06-25",
+   "retrieved": "2026-12-12"
+  },
+  "sp_assurance": {
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2697",
+   "label": {
+    "fr": "Service-Public : faut-il être assuré pour rouler à vélo ou en trottinette ?",
+    "en": "Service-Public: insurance for bikes and e-scooters"
+   },
+   "published": "2025-11-13",
+   "retrieved": "2026-12-12"
+  },
+  "sp_fmd": {
+   "url": "https://www.service-public.gouv.fr/particuliers/actualites/A14046",
+   "label": {
+    "fr": "Service-Public : remboursement des frais de transport domicile-travail (forfait mobilités durables)",
+    "en": "Service-Public: commuting costs and the sustainable mobility allowance"
+   },
+   "published": "2026-10-28",
+   "retrieved": "2026-12-12"
+  },
+  "paris_speedbike": {
+   "url": "https://www.paris.fr/pages/speedbike-velos-trottinettes-quels-sont-vos-devoirs-32680",
+   "label": {
+    "fr": "Ville de Paris : speedbike, vélos, trottinettes, quels sont vos devoirs ?",
+    "en": "City of Paris: speed pedelecs, bikes, scooters, your obligations"
+   },
+   "published": "2026-08-10",
+   "retrieved": "2026-12-12"
+  },
+  "paris_aides": {
+   "url": "https://www.paris.fr/services-et-infos-pratiques/deplacements-et-stationnement/deplacements/lutte-contre-la-pollution-les-aides-a-la-mobilite-5373",
+   "label": {
+    "fr": "Ville de Paris : les aides financières à l'écomobilité",
+    "en": "City of Paris: financial help for clean mobility"
+   },
+   "published": "2026-12-03",
+   "retrieved": "2026-12-12"
+  },
+  "idfm_aide": {
+   "url": "https://www.iledefrance-mobilites.fr/editorial/aide-achat-velos",
+   "label": {
+    "fr": "Île-de-France Mobilités : aide à l'achat de vélos",
+    "en": "Île-de-France Mobilités: bike purchase grant"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "dgccrf_debridage": {
+   "url": "https://www.economie.gouv.fr/dgccrf/trottinettes-electriques-les-conseils-pour-un-achat-et-une-utilisation-en-toute-securite",
+   "label": {
+    "fr": "DGCCRF : débridage interdit, articles L. 317-1 et L. 317-5 du code de la route",
+    "en": "DGCCRF: unrestricting is banned, articles L. 317-1 and L. 317-5 of the French highway code"
+   },
+   "published": "2025-11-20",
+   "retrieved": "2026-12-12"
+  },
+  "dgccrf_vae": {
+   "url": "https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/bicyclette-et-velo-assistance-electrique-conseils-pour-un-achat-en",
+   "label": {
+    "fr": "DGCCRF : bicyclette et vélo à assistance électrique, conseils pour un achat",
+    "en": "DGCCRF: bicycles and e-bikes, buying advice"
+   },
+   "published": "2026-07-29",
+   "retrieved": "2026-12-12"
+  },
+  "edf_bleu": {
+   "url": "https://particulier.edf.fr/content/dam/2-Actifs/Documents/Offres/Grille_prix_Tarif_Bleu.pdf",
+   "label": {
+    "fr": "EDF : grille de prix du Tarif Bleu applicable au 1er août 2026",
+    "en": "EDF: regulated Tarif Bleu price grid from 1 August 2026"
+   },
+   "published": "2026-08-01",
+   "retrieved": "2026-12-12"
+  },
+  "bercy_bareme": {
+   "url": "https://www.economie.gouv.fr/particuliers/bareme-kilometrique",
+   "label": {
+    "fr": "Ministère de l'Économie : barème kilométrique 2026",
+    "en": "French Ministry of the Economy: 2026 mileage allowance scale"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "aide_lyon": {
+   "url": "https://avelo.grandlyon.com/choisir-son-velo/les-aides",
+   "label": {
+    "fr": "Métropole de Lyon : les aides à l'achat d'un vélo",
+    "en": "Lyon Metropolis: bike purchase grants"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "aide_bordeaux": {
+   "url": "https://sedeplacer.bordeaux-metropole.fr/a-velo/me-deplacer-a-velo/offres-velo/laide-a-lachat-velo",
+   "label": {
+    "fr": "Bordeaux Métropole : l'aide à l'achat vélo",
+    "en": "Bordeaux Metropolis: bike purchase grant"
+   },
+   "retrieved": "2026-12-12",
+   "published": "2026-11-12"
+  },
+  "aide_toulouse": {
+   "url": "https://metropole.toulouse.fr/demarches/demander-la-prime-velo",
+   "label": {
+    "fr": "Toulouse Métropole : demander la prime vélo",
+    "en": "Toulouse Metropolis: apply for the bike grant"
+   },
+   "retrieved": "2026-12-12",
+   "published": "2026-10-13"
+  },
+  "aide_marseille": {
+   "url": "https://ampmetropole.fr/wp-content/uploads/2024/11/96120_Annexe-1-2-particulier-1.pdf",
+   "label": {
+    "fr": "Métropole Aix-Marseille-Provence : règlement des aides ZFE aux particuliers",
+    "en": "Aix-Marseille-Provence Metropolis: low-emission zone grant rules for individuals"
+   },
+   "retrieved": "2026-12-12",
+   "published": "2024-10-14"
+  },
+  "aide_nantes": {
+   "url": "https://metropole.nantes.fr/aides-achat-velo",
+   "label": {
+    "fr": "Nantes Métropole : aides à l'achat de vélo",
+    "en": "Nantes Metropolis: bike purchase grants"
+   },
+   "retrieved": "2026-12-12",
+   "published": "2026-03-16"
+  },
+  "aide_strasbourg": {
+   "url": "https://www.strasbourg.eu/aides-achat",
+   "label": {
+    "fr": "Eurométropole de Strasbourg : aides à l'achat de vélos",
+    "en": "Strasbourg Eurometropolis: bike purchase grants"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "aide_montpellier": {
+   "url": "https://www.montpellier.fr/vie-quotidienne/vivre-ici/se-deplacer/je-me-deplace-a-velo/aides-pour-acheter-ou-reparer-mon-velo",
+   "label": {
+    "fr": "Montpellier : aides pour acheter ou réparer mon vélo",
+    "en": "Montpellier: help to buy or repair a bike"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "aide_rouen": {
+   "url": "https://demarches.metropole-rouen-normandie.fr/media/uploads/2026/09/21/c2026_0230_reglement.pdf",
+   "label": {
+    "fr": "Métropole Rouen Normandie : règlement de l'aide à l'achat d'un vélo spécifique",
+    "en": "Rouen Normandie Metropolis: specific bike purchase grant rules"
+   },
+   "retrieved": "2026-12-12",
+   "published": "2026-05-15"
+  },
+  "aide_toulon": {
+   "url": "https://metropoletpm.fr/demarches/demander-laide-lachat-dun-velo-assistance-electrique-vae",
+   "label": {
+    "fr": "Métropole TPM : aide à l'achat d'un vélo à assistance électrique",
+    "en": "TPM Metropolis: e-bike purchase grant"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "aide_saintetienne": {
+   "url": "https://www.saint-etienne-metropole.fr/form/aide-VAE",
+   "label": {
+    "fr": "Saint-Étienne Métropole : aide à l'achat d'un VAE",
+    "en": "Saint-Étienne Metropolis: e-bike purchase grant"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "aide_angers": {
+   "url": "https://www.angersloiremetropole.fr/mon-quotidien/mobilites/velo/aide-a-l-achat-d-un-velo-neuf/index.html",
+   "label": {
+    "fr": "Angers Loire Métropole : aide à l'achat d'un vélo neuf",
+    "en": "Angers Loire Metropolis: new bike purchase grant"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "aide_occitanie": {
+   "url": "https://www.laregion.fr/Eco-cheque-mobilite-velo-a-assistance-electrique",
+   "label": {
+    "fr": "Région Occitanie : éco-chèque mobilité vélo à assistance électrique",
+    "en": "Occitanie Region: e-bike mobility eco-cheque"
+   },
+   "retrieved": "2026-12-12"
+  },
+  "sp_edpm": {
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F308",
+   "label": {
+    "fr": "Service-Public : circulation à trottinette électrique, hoverboard, gyropode, cyclomobile léger",
+    "en": "Service-Public: riding e-scooters, hoverboards, gyropods and light electric balance bikes"
+   },
+   "published": "2026-08-11",
+   "retrieved": "2026-12-12"
+  }
+ },
+ "exemple": {
+  "_regle": "Un seul personnage d'exemple pour tout le site (MASTERFACTORY §9.3).",
+  "description": {
+   "fr": "Exemple : 8 km pour aller au travail, 4 jours par semaine, vélo de 2 500 €, batterie de 500 Wh, à la place d'une voiture essence de 5 CV",
+   "en": "Example: an 8 km ride to work, 4 days a week, a €2,500 bike with a 500 Wh battery, instead of a 5 CV petrol car"
+  },
+  "valeurs": {
+   "km": 8,
+   "jours": 4,
+   "semaines": 45,
+   "prix": 2500,
+   "aide": 0,
+   "fmd": 0,
+   "cv": 5,
+   "carbu": 1,
+   "ans": 5,
+   "entretien": 150,
+   "wh": 500,
+   "mode": 2,
+   "budget": 2500,
+   "usage": 0,
+   "sante": 100
+  }
+ }
+}

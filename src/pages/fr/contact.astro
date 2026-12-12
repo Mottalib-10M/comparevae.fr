@@ -1,0 +1,20 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES, LANG_TAGS } from '../../data/site-config';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { displayDate } from '../../lib/format';
+import { route } from '../../i18n/routes';
+const lang = 'fr';
+---
+<PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Écrire à l’éditeur de Compare VAE : signaler un prix ou un modèle qui a changé, une aide fermée, poser une question de méthode ou intégrer le calculateur de trajet." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false} hero={{ h1: 'Contact', intro: '' }}>
+  <div class="prose prose-slate max-w-none">
+    <p>Une seule adresse, relevée chaque semaine : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Nous ne vendons pas de vélo et ne faisons pas de devis : nous ne pouvons ni réserver un modèle ni vous orienter vers une boutique.</p>
+    <h2>Signaler un prix, un modèle ou une aide qui a changé</h2>
+    <p>Indiquez le vélo ou la collectivité, le chiffre et l’adresse de la page officielle où vous l’avez lu. N’envoyez ni facture ni avis d’impôt : nous n’en avons pas besoin. La marche suivie est décrite dans la <a href={route('editorial', lang)}>politique éditoriale</a>.</p>
+    <h2>Intégrer le calculateur</h2>
+    <p>Employeurs, associations de cyclistes, collectivités et blogs peuvent intégrer gratuitement le calculateur « vélo électrique ou voiture » par iframe. Le code est sur la page <a href={route('widget', lang)}>Intégrer le calculateur</a>.</p>
+    <h2>Éditeur</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} répond du contenu de {SITE_NAMES[lang]} ; le détail figure dans les <a href={route('terms', lang)}>mentions légales</a>. Dernière mise à jour : {displayDate(LAST_UPDATED, LANG_TAGS[lang])}.</p>
+  </div>
+</PageLayout>

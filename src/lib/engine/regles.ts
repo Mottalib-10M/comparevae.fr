@@ -1,0 +1,57 @@
+/** Règles et coûts (fonctions pures) : statut légal, coût d'un trajet contre la voiture, recharge. Chiffres : regles-2026.json. */
+import R from '../../data/regles-2026.json';
+export { R };
+
+export type Statut = 'vae' | 'sans_pedalage' | 'l1ea' | 'l1eb' | 'non_route';
+/**
+ * Catégorie d'un vélo électrique d'après Service-Public (F32294) : assistance seulement en pédalant, coupée à 25 km/h,
+ * moteur de 250 W au plus = cycle (VAE) ; 251 à 1 000 W assisté jusqu'à 25 km/h = cyclomoteur L1e-A ; assistance
+ * jusqu'à 45 km/h = cyclomoteur L1e-B (speedbike). Un moteur qui pousse sans pédaler n'est pas une assistance au
+ * pédalage : l'engin sort des cycles ; à 25 km/h au plus, ce peut être un engin de déplacement personnel motorisé
+ * (cyclomobile léger, Service-Public F308) ou un cyclomoteur, selon son homologation. Au-delà de 45 km/h : hors de ces cas.
+ */
+export function statut(puissanceW: number, coupureKmh: number, sansPedaler: boolean): Statut {
+  const V = R.vae;
+  if (coupureKmh > V.speedbike_vitesse_kmh) return 'non_route';
+  if (coupureKmh > V.vitesse_coupure_kmh) return 'l1eb';
+  if (sansPedaler) return 'sans_pedalage';
+  if (puissanceW <= V.puissance_max_w) return 'vae';
+  if (puissanceW <= V.l1ea_puissance_max_w) return 'l1ea';
+  return 'non_route';
+}
+
+/** Coût d'usage d'une voiture selon le barème kilométrique fiscal (frais réels), pour une distance annuelle. */
+export function coutVoiture(kmAn: number, cv: number, electrique: boolean): number {
+  const t = (electrique ? R.bareme_km.electrique : R.bareme_km.thermique) as Record<string, number[]>;
+  const k = String(Math.min(7, Math.max(3, Math.round(cv))));
+  const [a, b, c, d] = t[k];
+  if (kmAn <= 5000) return kmAn * a;
+  if (kmAn <= 20000) return kmAn * b + c;
+  return kmAn * d;
+}
+
+/** Électricité d'une recharge complète et coût au kilomètre, au prix du kWh de référence. */
+export const coutRecharge = (wh: number) => (wh / 1000) * R.electricite.prix_kwh;
+
+export interface Trajet { km: number; jours: number; semaines: number; prix: number; aide: number; fmd: number; cv: number; electrique: boolean; ans: number; entretien: number; wh: number; whKm: number }
+export interface BilanTrajet { kmAn: number; voiture: number; veloAn: number; achatAn: number; energie: number; fmd: number; economie: number; moisRetour: number | null }
+/**
+ * Bilan annuel d'un trajet domicile-travail fait en VAE à la place de la voiture. Voiture : barème kilométrique sur
+ * les km du trajet. Vélo : prix moins l'aide, réparti sur `ans`, plus l'entretien que vous indiquez et l'électricité.
+ * Le forfait mobilités durables (si l'employeur le verse) est plafonné au montant légal de l'année.
+ */
+export function bilanTrajet(t: Trajet): BilanTrajet {
+  const kmAn = Math.max(0, t.km) * 2 * Math.max(0, t.jours) * Math.max(0, t.semaines);
+  const voiture = coutVoiture(kmAn, t.cv, t.electrique);
+  const net = Math.max(0, t.prix - Math.max(0, t.aide));
+  const ans = Math.max(1, t.ans);
+  const achatAn = net / ans;
+  const energie = (kmAn * t.whKm / 1000) * R.electricite.prix_kwh;
+  const fmd = Math.min(Math.max(0, t.fmd), R.fmd.plafond_annuel);
+  const veloAn = achatAn + Math.max(0, t.entretien) + energie;
+  const economie = voiture + fmd - veloAn;
+  // Mois pour que l'économie d'usage (voiture + forfait − entretien − électricité) rembourse le prix net du vélo.
+  const gainMois = (voiture + fmd - Math.max(0, t.entretien) - energie) / 12;
+  const moisRetour = gainMois > 0 ? Math.ceil(net / gainMois) : null;
+  return { kmAn, voiture, veloAn, achatAn, energie, fmd, economie, moisRetour };
+}

@@ -1,0 +1,109 @@
+{
+  "_lisezmoi": "Règles, prix de référence et aides du site (MASTERFACTORY §4) : chaque valeur relue sur la source citée le 2026-12-12. Les fiches des vélos vivent dans velos.json, les aides locales dans aides.json.",
+  "retrieved_at": "2026-12-12",
+  "vae": {
+    "puissance_max_w": 250,
+    "vitesse_coupure_kmh": 25,
+    "l1ea_puissance_max_w": 1000,
+    "speedbike_vitesse_kmh": 45,
+    "_source": "sp_immat (F32294, vérifié le 25 juin 2024), sp_assurance (F2697, vérifié le 13 novembre 2025)"
+  },
+  "speedbike": {
+    "age_min": 14,
+    "permis_am_nes_apres": "1988-01-01",
+    "amende_sans_immatriculation": 750,
+    "amende_sans_assurance_max": 3750,
+    "amende_sans_casque": 135,
+    "controle_technique_ans": 3,
+    "_source": "paris_speedbike (Ville de Paris, mise à jour le 10/08/2026)"
+  },
+  "debridage": {
+    "pro_prison_ans": 2,
+    "pro_amende": 30000,
+    "edpm_prison_ans": 1,
+    "edpm_amende": 30000,
+    "_source": "dgccrf_debridage (DGCCRF, écrit le 20/11/2025 : L. 317-5 pour les professionnels, L. 317-1 pour un engin débridé) ; sp_immat (vélos débridés interdits sur la voie publique)"
+  },
+  "casque_enfant_age": 12,
+  "electricite": {
+    "prix_kwh": 0.2001,
+    "_source": "edf_bleu (grille Tarif Bleu applicable au 1er août 2026, option Base, 3 et 6 kVA, TTC)"
+  },
+  "fmd": {
+    "plafond_annuel": 600,
+    "_source": "sp_fmd (Service-Public A14046, vérifié le 28 octobre 2026)"
+  },
+  "bareme_km": {
+    "_source": "bercy_bareme (economie.gouv.fr, barème kilométrique non revalorisé en 2026, lu le 2026-12-12) ; d = distance annuelle en km ; [a, b, c] : jusqu'à 5 000 km d × a ; de 5 001 à 20 000 km d × b + c ; au-delà d × d3",
+    "thermique": {
+      "3": [
+        0.529,
+        0.316,
+        1065,
+        0.37
+      ],
+      "4": [
+        0.606,
+        0.34,
+        1330,
+        0.407
+      ],
+      "5": [
+        0.636,
+        0.357,
+        1395,
+        0.427
+      ],
+      "6": [
+        0.665,
+        0.374,
+        1457,
+        0.447
+      ],
+      "7": [
+        0.697,
+        0.394,
+        1515,
+        0.47
+      ]
+    },
+    "electrique": {
+      "3": [
+        0.635,
+        0.379,
+        1278,
+        0.444
+      ],
+      "4": [
+        0.727,
+        0.408,
+        1596,
+        0.488
+      ],
+      "5": [
+        0.763,
+        0.428,
+        1674,
+        0.512
+      ],
+      "6": [
+        0.798,
+        0.449,
+        1748,
+        0.536
+      ],
+      "7": [
+        0.836,
+        0.473,
+        1818,
+        0.564
+      ]
+    }
+  },
+  "bonus_etat_fin": "2025-02-14",
+  "edpm": {
+    "age_min": 14,
+    "vitesse_max_kmh": 25,
+    "_source": "sp_edpm (F308, vérifié le 11 août 2026) : âge, vitesse, assurance RC obligatoire, piste cyclable quand elle existe"
+  }
+}

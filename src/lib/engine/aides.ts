@@ -1,0 +1,27 @@
+/** Aides locales à l'achat (aides.json, chaque ligne lue sur la page officielle de la collectivité). Fonctions pures. */
+import DATA from '../../data/aides.json';
+
+export type TypeVelo = 'vae' | 'cargo' | 'pliant' | 'occasion' | 'adapte';
+/** `paliers` : plafond qui dépend du prix ([prix TTC au plus, plafond], dans l'ordre), sinon `plafond`. */
+export interface Regle { pct: number; plafond: number; base: 'HT' | 'TTC' | 'forfait'; paliers?: Array<[number, number]> }
+export interface Aide {
+  id: string; n: number; nom: { fr: string; en: string }; zone: { fr: string; en: string };
+  source: string; statut: 'en_vigueur' | 'suspendue' | 'terminee';
+  regles: Partial<Record<TypeVelo, Regle>>;
+  /** Condition de revenu en clair ; null si aucune. */
+  revenu: { fr: string; en: string } | null;
+  conditions: { fr: string; en: string };
+}
+export const AIDES = (DATA.aides as unknown as Aide[]).slice().sort((a, b) => a.n - b.n);
+export const aideN = (n: number) => AIDES.find((a) => a.n === n);
+export const aide = (id: string) => { const a = AIDES.find((x) => x.id === id); if (!a) throw new Error(`Aide inconnue : ${id}`); return a; };
+export const TVA = DATA.tva as number;
+/** Montant d'une aide pour un vélo payé `prixTTC` : pourcentage de la base (HT ou TTC) dans la limite du plafond. */
+export function montantAide(a: Aide, type: TypeVelo, prixTTC: number): number | null {
+  const r = a.regles[type];
+  if (!r || a.statut !== 'en_vigueur') return null;
+  const plafond = r.paliers?.find(([max]) => prixTTC <= max)?.[1] ?? r.plafond;
+  if (r.base === 'forfait') return Math.min(plafond, Math.max(0, prixTTC));
+  const base = r.base === 'HT' ? prixTTC / (1 + TVA) : prixTTC;
+  return Math.min(plafond, Math.max(0, base) * r.pct / 100);
+}
