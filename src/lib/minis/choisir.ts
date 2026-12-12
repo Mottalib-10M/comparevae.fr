@@ -9,7 +9,7 @@ export default (l: L): MiniSpec => ({
   cta: '',
   lignesLibres: 'Liste de vélos qui répondent aux critères : le prix est une ligne parmi d’autres, pas un montant à payer.',
   exemple: (v) => T(l, `Exemple : tous les types, budget de ${eur(v.budget, l)}`, `Example: all types, ${eur(v.budget, l)} budget`),
-  ensuite: { texte: T(l, 'Ouvrez la fiche d’un vélo, puis regardez l’aide de votre ville ou de votre région avant d’acheter.', 'Open a bike’s sheet, then check your city’s or region’s grant before buying.'), lien: vers(l, 'prime-velo-electrique', 'Les aides à l’achat', 'Purchase grants') },
+  ensuite: { texte: T(l, 'Ouvrez la fiche d’un vélo, essayez-le chez un vélociste ou en location (en Île-de-France : Véligo Location), puis regardez l’aide de votre ville avant d’acheter.', 'Open a bike’s sheet, try it at a bike shop or by renting (in Île-de-France: Véligo Location), then check your city’s grant before buying.'), lien: vers(l, 'prime-velo-electrique', 'Les aides à l’achat', 'Purchase grants') },
   memeEnsuite: 'Quel que soit le vélo retenu, l’étape suivante est sa fiche, puis l’aide locale.',
   inputs: [
     { id: 'type', label: T(l, 'Type de vélo', 'Type of bike'), def: 0, options: [{ value: '0', label: T(l, 'Tous les types', 'All types') }, ...TYPES.map((t, i) => ({ value: String(i + 1), label: T(l, t[1], t[2]) }))] },
@@ -29,7 +29,7 @@ export default (l: L): MiniSpec => ({
         liens: moinsCher && lien(moinsCher) ? { [T(l, `Le moins cher de ce choix : ${moinsCher.marque} ${moinsCher.modele}`, `Cheapest in this selection: ${moinsCher.marque} ${moinsCher.modele}`)]: lien(moinsCher)! } : undefined,
         ensuite: { texte: T(l, 'Une aide locale peut réduire le prix : regardez ce que verse votre ville ou votre région.', 'A local grant can lower the price: check what your city or region pays.'), lien: vers(l, 'prime-velo-electrique', 'Les aides à l’achat', 'Purchase grants') } };
     }
-    const rows = ok.slice(0, 8).map((x) => [`${x.marque} ${x.modele}`, `${eur(x.prix, l)} · ≈ ${num(autonomie(x.wh, 2), l)} km ${T(l, 'par charge', 'per charge')} · ${T(l, 'batterie', 'battery')} ${num(x.wh, l)} Wh`] as [string, string]);
+    const rows = ok.slice(0, 8).map((x) => [`${x.marque} ${x.modele}`, `${eur(x.prix, l)} · ≈ ${num(autonomie(x.wh, 2), l)} km ${T(l, 'par charge', 'per charge')}${x.poidsKg ? ` · ${num(x.poidsKg, l, x.poidsKg % 1 ? 1 : 0)} kg` : ''}`] as [string, string]);
     const liens = Object.fromEntries(ok.slice(0, 8).filter(lien).map((x) => [`${x.marque} ${x.modele}`, lien(x)!]));
     return {
       head: [T(l, 'Vélos dans votre budget', 'Bikes within your budget'), ok.length === 1 ? T(l, '1 vélo', '1 bike') : T(l, `${ok.length} vélos`, `${ok.length} bikes`)],

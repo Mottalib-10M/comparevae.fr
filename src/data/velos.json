@@ -225,12 +225,12 @@
     "en": "The Turbo Tero is Specialized’s all-round e-bike: sturdy enough for trails, equipped enough for town. The 4.0 EQ version, “EQ” for equipped, adds mudguards, a rack and lights, making it as much a daily commuter as a leisure bike. It comes with a straight frame, as in the photo, and with a low step-through frame at the same price. Its 710 Wh battery is large for a city bike, hence the “up to 140 km” the brand quotes; our rule gives less in mixed use, which is still plenty for a commute. At 25.6 kg in size M it is awkward up stairs: it is a bike for a garage or a bike room. Like the other bikes here, it stays a legal e-bike in France: 250 W, assistance cut at 25 km/h, no registration."
    },
    "carte": {
-    "fr": "La photo montre le cadre droit ; la version à cadre bas (Step-Through) existe au même prix.",
-    "en": "The photo shows the straight frame; the low step-through version costs the same."
+    "fr": "Photo en cadre droit : ce modèle existe en cadre bas, facile à enjamber, au même prix.",
+    "en": "Photo shows the straight frame: this model also comes with a low step-through frame at the same price."
    },
    "photoCadreBas": false,
    "cadreBasPrix": {
-    "fr": "version à cadre bas (Step-Through) au même prix que le cadre droit",
+    "fr": "version à cadre bas au même prix que le cadre droit",
     "en": "step-through version at the same price as the straight frame"
    }
   },

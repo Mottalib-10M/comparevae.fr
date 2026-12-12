@@ -13,7 +13,7 @@ export default defineGuide({
   related: ['velo-electrique-ou-voiture', 'velo-electrique-occasion', 'velo-cargo-electrique'],
   sources: ['sp_bonus', 'idfm_aide', 'paris_aides', 'aide_lyon', 'aide_bordeaux', 'aide_toulouse', 'aide_marseille', 'aide_nantes', 'aide_strasbourg', 'aide_rouen', 'aide_toulon', 'aide_occitanie'],
   fr: {
-    slug: 'prime-velo-electrique', nav: 'Aides à l’achat', card: 'Plus d’aide de l’État : les aides de 14 collectivités, montant calculé.',
+    slug: 'prime-velo-electrique', nav: 'Aides à l’achat', card: 'L’État n’aide plus : les aides de 14 collectivités, montant calculé.',
     title: 'Prime vélo électrique 2026 : aides locales par ville',
     description: 'Prime vélo électrique en 2026 : plus d’aide de l’État depuis février 2025. Les aides de 14 collectivités lues sur leur site, et votre montant calculé ici.',
     h1: 'Prime vélo électrique 2026 : les aides qui restent',
