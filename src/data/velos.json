@@ -290,7 +290,7 @@
    ],
    "cadreBas": false,
    "prix": 6850,
-   "prixMax": 6950,
+   "prixMax": null,
    "moteur": {
     "nom": "Bosch Cargo Line",
     "position": "pedalier",
@@ -305,7 +305,7 @@
    "poidsKg": 37.32,
    "vitesseKmh": 25,
    "puissanceW": 250,
-   "url": "https://www.ternbicycles.com/fr/bikes/473/gsd-p10",
+   "url": "https://www.ternbicycles.com/fr/bikes/473/gsd-s10",
    "lu": "2026-12-12",
    "photo": {
     "fichier": "/photos/tern-gsd.webp",
