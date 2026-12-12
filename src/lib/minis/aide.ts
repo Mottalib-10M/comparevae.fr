@@ -1,4 +1,5 @@
 import { AIDES, aideN, montantAide, montantAideBas, R, P, type TypeVelo } from '../engine';
+const PLAFONDS = AIDES.map((a) => a.regles.vae?.plafond).filter((x): x is number => !!x);
 import { T, eur, EX, vers, dateL, type L } from './_kit';
 import type { MiniSpec, MiniOut } from '../mini-types';
 /** Aide locale à l'achat : montant selon la collectivité, le type de vélo et son prix (aides.json). */
@@ -20,10 +21,10 @@ export default (l: L): MiniSpec => ({
   ],
   run: (v): MiniOut => {
     if (v.aide === HORS) return {
-      head: [T(l, 'Votre ville n’est pas dans nos 14 règlements lus : l’aide, s’il y en a une, vient de l’un de ces trois guichets', 'Your town is not among the 14 schemes we read: any grant comes from one of these three places'), T(l, '3 guichets', '3 places')], reponse: T(l, 'À demander chez vous', 'Ask locally'), ton: 'attention',
+      head: [T(l, `Ailleurs en France, une aide locale va souvent de ${eur(Math.min(...PLAFONDS), l)} à ${eur(Math.max(...PLAFONDS), l)} au plus (les ${AIDES.length} aides que nous avons lues) ; pour savoir si votre ville en verse une, voici où demander`, `Elsewhere in France, a local grant is often worth ${eur(Math.min(...PLAFONDS), l)} to ${eur(Math.max(...PLAFONDS), l)} at most (the ${AIDES.length} schemes we read); to find out whether your town pays one, here is where to ask`), T(l, `${eur(Math.min(...PLAFONDS), l)} à ${eur(Math.max(...PLAFONDS), l)}`, `${eur(Math.min(...PLAFONDS), l)} to ${eur(Math.max(...PLAFONDS), l)}`)],
       rows: [
         [T(l, '1. Votre mairie', '1. Your town hall'), T(l, 'certaines communes aident même quand la métropole ne le fait pas : demandez à l’accueil ou cherchez « vélo » sur le site de la mairie', 'some towns help even when the wider area does not: ask at reception or search “vélo” on the town hall’s site')],
-        [T(l, '2. Votre agglomération ou métropole, puis votre région', '2. Your conurbation, then your region'), T(l, 'rubrique « mobilité » ou « vélo » de leur site ; gardez seulement les pages officielles, pas les sites de vendeurs', '“mobilité” or “vélo” section of their sites; keep to official pages, not sellers’ sites')],
+        [T(l, '2. Le regroupement de communes, puis la région', '2. Your group of towns, then your region'), T(l, 'la mairie vous dit de quel regroupement vous dépendez ; cherchez ensuite « vélo » sur son site et sur celui de la région, pages officielles seulement', 'the town hall tells you which group you belong to; then search “vélo” on its site and the region’s, official pages only')],
         [T(l, '3. Votre employeur', '3. Your employer'), T(l, `forfait mobilités durables, jusqu’à ${eur(R.fmd.plafond_annuel, l)} par an, facultatif dans le privé : demandez aux ressources humaines`, `sustainable mobility allowance, up to ${eur(R.fmd.plafond_annuel, l)} a year, optional in the private sector: ask HR`)],
       ],
       alert: T(l, `L’État ne verse plus rien depuis le ${dateL(R.bonus_etat_fin, l)}.`, `The national government has paid nothing since ${dateL(R.bonus_etat_fin, l)}.`),

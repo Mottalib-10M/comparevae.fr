@@ -113,5 +113,15 @@
     "sp95_e10": 1.901,
     "gazole": 2.0104,
     "lu": "2026-12-12"
+  },
+  "train_plie": {
+    "_source": "sncf_velo : vélo plié jusqu'à 90 × 130 × 50 cm porté comme un bagage, gratuit et sans réservation en TGV INOUI et Intercités ; TER : vélos pliés acceptés, de préférence en housse de 130 × 90 cm au plus, règles par région ; OUIGO : 5 € le trajet",
+    "dims_cm": [
+      90,
+      130,
+      50
+    ],
+    "ouigo_eur": 5,
+    "lu": "2026-12-12"
   }
 }

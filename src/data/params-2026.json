@@ -220,6 +220,15 @@
    },
    "published": "2026-12-04",
    "retrieved": "2026-12-12"
+  },
+  "sncf_velo": {
+   "url": "https://www.sncf-connect.com/en-en/help/travelling-your-bike",
+   "label": {
+    "fr": "SNCF Connect : voyager avec son vélo (vélo plié ou démonté, dimensions et tarifs)",
+    "en": "SNCF Connect: travelling with your bike (folded or dismantled bikes, sizes and fares)"
+   },
+   "published": "2026-12-12",
+   "retrieved": "2026-12-12"
   }
  },
  "exemple": {

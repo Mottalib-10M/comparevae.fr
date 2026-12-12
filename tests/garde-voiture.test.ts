@@ -10,3 +10,12 @@ describe('voiture gardée', () => {
     expect(b.voiture).toBeLessThan(bilanTrajet(base).voiture);
   });
 });
+
+import { passe } from '../src/lib/minis/choisir';
+describe('pliant dans le train', () => {
+  it('compare les cotes triées à 90 × 130 × 50 cm', () => {
+    expect(passe('86 × 69,5 × 46 cm')).toBe(true);
+    expect(passe('140 × 60 × 40 cm')).toBe(false);
+    expect(passe('80 × 70 × 55 cm')).toBe(false);
+  });
+});

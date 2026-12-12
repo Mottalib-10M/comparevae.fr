@@ -7,7 +7,7 @@ export default defineGuide({
   id: 'velo-electrique-pliant', group: 'usage', order: 2, mini: 'choisir', tool: 'mini', outil: { type: 5 },
   velos: ids('pliant'),
   related: ['velo-electrique-ville', 'prime-velo-electrique', 'batterie-velo-electrique'],
-  sources: ['idfm_aide', 'aide_lyon', 'aide_bordeaux', 'sp_immat'],
+  sources: ['idfm_aide', 'aide_lyon', 'aide_bordeaux', 'sp_immat', 'sncf_velo'],
   fr: {
     slug: 'velo-electrique-pliant', nav: 'Vélo pliant', card: 'Train, coffre, petit appartement : poids et encombrement d’abord.',
     title: 'Vélo électrique pliant 2026 : modèles, poids et aides',
