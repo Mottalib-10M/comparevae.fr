@@ -1,0 +1,5 @@
+captures : / → /fr/, déjà capturée : ignorée
+découpe : pages coupées au plafond : 01-accueil, 01-accueil-replis, 03-fr-prime-velo-electrique-replis, 04-fr-velo-electrique-pliant-replis, 05-fr-vtc-electrique, 05-fr-vtc-electrique-replis, 06-fr-vanmoof-s6-replis, 07-fr-velo-electrique-ville, 07-fr-velo-electrique-ville-replis, 08-fr-velo-electrique-ou-voiture-12-2000-replis, 09-fr-velo-electrique-pliant-4500-replis, 10-fr-vtc-electrique-40-4000-2, 10-fr-vtc-electrique-40-4000-2-replis
+découpe : 105 image(s), 0 vide(s) retirée(s)
+découpe : 3 lot(s) de testeur écrits (lot-testeur-K.txt : son cas + accueil + menu + 3 page(s), le reste en référence)
+captures : 22 écran(s) de départ dans /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/comparevae.fr/reports/test-naif-2026-12-12-tour08/captures · fr-FR Europe/Paris · erreurs JS : 0

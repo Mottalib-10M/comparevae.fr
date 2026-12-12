@@ -317,6 +317,10 @@
    "cadreBasPrix": {
     "fr": "cadre ouvert d’origine, un seul prix",
     "en": "open frame as standard, one price"
+   },
+   "plie": {
+    "fr": "86 × 69,5 × 46 cm",
+    "en": "86 × 69.5 × 46 cm"
    }
   },
   {
@@ -430,7 +434,8 @@
    "cadreBasPrix": {
     "fr": "cadre bas (LD 940 E Connect) : 2 799,99 €",
     "en": "step-through (LD 940 E Connect): €2,799.99"
-   }
+   },
+   "cadreBasNom": "LD 940 E Connect"
   },
   {
    "id": "btwin-f900e",
@@ -664,7 +669,8 @@
    "cadreBasPrix": {
     "fr": "S6 Open au même prix",
     "en": "S6 Open at the same price"
-   }
+   },
+   "cadreBasNom": "S6 Open"
   },
   {
    "id": "engwe-mapfour-n1-pro",

@@ -29,11 +29,12 @@ export default (l: L): MiniSpec => ({
         liens: moinsCher && lien(moinsCher) ? { [T(l, `Le moins cher de ce choix : ${moinsCher.marque} ${moinsCher.modele}`, `Cheapest in this selection: ${moinsCher.marque} ${moinsCher.modele}`)]: lien(moinsCher)! } : undefined,
         ensuite: { texte: T(l, 'Une aide locale peut réduire le prix : regardez ce que verse votre ville ou votre région.', 'A local grant can lower the price: check what your city or region pays.'), lien: vers(l, 'prime-velo-electrique', 'Les aides à l’achat', 'Purchase grants') } };
     }
-    const rows = ok.slice(0, 8).map((x) => [`${x.marque} ${x.modele}`, `${eur(x.prix, l)} · ≈ ${num(autonomie(x.wh, 2), l)} km ${T(l, 'par charge', 'per charge')}${x.poidsKg ? ` · ${num(x.poidsKg, l, x.poidsKg % 1 ? 1 : 0)} kg` : ''}`] as [string, string]);
+    const rows = ok.slice(0, 8).map((x) => [`${x.marque} ${x.modele}`, `${eur(x.prix, l)} · ≈ ${num(autonomie(x.wh, 2), l)} km ${T(l, 'par charge', 'per charge')}${x.poidsKg ? ` · ${num(x.poidsKg, l, x.poidsKg % 1 ? 1 : 0)} kg` : ''}${cat === 'pliant' ? ` · ${T(l, 'plié', 'folded')} ${x.plie ? x.plie[l] : T(l, 'dimensions non publiées', 'size not published')}` : ''}`] as [string, string]);
     const liens = Object.fromEntries(ok.slice(0, 8).filter(lien).map((x) => [`${x.marque} ${x.modele}`, lien(x)!]));
     return {
       head: [T(l, 'Vélos dans votre budget', 'Bikes within your budget'), ok.length === 1 ? T(l, '1 vélo', '1 bike') : T(l, `${ok.length} vélos`, `${ok.length} bikes`)],
       rows, liens,
+      ...(cat || marque ? { alert: dansType.length === ok.length ? T(l, `Nous avons ${dansType.length} fiche${dansType.length > 1 ? 's' : ''} de ce choix : toutes tiennent dans votre budget.`, `We have ${dansType.length} sheet${dansType.length > 1 ? 's' : ''} for this choice: all fit your budget.`) : T(l, `Nous avons ${dansType.length} fiches de ce choix : ${ok.length} tiennent dans votre budget.`, `We have ${dansType.length} sheets for this choice: ${ok.length} fit your budget.`) } : {}),
       note: ok.length > 8 ? T(l, `Les 8 moins chers sur ${ok.length} ; tous sont dans le tableau de l’accueil.`, `The 8 cheapest of ${ok.length}; all are in the table on the home page.`) : T(l, 'Prix public lu chez chaque marque ; autonomie estimée en mode mixte, même règle pour tous.', 'List price read on each brand’s site; range estimated in mixed mode, same rule for all.'),
     };
   },

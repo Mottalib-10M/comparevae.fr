@@ -3,6 +3,9 @@ import { T, eur, EX, vers, dateL, type L } from './_kit';
 import type { MiniSpec, MiniOut } from '../mini-types';
 /** Aide locale à l'achat : montant selon la collectivité, le type de vélo et son prix (aides.json). */
 const TYPES: Array<[TypeVelo, string, string]> = [['vae', 'Vélo à assistance électrique', 'Electric bike'], ['cargo', 'Vélo cargo électrique', 'Electric cargo bike'], ['pliant', 'Vélo pliant', 'Folding bike'], ['occasion', 'Occasion ou reconditionné', 'Used or refurbished'], ['adapte', 'Vélo adapté (handicap)', 'Adapted bike (disability)']];
+/** Ville ou territoire en tête du libellé : le lecteur cherche « Angers », pas « Angers Loire Métropole ». */
+const VILLE: Record<string, string> = { idfm: 'Île-de-France', paris: 'Paris', lyon: 'Lyon', bordeaux: 'Bordeaux', toulouse: 'Toulouse', marseille: 'Marseille', nantes: 'Nantes', strasbourg: 'Strasbourg', montpellier: 'Montpellier', rouen: 'Rouen', toulon: 'Toulon', saintetienne: 'Saint-Étienne', angers: 'Angers', occitanie: 'Occitanie' };
+const HORS = 99;
 export default (l: L): MiniSpec => ({
   title: T(l, 'Votre aide à l’achat', 'Your purchase grant'),
   cta: '',
@@ -10,12 +13,22 @@ export default (l: L): MiniSpec => ({
   ensuite: { texte: T(l, 'Déposez la demande sur le site de la collectivité, facture au nom du demandeur, dans le délai qu’elle fixe.', 'Apply on the local authority’s site, with the invoice in the applicant’s name, within the deadline it sets.') },
   memeEnsuite: 'Toutes les aides se demandent auprès de la collectivité, facture à l’appui : l’étape suivante ne change pas.',
   inputs: [
-    { id: 'aide', label: T(l, 'Où habitez-vous ?', 'Where do you live?'), def: 0, choisir: T(l, 'Choisir une collectivité', 'Choose a local authority'), options: AIDES.map((a) => ({ value: String(a.n), label: a.nom[l] })), remember: 'cvae-aide' },
+    { id: 'aide', label: T(l, 'Où habitez-vous ?', 'Where do you live?'), def: 0, choisir: T(l, 'Choisir une collectivité', 'Choose a local authority'), options: [...AIDES.map((a) => ({ value: String(a.n), label: `${VILLE[a.id] ?? a.nom[l]} (${a.nom[l]})` })).sort((x, y) => x.label.localeCompare(y.label, 'fr')), { value: String(HORS), label: T(l, 'Ma ville n’est pas dans la liste', 'My town is not on the list') }], remember: 'cvae-aide' },
     { id: 'type', label: T(l, 'Type de vélo', 'Type of bike'), def: 1, options: TYPES.map((t, i) => ({ value: String(i + 1), label: T(l, t[1], t[2]) })) },
     { id: 'prix', label: T(l, 'Prix payé, TTC', 'Price paid, incl. VAT'), def: EX.prix, max: 20000, unit: '€', remember: 'cvae-prix' },
     { id: 'tranche', label: T(l, 'Votre revenu fiscal par part (sur votre avis d’impôt)', 'Your reference tax income per share (on your tax notice)'), def: 1, options: [{ value: '1', label: T(l, 'Je ne sais pas', 'I don’t know') }, { value: '2', label: T(l, 'Tranche la plus aidée', 'Most-helped band') }, { value: '3', label: T(l, 'Tranche la moins aidée', 'Least-helped band') }, { value: '4', label: T(l, 'Au-dessus du plafond', 'Above the ceiling') }], showIf: (v) => !!aideN(v.aide)?.revenu, help: T(l, 'Revenu fiscal de référence ÷ nombre de parts (1 part si vous vivez seul) ; les seuils de votre collectivité s’affichent sous le montant.', 'Reference tax income ÷ number of shares (1 share if you live alone); your authority’s thresholds appear under the amount.') },
   ],
   run: (v): MiniOut => {
+    if (v.aide === HORS) return {
+      head: [T(l, 'Ville hors de notre liste : où chercher votre aide', 'Town not on our list: where to look for a grant'), T(l, '3 vérifications', '3 checks')], reponse: T(l, 'À vérifier chez vous', 'To check locally'), ton: 'attention',
+      rows: [
+        [T(l, 'État', 'National government'), T(l, `0 € : le bonus vélo a pris fin le ${dateL(R.bonus_etat_fin, l)}`, `€0: the national e-bike bonus ended on ${dateL(R.bonus_etat_fin, l)}`)],
+        [T(l, 'Région, département, agglomération, mairie', 'Region, department, conurbation, town hall'), T(l, 'cherchez « aide achat vélo électrique » sur le site de chacune, ou demandez à l’accueil de la mairie : c’est souvent l’agglomération qui verse', 'search “aide achat vélo électrique” on each one’s site, or ask at the town hall: it is often the conurbation that pays')],
+        [T(l, 'Employeur', 'Employer'), T(l, `forfait mobilités durables, jusqu’à ${eur(R.fmd.plafond_annuel, l)} par an, facultatif dans le privé : demandez aux ressources humaines`, `sustainable mobility allowance, up to ${eur(R.fmd.plafond_annuel, l)} a year, optional in the private sector: ask HR`)],
+      ],
+      note: T(l, 'Achetez seulement après avoir lu le règlement : la plupart des aides exigent une demande après l’achat, dans un délai fixé, avec une facture à votre nom chez un professionnel.', 'Buy only after reading the rules: most grants require an application after purchase, within a set deadline, with an invoice in your name from a professional seller.'),
+      sources: `${P.sources.sp_bonus.label[l]} ; ${P.sources.sp_fmd.label[l]}`,
+    };
     const a = aideN(v.aide);
     if (!a) return { head: [T(l, 'Aide', 'Grant'), T(l, 'collectivité à choisir', 'choose a local authority')], rows: [], vide: true };
     const t = TYPES[Math.max(0, Math.min(TYPES.length - 1, v.type - 1))][0];

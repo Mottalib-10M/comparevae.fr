@@ -2,7 +2,8 @@ import { VELOS, autonomie, coutRecharge, whKm } from '../engine';
 import { T, eur, num, EX, vers, type L } from './_kit';
 import type { MiniSpec, MiniOut } from '../mini-types';
 /** Balades et loisirs (voiture gardée, retraite) : les fiches qui font la sortie sans recharger, les plus légères d'abord. */
-const MARGE = 1.25; // batterie jamais vidée jusqu'au bout : un quart de réserve pour le vent, les côtes, le froid.
+const MARGE = 1.25;
+const PLIANT_MAX = 20; // petites roues, position compacte : pliant proposé pour les sorties courtes seulement // batterie jamais vidée jusqu'au bout : un quart de réserve pour le vent, les côtes, le froid.
 export default (l: L): MiniSpec => ({
   title: T(l, 'Pour vos balades : quel vélo, et combien de sorties par charge ?', 'For your rides: which bike, and how many rides per charge?'),
   cta: '',
@@ -18,11 +19,11 @@ export default (l: L): MiniSpec => ({
   ],
   run: (v): MiniOut => {
     const besoin = v.sortie * MARGE;
-    const ok = VELOS.filter((x) => !x.categories.includes('speed') && !x.categories.includes('cargo') && x.prix <= v.budget && (v.cadre !== 2 || x.cadreBas) && autonomie(x.wh, 2) >= besoin)
+    const ok = VELOS.filter((x) => !x.categories.includes('speed') && !x.categories.includes('cargo') && (v.sortie <= PLIANT_MAX || !x.categories.includes('pliant')) && x.prix <= v.budget && (v.cadre !== 2 || x.cadreBas) && autonomie(x.wh, 2) >= besoin)
       .sort((a, b) => (a.poidsKg ?? 99) - (b.poidsKg ?? 99) || a.prix - b.prix);
     const lien = (x: (typeof VELOS)[number]) => (x.chemin ? x.chemin[l] : undefined);
     const kmAn = v.sortie * v.sorties * 52, elec = (kmAn * whKm(2) / 1000) * (coutRecharge(1000));
-    const nom = (x: (typeof VELOS)[number]) => `${x.marque} ${x.modele}`;
+    const nom = (x: (typeof VELOS)[number]) => v.cadre === 2 && x.cadreBasNom ? `${x.marque} ${x.cadreBasNom}` : v.cadre === 2 && !x.photoCadreBas ? `${x.marque} ${x.modele} (version cadre bas)` : `${x.marque} ${x.modele}`;
     const nS = (x: (typeof VELOS)[number]) => Math.max(1, Math.floor(autonomie(x.wh, 2) / besoin)); // même réserve que le filtre
     const rows = ok.slice(0, 8).map((x) => [nom(x), `${x.poidsKg ? `${num(x.poidsKg, l, x.poidsKg % 1 ? 1 : 0)} kg · ` : ''}${eur(x.prix, l)} · ${T(l, `${nS(x)} sortie${nS(x) > 1 ? 's' : ''} par charge`, `${nS(x)} ride${nS(x) > 1 ? 's' : ''} per charge`)}`] as [string, string]);
     const pied = T(l, `Électricité pour ${num(kmAn, l)} km par an : environ ${eur(elec, l)}. Le vrai coût d’un vélo de loisir est son prix et son entretien, pas sa recharge.`, `Electricity for ${num(kmAn, l)} km a year: about ${eur(elec, l)}. The real cost of a leisure bike is its price and upkeep, not charging.`);
@@ -30,7 +31,7 @@ export default (l: L): MiniSpec => ({
     return {
       head: [T(l, 'Vélos qui font la sortie sans recharger, les plus légers d’abord', 'Bikes that do the ride without recharging, lightest first'), ok.length === 1 ? T(l, '1 vélo', '1 bike') : T(l, `${ok.length} vélos`, `${ok.length} bikes`)],
       rows, liens: Object.fromEntries(ok.slice(0, 8).filter(lien).map((x) => [nom(x), lien(x)!])), pied,
-      note: T(l, `Autonomie estimée en assistance moyenne, avec un quart de réserve : une sortie de ${num(v.sortie, l)} km demande ${num(Math.ceil(besoin), l)} km d’autonomie. Les côtes, le vent et le froid la réduisent.`, `Range estimated in medium assistance, with a quarter in reserve: a ${num(v.sortie, l)} km ride needs ${num(Math.ceil(besoin), l)} km of range. Hills, wind and cold reduce it.`),
+      note: T(l, `Autonomie estimée en assistance moyenne, avec un quart de réserve : une sortie de ${num(v.sortie, l)} km demande ${num(Math.ceil(besoin), l)} km d’autonomie. Les côtes, le vent et le froid la réduisent.${v.sortie > PLIANT_MAX ? ` Les pliants, à petites roues, ne sont proposés que pour les sorties de ${PLIANT_MAX} km au plus.` : ''}`, `Range estimated in medium assistance, with a quarter in reserve: a ${num(v.sortie, l)} km ride needs ${num(Math.ceil(besoin), l)} km of range. Hills, wind and cold reduce it.${v.sortie > PLIANT_MAX ? ` Folding bikes, with small wheels, are only listed for rides of ${PLIANT_MAX} km or less.` : ''}`),
     };
   },
 });
