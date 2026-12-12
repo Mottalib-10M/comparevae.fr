@@ -4,7 +4,7 @@ import { ids, stats, nom } from './_cat';
 const S = () => stats('cargo');
 const avecCargo = () => AIDES.filter((a) => a.regles.cargo).sort((a, b) => b.regles.cargo!.plafond - a.regles.cargo!.plafond);
 export default defineGuide({
-  id: 'velo-cargo-electrique', group: 'usage', order: 3, mini: 'choisir', tool: 'mini', outil: { type: 4 },
+  id: 'velo-cargo-electrique', group: 'usage', order: 3, mini: 'choisir', tool: 'mini', outil: { type: 4, budget: 5000 },
   velos: ids('cargo'),
   related: ['prime-velo-electrique', 'velo-electrique-ou-voiture', 'assurance-velo-electrique'],
   sources: ['idfm_aide', 'paris_aides', 'aide_nantes', 'aide_rouen', 'sp_immat'],

@@ -23,7 +23,8 @@ export default (l: L): MiniSpec => ({
     const lien = (x: (typeof VELOS)[number]) => (x.chemin ? x.chemin[l] : undefined);
     const kmAn = v.sortie * v.sorties * 52, elec = (kmAn * whKm(2) / 1000) * (coutRecharge(1000));
     const nom = (x: (typeof VELOS)[number]) => `${x.marque} ${x.modele}`;
-    const rows = ok.slice(0, 8).map((x) => [nom(x), `${x.poidsKg ? `${num(x.poidsKg, l, x.poidsKg % 1 ? 1 : 0)} kg · ` : ''}${eur(x.prix, l)} · ${T(l, `${Math.floor(autonomie(x.wh, 2) / v.sortie)} sortie${Math.floor(autonomie(x.wh, 2) / v.sortie) > 1 ? 's' : ''} par charge`, `${Math.floor(autonomie(x.wh, 2) / v.sortie)} ride${Math.floor(autonomie(x.wh, 2) / v.sortie) > 1 ? 's' : ''} per charge`)}`] as [string, string]);
+    const nS = (x: (typeof VELOS)[number]) => Math.max(1, Math.floor(autonomie(x.wh, 2) / besoin)); // même réserve que le filtre
+    const rows = ok.slice(0, 8).map((x) => [nom(x), `${x.poidsKg ? `${num(x.poidsKg, l, x.poidsKg % 1 ? 1 : 0)} kg · ` : ''}${eur(x.prix, l)} · ${T(l, `${nS(x)} sortie${nS(x) > 1 ? 's' : ''} par charge`, `${nS(x)} ride${nS(x) > 1 ? 's' : ''} per charge`)}`] as [string, string]);
     const pied = T(l, `Électricité pour ${num(kmAn, l)} km par an : environ ${eur(elec, l)}. Le vrai coût d’un vélo de loisir est son prix et son entretien, pas sa recharge.`, `Electricity for ${num(kmAn, l)} km a year: about ${eur(elec, l)}. The real cost of a leisure bike is its price and upkeep, not charging.`);
     if (!ok.length) return { head: [T(l, 'Vélos qui font la sortie sans recharger', 'Bikes that do the ride without recharging'), T(l, 'aucun', 'none')], reponse: T(l, 'Aucune fiche pour ce choix', 'No sheet for this choice'), ton: 'attention', rows: [[T(l, 'Essayez un budget plus haut ou une sortie plus courte', 'Try a higher budget or a shorter ride'), '—']], pied };
     return {

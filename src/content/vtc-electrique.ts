@@ -4,7 +4,7 @@ import type { Velo } from '../lib/engine';
 const balade = (v: Velo) => (v.categories.includes('trekking') || v.categories.includes('ville')) && !v.categories.includes('speed') && !v.categories.includes('cargo');
 const S = () => stats(balade);
 export default defineGuide({
-  id: 'vtc-electrique', group: 'usage', order: 5, mini: 'balade', tool: 'mini',
+  id: 'vtc-electrique', group: 'sport', order: 3, mini: 'balade', tool: 'mini',
   velos: ids(balade),
   related: ['velo-electrique-femme', 'batterie-velo-electrique', 'velo-electrique-ou-voiture'],
   sources: ['sp_immat', 'edf_bleu', 'dgec_carburants'],
@@ -12,7 +12,7 @@ export default defineGuide({
     slug: 'vtc-electrique', nav: 'Balades, loisirs, retraite', card: 'Pour les balades du week-end ou de la retraite : les vélos qui font la sortie sans recharger.',
     title: 'VTC électrique : quel vélo pour la balade en France',
     description: 'VTC électrique pour la balade et la retraite en France : vélos qui font votre sortie sans recharger, les plus légers d’abord, prix de la marque et autonomie.',
-    h1: 'VTC électrique : le vélo des balades et de la retraite',
+    h1: 'Vélo électrique pour la balade et la retraite (VTC, vélo tout chemin)',
     intro: 'Un VTC électrique pour rouler le week-end ou à la retraite, en gardant la voiture ? Indiquez la longueur de vos sorties : l’outil garde les vélos qui la font sans recharger, les plus légers d’abord.',
     resume: (h) => { const s = S(); return `Le VTC, ou vélo tout chemin, est le vélo des balades : position droite, pneus assez larges pour les chemins de halage et les voies vertes, garde-boue et porte-bagages. Pour un usage de loisir, la question n’est pas de remplacer la voiture, mais de trouver un vélo qui fait la sortie sans tomber en panne de batterie et qu’on manie sans peine à l’arrêt. Parmi nos fiches, ${s.n} vélos de ville ou tout chemin conviennent, de ${h.eur(s.prixMin)} (${nom(s.moinsCher)}) à ${h.eur(s.prixMax)} (${nom(s.plusCher)}) au prix de la marque, et de ${s.kgMin ? h.num(s.kgMin, s.kgMin % 1 ? 1 : 0) : '?'} à ${s.kgMax ? h.num(s.kgMax, s.kgMax % 1 ? 1 : 0) : '?'} kg. L’électricité ne pèse presque rien : au Tarif Bleu d’EDF, ${h.num(h.R.electricite.prix_kwh, 4)} € le kWh, une recharge de ${h.num(500)} Wh coûte ${h.eur(h.M.coutRecharge(500), 2)}. Le vrai coût est le prix du vélo, l’entretien et, avec l’âge, le confort : cadre bas, poids, position.`; },
     faqs: (h) => [
@@ -26,7 +26,7 @@ export default defineGuide({
     slug: 'hybrid-e-bike-france', nav: 'Leisure rides, retirement', card: 'For weekend or retirement rides: the bikes that do your ride without recharging.',
     title: 'Hybrid E-Bike in France: Which Bike for Leisure Rides',
     description: 'Hybrid e-bikes for leisure rides and retirement in France: bikes that do your ride without recharging, lightest first, brand list price and recalculated range.',
-    h1: 'Hybrid e-bikes: the bike for leisure rides and retirement',
+    h1: 'E-bikes for leisure rides and retirement (hybrid bikes)',
     intro: 'Looking for a hybrid e-bike in France to ride at weekends or in retirement, while keeping the car? Enter the length of your rides: the tool keeps the bikes that do it without recharging, lightest first.',
     resume: (h) => { const s = S(); return `The hybrid, called VTC (vélo tout chemin) in France, is the leisure bike: upright position, tyres wide enough for towpaths and greenways, mudguards and a rack. For leisure use the question is not replacing the car, but finding a bike that completes the ride without running out of battery and is easy to handle when stopped. Among our sheets, ${s.n} city or hybrid bikes fit, from ${h.eur(s.prixMin)} (${nom(s.moinsCher)}) to ${h.eur(s.prixMax)} (${nom(s.plusCher)}) at the brand’s price, and from ${s.kgMin ? h.num(s.kgMin, s.kgMin % 1 ? 1 : 0) : '?'} to ${s.kgMax ? h.num(s.kgMax, s.kgMax % 1 ? 1 : 0) : '?'} kg. Electricity costs almost nothing: on EDF’s Tarif Bleu, €${h.num(h.R.electricite.prix_kwh, 4)} per kWh, charging ${h.num(500)} Wh costs ${h.eur(h.M.coutRecharge(500), 2)}. The real cost is the bike’s price, upkeep and, with age, comfort: low frame, weight, position. A test ride at a bike shop settles those points better than any spec sheet.`; },
     faqs: (h) => [

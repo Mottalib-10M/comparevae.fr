@@ -43,7 +43,7 @@ const signature = fr ? ', comparateur indépendant : ne vend aucun vélo, aucune
   {page.mini && <div slot="outil" id="outil" data-outil class="carte-outil scroll-mt-24"><MiniSim client:load kind={page.mini} lang={lang} idPrefix="outil" href={miniHref} cta={miniCta} defaults={page.outil} locked={page.verrou} /></div>}
   <article>
     {fiche && <FicheVelo id={fiche} lang={lang} />}
-    {!fiche && page.velos && page.velos.length > 0 && <CartesVelos ids={page.velos} lang={lang} />}
+    {!fiche && page.velos && page.velos.length > 0 && <><h2 class="mt-8 text-xl font-bold">{fr ? `Toutes nos fiches de cette page, tous budgets (${page.velos.length})` : `All our sheets for this page, any budget (${page.velos.length})`}</h2><CartesVelos ids={page.velos} lang={lang} /></>}
     <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-6" />
     <p class="mb-8 text-sm text-navy-700">{fr ? 'Site édité par' : 'Site published by'} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{signature} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
   </article>

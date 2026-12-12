@@ -8,7 +8,7 @@ export default (l: L): MiniSpec => ({
   title: T(l, 'Quel vélo électrique pour vous ?', 'Which e-bike for you?'),
   cta: '',
   lignesLibres: 'Liste de vélos qui répondent aux critères : le prix est une ligne parmi d’autres, pas un montant à payer.',
-  exemple: (v) => T(l, `Exemple : tous les types, budget de ${eur(v.budget, l)}`, `Example: all types, ${eur(v.budget, l)} budget`),
+  exemple: (v) => { const t = v.type > 0 ? TYPES[v.type - 1] : null; return T(l, `Exemple : ${t ? t[1].toLowerCase() : 'tous les types'}, budget de ${eur(v.budget, l)}`, `Example: ${t ? t[2].toLowerCase() : 'all types'}, ${eur(v.budget, l)} budget`); },
   ensuite: { texte: T(l, 'Ouvrez la fiche d’un vélo, essayez-le chez un vélociste ou en location (en Île-de-France : Véligo Location), puis regardez l’aide de votre ville avant d’acheter.', 'Open a bike’s sheet, try it at a bike shop or by renting (in Île-de-France: Véligo Location), then check your city’s grant before buying.'), lien: vers(l, 'prime-velo-electrique', 'Les aides à l’achat', 'Purchase grants') },
   memeEnsuite: 'Quel que soit le vélo retenu, l’étape suivante est sa fiche, puis l’aide locale.',
   inputs: [
