@@ -21,7 +21,7 @@ export function helpers(lang: Locale): Helpers {
     return `<div class="not-prose my-6 overflow-x-auto"><table class="w-full text-sm">${caption ? `<caption class="mb-2 text-left text-sm text-navy-800">${caption}</caption>` : ''}<thead><tr>${headers.map((h, i) => `<th scope="col" class="border-b-2 border-bleu bg-navy-50 px-3 py-2 font-semibold text-navy-900 ${al(i)}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r, ri) => `<tr class="${ri % 2 ? 'bg-navy-50/60' : ''}">${r.map((c, i) => `<td class="tabular-nums border-b border-navy-100 px-3 py-2 text-navy-800 ${al(i)}">${typeof c === 'number' ? esc(num(c)) : c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   };
   const auto = (id: string, mode = 2) => `${num(M.autonomie(M.velo(id).wh, mode))} km`;
-  const annonce = (id: string) => { const v = M.velo(id); return v.autonomie ? `${num(v.autonomie[0])} ${T('à', 'to')} ${num(v.autonomie[1])} km` : T('non publiée', 'not published'); };
+  const annonce = (id: string) => { const v = M.velo(id); return v.autonomie ? (v.autonomie[0] === v.autonomie[1] ? `${T('jusqu’à', 'up to')} ${num(v.autonomie[1])} km` : `${num(v.autonomie[0])} ${T('à', 'to')} ${num(v.autonomie[1])} km`) : T('non publiée', 'not published'); };
   const c = M.consoReference();
   return {
     lang, P, M, R: M.R, src, table, date: d, a, eur, num, auto, annonce, nConso: c.n,

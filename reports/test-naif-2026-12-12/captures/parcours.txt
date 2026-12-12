@@ -1,0 +1,22 @@
+01 / → /fr/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /fr/velo-electrique-ou-voiture/
+03 même page, replis ouverts (« 03-fr-velo-electrique-ou-voiture-replis-… »)
+04 /fr/prime-velo-electrique/
+04 même page, replis ouverts (« 04-fr-prime-velo-electrique-replis-… »)
+05 /fr/tern-gsd/
+05 même page, replis ouverts (« 05-fr-tern-gsd-replis-… »)
+06 /fr/vtt-electrique/
+06 même page, replis ouverts (« 06-fr-vtt-electrique-replis-… »)
+07 /fr/speed-bike/
+07 même page, replis ouverts (« 07-fr-speed-bike-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+08 /fr/velo-electrique-ou-voiture/ (gestes : taper=#outil-trajet-km=9 · taper=#outil-trajet-prix=3000)
+08 même page, replis ouverts (« 08-fr-velo-electrique-ou-voiture-9-3000-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /fr/prime-velo-electrique/ (gestes : choisir=#outil-aide-aide=4 · taper=#outil-aide-prix=2400)
+09 même page, replis ouverts (« 09-fr-prime-velo-electrique-4-2400-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+10 /fr/velo-electrique-femme/ (gestes : taper=#outil-choisir-budget=4000)
+10 même page, replis ouverts (« 10-fr-velo-electrique-femme-4000-replis-… »)

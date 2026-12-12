@@ -15,7 +15,7 @@ const cases: Array<[string, string]> = [
   [T('Prix public', 'List price'), v.prixMax ? `${formatMoney(v.prix, 0, lang)} ${T('à', 'to')} ${formatMoney(v.prixMax, 0, lang)}` : formatMoney(v.prix, 0, lang)],
   [T('Batterie', 'Battery'), v.whMax ? `${n(v.wh)} ${T('à', 'to')} ${n(v.whMax)} Wh` : `${n(v.wh)} Wh`],
   [T('Autonomie calculée, mode mixte', 'Calculated range, mixed mode'), `${n(autonomie(v.wh, 2))} km`],
-  [T('Autonomie annoncée', 'Range quoted'), v.autonomie ? `${n(v.autonomie[0])} ${T('à', 'to')} ${n(v.autonomie[1])} km` : T('non publiée', 'not published')],
+  [T('Autonomie annoncée', 'Range quoted'), v.autonomie ? (v.autonomie[0] === v.autonomie[1] ? `${T('jusqu’à', 'up to')} ${n(v.autonomie[1])} km` : `${n(v.autonomie[0])} ${T('à', 'to')} ${n(v.autonomie[1])} km`) : T('non publiée', 'not published')],
   [T('Moteur', 'Motor'), `${v.moteur.nom}${v.moteur.coupleNm ? `, ${n(v.moteur.coupleNm)} Nm` : ''}`],
   [T('Position du moteur', 'Motor position'), pos],
   [T('Poids', 'Weight'), v.poidsKg ? `${formatNumber(v.poidsKg, v.poidsKg % 1 ? 1 : 0, lang)} kg` : T('non publié', 'not published')],
@@ -25,7 +25,8 @@ const cases: Array<[string, string]> = [
 <section aria-label={T('Fiche technique', 'Spec sheet')} class="mt-2 grid gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
   <figure class="m-0">
     <img src={v.photo.fichier} width={v.photo.largeur} height={v.photo.hauteur} alt={v.photo.alt[lang]} class="h-auto w-full rounded-lg border border-navy-200" loading="eager" />
-    <figcaption class="mt-1 text-xs text-navy-700">{T('Photo', 'Photo')} : {v.photo.auteur}, <a href={v.photo.licenceUrl} rel="nofollow noopener" target="_blank" class="underline">{v.photo.licence}</a>, <a href={v.photo.source} rel="nofollow noopener" target="_blank" class="underline">{v.photo.source.includes('flickr') ? 'Flickr' : 'Wikimedia Commons'}</a>{T(', recadrée.', ', cropped.')}</figcaption>
+    {v.carte && <p class="mt-1 text-sm font-medium text-navy-900">{v.carte[lang]}</p>}
+    <figcaption class="mt-1 text-xs text-navy-700">{T('Photo sous licence libre : ', 'Free-licence photo: ')}{v.photo.auteur}, <a href={v.photo.licenceUrl} rel="nofollow noopener" target="_blank" class="underline">{v.photo.licence}</a>, <a href={v.photo.source} rel="nofollow noopener" target="_blank" class="underline">{v.photo.source.includes('flickr') ? 'Flickr' : 'Wikimedia Commons'}</a>{T(', redimensionnée ou adaptée.', ', resized or adapted.')}</figcaption>
   </figure>
   <div>
     <dl class="fiche-tech">{cases.map(([k, val]) => <div><dt>{k}</dt><dd>{val}</dd></div>)}</dl>

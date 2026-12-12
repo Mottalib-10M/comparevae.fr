@@ -24,9 +24,10 @@ export default (l: L): MiniSpec => ({
       rows: [[T(l, 'Conditions', 'Conditions'), a.conditions[l]]], ensuite: { texte: T(l, 'Il n’existe plus d’aide de l’État depuis le 14 février 2025 : seules les collectivités en versent.', 'There has been no national grant since 14 February 2025: only local authorities pay one.'), lien: vers(l, 'prime-velo-electrique', 'Toutes les aides relevées', 'All the grants we checked') }, sources: src };
     return {
       head: [a.revenu ? T(l, `${a.nom[l]} : au mieux, selon vos revenus`, `${a.nom[l]}: at best, depending on income`) : a.nom[l], eur(m, l)],
-      rows: [[T(l, 'Prix restant à payer', 'Price left to pay'), eur(Math.max(0, v.prix - m), l)], [T(l, 'Règle', 'Rule'), T(l, `${r.pct} % du prix ${r.base === 'HT' ? 'hors taxes' : 'payé'}, ${eur(r.plafond, l)} au plus`, `${r.pct}% of the price ${r.base === 'HT' ? 'before VAT' : 'paid'}, up to ${eur(r.plafond, l)}`)]],
+      rows: [[T(l, 'Prix restant à payer', 'Price left to pay'), eur(Math.max(0, v.prix - m), l)], [T(l, 'Règle', 'Rule'), r.base === 'forfait' ? T(l, `forfait, ${eur(r.plafond, l)} au plus, jamais plus que le prix du vélo`, `flat amount, up to ${eur(r.plafond, l)}, never more than the bike’s price`) : T(l, `${r.pct} % du prix ${r.base === 'HT' ? 'hors taxes' : 'payé'}, ${eur(r.plafond, l)} au plus`, `${r.pct}% of the price ${r.base === 'HT' ? 'before VAT' : 'paid'}, up to ${eur(r.plafond, l)}`)]],
       alert: a.revenu ? a.revenu[l] : undefined,
       details: [[T(l, 'Conditions', 'Conditions'), a.conditions[l]], [T(l, 'Aide de l’État', 'National grant'), T(l, `supprimée le ${dateL(R.bonus_etat_fin, l)}`, `ended on ${dateL(R.bonus_etat_fin, l)}`)]],
+      note: T(l, `Le montant affiché est le plus favorable du barème : vérifiez votre tranche sur votre avis d’impôt (revenu fiscal de référence ÷ nombre de parts, 1 part si vous vivez seul). Salarié ? Votre employeur peut aussi verser jusqu’à ${eur(R.fmd.plafond_annuel, l)} par an de forfait mobilités durables : demandez-le aux ressources humaines.`, `The amount shown is the most favourable in the scale: check your band on your tax notice (reference tax income ÷ number of shares, 1 share if you live alone). Employed? Your employer may also pay up to ${eur(R.fmd.plafond_annuel, l)} a year as a sustainable mobility allowance: ask HR.`),
       sources: src,
     };
   },

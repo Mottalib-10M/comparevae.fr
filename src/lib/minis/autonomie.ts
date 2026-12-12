@@ -27,7 +27,7 @@ export default (l: L): MiniSpec => ({
         [T(l, 'Jours de trajet entre deux recharges', 'Commuting days between charges'), jour <= 0 ? T(l, 'trajet à indiquer', 'enter a ride') : jours < 1 ? T(l, 'moins d’un : recharge en route', 'under one: charge on the way') : String(jours)],
         [T(l, 'Électricité d’une recharge complète', 'Electricity for a full charge'), eur(coutRecharge(x.wh), l, 2)],
       ],
-      details: [[T(l, 'Autonomie annoncée par la marque', 'Range quoted by the brand'), x.autonomie ? `${km(x.autonomie[0], l)} ${T(l, 'à', 'to')} ${km(x.autonomie[1], l)}` : T(l, 'non publiée', 'not published')], [T(l, 'Consommation retenue', 'Consumption used'), `${num(whKm(v.mode), l, 1)} Wh/km`], [T(l, 'Batterie', 'Battery'), `${num(x.wh, l)} Wh`]],
+      details: [[T(l, 'Autonomie annoncée par la marque', 'Range quoted by the brand'), x.autonomie ? (x.autonomie[0] === x.autonomie[1] ? `${T(l, 'jusqu’à', 'up to')} ${km(x.autonomie[1], l)}` : `${km(x.autonomie[0], l)} ${T(l, 'à', 'to')} ${km(x.autonomie[1], l)}`) : T(l, 'non publiée', 'not published')], [T(l, 'Consommation retenue', 'Consumption used'), `${num(whKm(v.mode), l, 1)} Wh/km`], [T(l, 'Batterie', 'Battery'), `${num(x.wh, l)} Wh`]],
       note: T(l, 'Estimation avec la même règle pour tous les vélos du site ; le froid, les côtes et le poids transporté la réduisent.', 'Estimated with the same rule for every bike on the site; cold, hills and load reduce it.'),
     };
   },

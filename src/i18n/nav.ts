@@ -8,7 +8,7 @@ const CORE: Record<Locale, Record<string, string>> = {
 };
 // Menu court (trame 2026-11-25, §17.9) : 4 rubriques nommées d'après la situation du lecteur, 7 liens au plus chacune.
 const RUBRIQUES: Array<{ g: Group; fr: [string, string]; en: [string, string] }> = [
-  { g: 'usage', fr: ['En ville, au travail', 'Ville, pliant, cargo, cadre bas, petit budget'], en: ['City and commuting', 'City, folding, cargo, step-through, low budget'] },
+  { g: 'usage', fr: ['En ville, au travail', 'Ville, pliant, cargo, cadre bas'], en: ['City and commuting', 'City, folding, cargo, step-through'] },
   { g: 'sport', fr: ['Chemins et loisirs', 'VTT, fatbike, draisienne, occasion'], en: ['Trails and leisure', 'Mountain, fat bike, balance bike, used'] },
   { g: 'marque', fr: ['Marques', 'Les gammes et leurs prix'], en: ['Brands', 'Ranges and their prices'] },
   { g: 'regles', fr: ['Règles, aides, coût', 'Aides locales, speed bike, assurance, batterie'], en: ['Rules, grants, cost', 'Local grants, speed pedelec, insurance, battery'] },

@@ -79,8 +79,8 @@
     }
    },
    "revenu": {
-    "fr": "Revenu fiscal de référence par part de 10 000 € au plus (sauf vélo adapté).",
-    "en": "Reference tax income of €10,000 or less per tax share (except adapted bikes)."
+    "fr": "Revenu fiscal de référence par part de 10 000 € au plus (sauf vélo adapté).",
+    "en": "Reference tax income of €10,000 or less per tax share (except adapted bikes)."
    },
    "conditions": {
     "fr": "Être majeur et habiter Paris (résidence principale), vélo neuf acheté après le 15 octobre 2022, homologué EN 15194 pour un VAE, sans batterie au plomb. Pas d'aide pour un vélo d'occasion. Versement en 4 à 6 mois.",
@@ -134,12 +134,12 @@
     }
    },
    "revenu": {
-    "fr": "400 € si le revenu fiscal de référence par part ne dépasse pas 12 231 €, 100 € jusqu’à 26 200 € par part (cargo : 700 € ou 900 € selon le prix, adapté : 1 500 €, au mieux).",
-    "en": "€400 if the reference tax income per share is at most €12,231, €100 up to €26,200 per share (cargo: €700 or €900 depending on price, adapted: €1,500, at best)."
+    "fr": "400 € si le revenu fiscal de référence par part ne dépasse pas 12 231 €, 100 € jusqu’à 26 200 € par part (cargo : 700 € ou 900 € selon le prix, adapté : 1 500 €, au mieux).",
+    "en": "€400 if the reference tax income per share is at most €12,231, €100 up to €26,200 per share (cargo: €700 or €900 depending on price, adapted: €1,500, at best)."
    },
    "conditions": {
-    "fr": "Dès 16 ans, résidence principale dans la Métropole, achat dans un commerce implanté sur le territoire (pas sur internet), VAE ou pliant de 3 200 € TTC au plus, achats de 2026 demandés avant le 31 janvier 2027 sur Toodego, une aide tous les 4 ans.",
-    "en": "Aged 16 or over, main residence in the Metropolis, bought from a shop located there (not online), e-bike or folding bike at most €3,200 incl. VAT, 2026 purchases claimed on Toodego by 31 January 2027, one grant every 4 years."
+    "fr": "Dès 16 ans, résidence principale dans la Métropole, achat dans un commerce implanté sur le territoire (pas sur internet), VAE ou pliant de 3 200 € TTC au plus, achats de 2026 demandés avant le 31 janvier 2027 sur Toodego, une aide tous les 4 ans.",
+    "en": "Aged 16 or over, main residence in the Metropolis, bought from a shop located there (not online), e-bike or folding bike at most €3,200 incl. VAT, 2026 purchases claimed on Toodego by 31 January 2027, one grant every 4 years."
    }
   },
   {
@@ -183,8 +183,8 @@
     }
    },
    "revenu": {
-    "fr": "Forfait de 250 € si le revenu fiscal de référence par part ne dépasse pas 7 100 €, 200 € jusqu’à 15 400 €, 100 € jusqu’à 24 900 € (cargo et adapté : 350, 250 ou 100 €).",
-    "en": "Flat €250 if the reference tax income per share is at most €7,100, €200 up to €15,400, €100 up to €24,900 (cargo and adapted: €350, €250 or €100)."
+    "fr": "Forfait de 250 € si le revenu fiscal de référence par part ne dépasse pas 7 100 €, 200 € jusqu’à 15 400 €, 100 € jusqu’à 24 900 € (cargo et adapté : 350, 250 ou 100 €).",
+    "en": "Flat €250 if the reference tax income per share is at most €7,100, €200 up to €15,400, €100 up to €24,900 (cargo and adapted: €350, €250 or €100)."
    },
    "conditions": {
     "fr": "Vélo neuf ou d’occasion acheté chez un professionnel depuis moins d’un an, certificat d’homologation ; les dernières aides 2026 sont instruites dans la limite des crédits.",
@@ -227,8 +227,8 @@
     }
    },
    "revenu": {
-    "fr": "Plafond de 250 € si le revenu fiscal de référence par part ne dépasse pas 18 800 €, 200 € jusqu’à 35 052 € (cargo ou adapté électrique : 600 ou 500 €).",
-    "en": "Cap of €250 if the reference tax income per share is at most €18,800, €200 up to €35,052 (electric cargo or adapted: €600 or €500)."
+    "fr": "Plafond de 250 € si le revenu fiscal de référence par part ne dépasse pas 18 800 €, 200 € jusqu’à 35 052 € (cargo ou adapté électrique : 600 ou 500 €).",
+    "en": "Cap of €250 if the reference tax income per share is at most €18,800, €200 up to €35,052 (electric cargo or adapted: €600 or €500)."
    },
    "conditions": {
     "fr": "Majeur, résidence principale dans la métropole, un vélo par personne, vélo marqué et gardé 3 ans, attestation du vendeur pour l’occasion ; dans la limite des crédits.",
@@ -307,8 +307,8 @@
     }
    },
    "revenu": {
-    "fr": "Quotient familial de 900 au plus : 90 % du prix plafonné à 800 € jusqu’à 350, 70 % et 500 € jusqu’à 500, 50 % et 250 € jusqu’à 750, 30 % et 150 € jusqu’à 900 (cargo : 1 500 € au mieux).",
-    "en": "Family quotient of 900 or less: 90% of the price capped at €800 up to 350, 70% and €500 up to 500, 50% and €250 up to 750, 30% and €150 up to 900 (cargo: €1,500 at best)."
+    "fr": "Quotient familial de 900 au plus : 90 % du prix plafonné à 800 € jusqu’à 350, 70 % et 500 € jusqu’à 500, 50 % et 250 € jusqu’à 750, 30 % et 150 € jusqu’à 900 (cargo : 1 500 € au mieux).",
+    "en": "Family quotient of 900 or less: 90% of the price capped at €800 up to 350, 70% and €500 up to 500, 50% and €250 up to 750, 30% and €150 up to 900 (cargo: €1,500 at best)."
    },
    "conditions": {
     "fr": "Majeur domicilié dans la métropole, achat chez un professionnel du cycle depuis moins d’un an, une aide tous les 3 ans ; avance au vélociste partenaire si le quotient ne dépasse pas 500.",
@@ -341,8 +341,8 @@
     }
    },
    "revenu": {
-    "fr": "VAE neuf : 300 à 500 € selon le revenu fiscal de référence par part (26 200 € au plus) ; cargo électrique neuf : 500 € sans condition de revenu.",
-    "en": "New e-bike: €300 to €500 depending on the reference tax income per share (€26,200 at most); new electric cargo bike: €500 with no income condition."
+    "fr": "VAE neuf : 300 à 500 € selon le revenu fiscal de référence par part (26 200 € au plus) ; cargo électrique neuf : 500 € sans condition de revenu.",
+    "en": "New e-bike: €300 to €500 depending on the reference tax income per share (€26,200 at most); new electric cargo bike: €500 with no income condition."
    },
    "conditions": {
     "fr": "Dispositif VAE terminé le 31 décembre 2026. Achat chez un revendeur partenaire « Véloptimiste » de l’Eurométropole, demande dans les 3 mois, pas de revente pendant 3 ans ; pas d’aide pour un VAE d’occasion.",
@@ -416,12 +416,12 @@
     }
    },
    "revenu": {
-    "fr": "50 % plafonné à 500 € si le revenu fiscal de référence par part ne dépasse pas 15 400 €, sinon 30 % plafonné à 300 € (cargo : 1 000 ou 600 €).",
-    "en": "50% capped at €500 if the reference tax income per share is at most €15,400, otherwise 30% capped at €300 (cargo: €1,000 or €600)."
+    "fr": "50 % plafonné à 500 € si le revenu fiscal de référence par part ne dépasse pas 15 400 €, sinon 30 % plafonné à 300 € (cargo : 1 000 ou 600 €).",
+    "en": "50% capped at €500 if the reference tax income per share is at most €15,400, otherwise 30% capped at €300 (cargo: €1,000 or €600)."
    },
    "conditions": {
-    "fr": "Avoir loué un vélo LOVÉLO au moins un mois AVANT l’achat, vélo de 4 000 € TTC au plus acheté chez un professionnel, pas de revente pendant 5 ans ; « occasion » = reconditionné.",
-    "en": "You must have rented a LOVÉLO bike for at least a month BEFORE buying, bike at most €4,000 incl. VAT bought from a professional, no resale for 5 years; “used” means refurbished."
+    "fr": "Avoir loué un vélo LOVÉLO au moins un mois AVANT l’achat, vélo de 4 000 € TTC au plus acheté chez un professionnel, pas de revente pendant 5 ans ; « occasion » = reconditionné.",
+    "en": "You must have rented a LOVÉLO bike for at least a month BEFORE buying, bike at most €4,000 incl. VAT bought from a professional, no resale for 5 years; “used” means refurbished."
    }
   },
   {
@@ -460,8 +460,8 @@
     }
    },
    "revenu": {
-    "fr": "40 % du prix plafonné à 300 € si le revenu fiscal de référence par part ne dépasse pas 18 000 € ; au-delà, forfait de 100 €.",
-    "en": "40% of the price capped at €300 if the reference tax income per share is at most €18,000; above that, a flat €100."
+    "fr": "40 % du prix plafonné à 300 € si le revenu fiscal de référence par part ne dépasse pas 18 000 € ; au-delà, forfait de 100 €.",
+    "en": "40% of the price capped at €300 if the reference tax income per share is at most €18,000; above that, a flat €100."
    },
    "conditions": {
     "fr": "VAE conforme EN 15194 acheté chez un professionnel, une aide par foyer fiscal pour 8 ans, même en cas de vol, pas de revente avant 5 ans.",
@@ -546,8 +546,8 @@
     }
    },
    "revenu": {
-    "fr": "Revenu fiscal de référence par part de 14 089 € au plus.",
-    "en": "Reference tax income of €14,089 or less per share."
+    "fr": "Revenu fiscal de référence par part de 14 089 € au plus.",
+    "en": "Reference tax income of €14,089 or less per share."
    },
    "conditions": {
     "fr": "VAE neuf acheté chez un professionnel installé en Occitanie, dossier dans les 6 mois, pas de revente dans les 12 mois ; se cumule avec l’aide de Toulouse Métropole.",

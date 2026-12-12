@@ -43,8 +43,7 @@ const blocs = groupes.map(([t, k, ids]) => [t, k, ids.filter((id) => (vus.has(id
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources} hero={{ h1: x.h1, intro: (typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '') }}>
   <div slot="outil" id="outil" data-outil class="carte-outil scroll-mt-24"><MiniSim client:load kind="choisir" lang={lang} idPrefix="home" /></div>
-  {blocs.map(([t, , ids], i) => <div class={i ? 'mt-10' : ''}><CartesVelos ids={ids} lang={lang} titre={t} /></div>)}
-  <section class="bande mt-10" aria-labelledby="t-questions">
+  <section class="bande mb-10" aria-labelledby="t-questions">
     <h2 id="t-questions" class="titre-section text-xl font-bold text-navy-900">{fr ? 'Quatre questions avant d’acheter' : 'Four questions before you buy'}</h2>
     <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-chrome>
       {questions.map((o) => (
@@ -55,6 +54,7 @@ const blocs = groupes.map(([t, k, ids]) => [t, k, ids.filter((id) => (vus.has(id
       ))}
     </div>
   </section>
+  {blocs.map(([t, , ids], i) => <div class={i ? 'mt-10' : ''}><CartesVelos ids={ids} lang={lang} titre={t} /></div>)}
   <section class="mt-10" aria-labelledby="t-regles">
     <h2 id="t-regles" class="titre-section text-xl font-bold text-navy-900">{fr ? 'Ce qui fait un VAE, en quatre chiffres' : 'What makes a legal e-bike, in four figures'}</h2>
     <dl class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

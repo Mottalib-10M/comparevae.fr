@@ -9,8 +9,8 @@ export default (l: L): MiniSpec => ({
   cta: '',
   lignesLibres: 'Liste de vélos qui répondent aux critères : le prix est une ligne parmi d’autres, pas un montant à payer.',
   exemple: (v) => T(l, `Exemple : tous les types, budget de ${eur(v.budget, l)}`, `Example: all types, ${eur(v.budget, l)} budget`),
-  ensuite: { texte: T(l, 'Ouvrez la fiche d’un vélo pour voir sa photo, son moteur et son autonomie selon votre usage, puis essayez-le chez un vélociste.', 'Open a bike’s sheet to see its photo, motor and range for your use, then try it at a bike shop.') },
-  memeEnsuite: 'Quel que soit le vélo retenu, l’étape suivante est sa fiche, puis un essai.',
+  ensuite: { texte: T(l, 'Ouvrez la fiche d’un vélo, puis regardez l’aide de votre ville ou de votre région avant d’acheter.', 'Open a bike’s sheet, then check your city’s or region’s grant before buying.'), lien: vers(l, 'prime-velo-electrique', 'Les aides à l’achat', 'Purchase grants') },
+  memeEnsuite: 'Quel que soit le vélo retenu, l’étape suivante est sa fiche, puis l’aide locale.',
   inputs: [
     { id: 'type', label: T(l, 'Type de vélo', 'Type of bike'), def: 0, options: [{ value: '0', label: T(l, 'Tous les types', 'All types') }, ...TYPES.map((t, i) => ({ value: String(i + 1), label: T(l, t[1], t[2]) }))] },
     { id: 'budget', label: T(l, 'Budget maximum', 'Maximum budget'), def: EX.budget, max: 20000, unit: '€', remember: 'cvae-budget' },
