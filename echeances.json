@@ -1,4 +1,5 @@
 [
+  {"page": "/fr/velo-electrique-ou-voiture/", "chiffre": "Prix moyen du sans-plomb 95-E10 et du gazole (option voiture gardée, regles-2026.json carburant)", "source": "Note hebdomadaire DGEC, ecologie.gouv.fr/sites/default/files/documents/NPG-<date>.pdf", "relireLe": "2027-01-08"},
   {"page": "/fr/prime-velo-electrique/", "chiffre": "Fin annoncée de l'aide VAE de l'Eurométropole de Strasbourg (31 décembre 2026) et de l'aide occasion de Montpellier (31 décembre 2026)", "source": "strasbourg.eu/aides-achat ; montpellier.fr, aides pour acheter ou réparer mon vélo", "relireLe": "2027-01-02"},
   {"page": "/en/e-bike-grant-france/", "chiffre": "End of the Strasbourg e-bike grant and Montpellier used-bike grant (31 December 2026)", "source": "strasbourg.eu/aides-achat ; montpellier.fr", "relireLe": "2027-01-02"},
   {"page": "/fr/velo-electrique-ou-voiture/", "chiffre": "Plafond 2027 du forfait mobilités durables et barème kilométrique 2027", "source": "Service-Public A14046 ; economie.gouv.fr, barème kilométrique", "relireLe": "2027-02-15"},
