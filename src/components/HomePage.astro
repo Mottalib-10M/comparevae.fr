@@ -21,7 +21,7 @@ const x = HOME[lang];
 const H = helpers(lang);
 const path = route('home', lang);
 const resume = x.resume(H).replace(/<[^>]+>/g, '');
-const body = x.body(H);
+const body = x.body(H).replace(/<(\/?)h2>/g, '<$1h3>');
 const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') }));
 const sources = HOME.sources.map((k) => ({ name: P.sources[k].label[lang], url: P.sources[k].url }));
 const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];

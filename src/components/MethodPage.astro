@@ -14,7 +14,7 @@ const fr = lang === 'fr';
 const H = helpers(lang);
 const c = consoReference();
 const title = fr ? 'Compare VAE : méthode, sources et calcul de l’autonomie' : 'Compare VAE: method, sources and how range is worked out';
-const description = fr ? 'Comment le site relève les fiches des vélos électriques chez chaque marque, recalcule l’autonomie avec une seule règle, chiffre le trajet contre la voiture et date ses sources.' : 'How the site reads e-bike sheets on each brand’s site, recalculates range with a single rule, costs the commute against a car and dates every one of its sources.';
+const description = fr ? 'Comment le site relève les fiches des vélos chez chaque marque, recalcule l’autonomie avec une règle, chiffre le trajet face à la voiture et date ses sources.' : 'How the site reads e-bike sheets on each brand’s site, recalculates range with a single rule, costs the commute against a car and dates every source it uses.';
 const h1 = fr ? 'Méthode et sources' : 'Method and sources';
 const path = route('method', lang);
 const sources = Object.values(P.sources).sort((a, b) => a.label[lang].localeCompare(b.label[lang], lang));

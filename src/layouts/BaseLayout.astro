@@ -206,6 +206,7 @@ const crumbAside = Astro.slots.has('crumb-aside') ? (await Astro.slots.render('c
           <div class="flex flex-col items-center gap-2 text-center text-sm text-blue-100">
             <p><span class="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-0.5 text-xs font-medium text-green-700"><span class="inline-block h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden="true"></span>{ui.footerValidated} · {YEAR}</span></p>
             <p>{ui.footerBrowser}</p>
+            <p data-attribution>{lang === 'fr' ? 'Photos des vélos : Wikimedia Commons, chaque auteur nommé sous sa photo, licences ' : 'Bike photos: Wikimedia Commons, each author named under their photo, licences '}<a href="https://creativecommons.org/licenses/by/4.0/" class="underline" rel="nofollow noopener" target="_blank">CC BY 4.0</a>{lang === 'fr' ? ' et ' : ' and '}<a href="https://creativecommons.org/licenses/by-sa/4.0/" class="underline" rel="nofollow noopener" target="_blank">CC BY-SA 4.0</a>{lang === 'fr' ? ', recadrées et adaptées par Radif Partners.' : ', cropped and adapted by Radif Partners.'}</p>
             <p>{ui.asOf} {YEAR}, {ui.lastUpdated} <time datetime={LAST_UPDATED}>{displayDate(LAST_UPDATED, LANG_TAGS[lang])}</time></p>
             <p>&copy; {new Date().getFullYear()} {SITE_NAMES[lang]}. {ui.footerDisclaimer}</p>
             {(GA4_ID || CLARITY_ID) && CONSENT_MODE !== 'none' && <p><button type="button" data-consent-manage class="underline hover:text-white">{consentStrings(lang).manage}</button></p>}

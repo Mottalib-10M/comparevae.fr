@@ -13,7 +13,7 @@ export const SITE_FOUNDED = '2026-12-12';
 /** Date du dernier vrai changement du contenu, écrite par scripts/date-maj.mjs avant chaque build (IV.8.2). Jamais à la main. */
 export { date as LAST_UPDATED } from './date-maj.json';
 /** Variante de squelette 1-3 (pied de page, place de la FAQ et des sources) : accueils ≤ 30 % de blocs communs (check-regles, 2026-12-03). */
-export const TRAME_VARIANTE = 3;
+export const TRAME_VARIANTE = 2;
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"fr": "Éditeur d'un comparateur indépendant de vélos à assistance électrique en France : fiches au prix public de la marque, autonomie recalculée, règles et aides locales", "en": "Publisher of an independent comparison of electric bikes in France: model sheets at the brand's list price, recalculated range, rules and local grants"};
 export const AUTHOR_DESC: Record<string, string> = {"fr": "Radif Partners relève les fiches techniques publiées par les marques (prix, moteur, batterie, poids), recalcule l'autonomie de chaque vélo avec la même méthode et confronte les règles et les aides aux textes officiels (code de la route, Service-Public, collectivités). Le site ne vend aucun vélo, ne touche aucune commission et ne transmet aucune donnée.", "en": "Radif Partners reads the spec sheets published by bike brands (price, motor, battery, weight), recalculates every bike's range with one method and checks rules and grants against official texts (French highway code, Service-Public, local authorities). The site sells no bike, takes no commission and passes on no data."};

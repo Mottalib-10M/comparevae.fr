@@ -6,6 +6,7 @@ import type { MiniSpec, MiniOut } from '../mini-types';
 export default (l: L): MiniSpec => ({
   title: T(l, 'Autonomie de ce vélo pour votre trajet', 'This bike’s range for your ride'),
   cta: '',
+  lignesLibres: 'Autonomie et nombre de jours entre deux recharges : une distance et une durée, le coût d’une recharge vient après.',
   exemple: (v) => T(l, `Exemple : assistance mixte, ${num(v.km * 2, l)} km par jour (${num(v.km, l)} km aller et retour)`, `Example: mixed assistance, ${num(v.km * 2, l)} km a day (${num(v.km, l)} km each way)`),
   ensuite: { texte: T(l, 'Comparez ce vélo à un autre, écart par écart.', 'Compare this bike with another, point by point.'), lien: vers(l, 'comparatif-velo-electrique', 'Comparer deux vélos', 'Compare two bikes') },
   memeEnsuite: 'Quelle que soit l’autonomie, la suite logique est la comparaison avec un autre modèle.',

@@ -108,7 +108,8 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
     <div data-chrome data-mini={kind} className="not-prose rechner-mini my-8 rounded-xl border border-accent-200 bg-white p-4 shadow-sm sm:p-5">
       <p className="text-base font-semibold text-navy-900">{title ?? spec.title}</p>
       <div className="mt-3 grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
-        <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
+        {/* Collant en haut quand les colonnes sont côte à côte (2026-12-06, workrightscheck) : pas de grand vide sous un formulaire court. */}
+        <form className="space-y-3 sm:sticky sm:top-20 sm:-m-1 sm:max-h-[calc(100vh-6rem)] sm:self-start sm:overflow-y-auto sm:p-1" onSubmit={(e) => e.preventDefault()}>
           {fixes.map((i) => (
             <p key={i.id} data-fixe className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg bg-accent-50 px-3 py-2 text-sm text-navy-700">
               <span>{avecValeur(lib.surCettePage, valeurAffichee(i, v[i.id], lang))}</span>
@@ -144,7 +145,7 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
                     .map(([t, x]) => <span key={t}><strong className="font-semibold">{t}</strong> {x} </span>)}</p>
               : <MentionExemple lang={lang} touched={touched} champs={visibles} suppose={supposeAffiche(exemple, spec.exemple, v, adresse || memoire)} />)}
             {out.reponse && !masque ? (<>
-              {out.ton && <Pastille ton={out.ton} lang={lang} />}
+              {out.ton && <Pastille ton={out.ton} lang={lang} attenuee={enExemple} />}
               <p data-reponse data-ton={out.ton} style={out.ton ? { color: TONS[out.ton].texte } : undefined} className={`mt-1 font-bold leading-tight text-navy-900 [overflow-wrap:break-word] ${tailleTitre(out.reponse)}`}>{out.reponse}</p>
               <p data-seuil className="mt-1 text-sm text-navy-700">{libelleDp(out.head[0], lang)} <span className="tabular-nums font-semibold text-navy-900">{out.head[1]}</span></p>
             </>) : (<>
@@ -187,8 +188,9 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
 }
 
 /** Pastille du ton (AVANT-APRES-3 §2) : le mot dit le ton, la couleur ne le dit pas seule. Aussi pour `<Head ton>` (kit). */
-export const Pastille = ({ ton, lang }: { ton: Ton; lang?: string }) => (
-  <span data-pastille={ton} className="inline-block rounded px-1.5 py-px text-xs font-bold uppercase tracking-wide" style={{ color: TONS[ton].texte, background: TONS[ton].fond }}>{libellesTrame(lang).tons[ton]}</span>
+/** `attenuee` : verdict de l'exemple, pas celui du lecteur (2026-12-06) : pastille pâlie. */
+export const Pastille = ({ ton, lang, attenuee = false }: { ton: Ton; lang?: string; attenuee?: boolean }) => (
+  <span data-pastille={ton} data-attenuee={attenuee ? '' : undefined} className="inline-block rounded px-1.5 py-px text-xs font-bold uppercase tracking-wide" style={{ color: TONS[ton].texte, background: TONS[ton].fond, opacity: attenuee ? 0.5 : undefined }}>{libellesTrame(lang).tons[ton]}</span>
 );
 
 /** Titre d'un repli du résultat (« Details », « Sources ») qui a l'air d'un bouton : bordure, chevron (défaut 39). */

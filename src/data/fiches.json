@@ -7,7 +7,7 @@
   ],
   "fr": {
    "title": "Moustache Game 160 : prix, batterie et autonomie 2026",
-   "description": "Moustache Game 160 : prix public de la marque, moteur Bosch CX de 120 Nm, batterie de 600 ou 750 Wh, poids et autonomie recalculée, comparé aux autres VTT électriques.",
+   "description": "Moustache Game 160 : prix public de la marque, moteur Bosch CX de 120 Nm, batterie de 600 ou 750 Wh, poids et autonomie recalculée face aux autres e-VTT.",
    "h1": "Moustache Game 160 : la fiche du VTT électrique",
    "intro": "Le Moustache Game 160 est le VTT électrique tout suspendu de la marque vosgienne. Choisissez votre trajet et votre assistance : l’autonomie s’affiche.",
    "faqs": [
@@ -27,7 +27,7 @@
   },
   "en": {
    "title": "Moustache Game 160 in France: Price, Battery and Range",
-   "description": "Moustache Game 160: the brand’s French list price, 120 Nm Bosch CX motor, 600 or 750 Wh battery, weight and recalculated range, compared with other electric MTBs.",
+   "description": "Moustache Game 160: the brand’s French list price, 120 Nm Bosch CX motor, 600 or 750 Wh battery, weight and recalculated range against other electric MTBs.",
    "h1": "Moustache Game 160: the electric mountain bike sheet",
    "intro": "The Moustache Game 160 is the full-suspension e-MTB from the brand based in the Vosges. Choose your ride and assistance level: the range appears.",
    "faqs": [
@@ -54,7 +54,7 @@
   ],
   "fr": {
    "title": "Specialized Turbo Levo 4 : prix, batterie, autonomie 2026",
-   "description": "Specialized Turbo Levo 4 : prix public en France, moteur de 105 Nm, batterie de 840 Wh, poids, autonomie recalculée en km et comparaison avec les autres VTT électriques.",
+   "description": "Specialized Turbo Levo 4 : prix public en France, moteur de 105 Nm, batterie de 840 Wh, poids, autonomie recalculée en km, comparaison avec les e-VTT.",
    "h1": "Specialized Turbo Levo 4 : la fiche du VTT électrique",
    "intro": "Le Turbo Levo 4 porte la plus grosse batterie de nos fiches. Specialized donne son autonomie en heures ; voici une estimation en kilomètres.",
    "faqs": [
@@ -74,7 +74,7 @@
   },
   "en": {
    "title": "Specialized Turbo Levo 4 in France: Price, Battery, Range",
-   "description": "Specialized Turbo Levo 4 in France: list price, 105 Nm motor, 840 Wh battery, weight, range recalculated in kilometres and comparison with other electric mountain bikes.",
+   "description": "Specialized Turbo Levo 4 in France: list price, 105 Nm motor, 840 Wh battery, weight, range recalculated in kilometres and comparison with other e-MTBs.",
    "h1": "Specialized Turbo Levo 4: the electric mountain bike sheet",
    "intro": "The Turbo Levo 4 carries the largest battery on our sheets. Specialized quotes its range in hours; here is an estimate in kilometres.",
    "faqs": [
@@ -88,7 +88,7 @@
     },
     {
      "q": "Can I add a battery to the Turbo Levo 4?",
-     "a": "Yes. Specialized sells a 280 Wh range extender, bringing capacity to 1,120 Wh; it is listed at €699 as an accessory on the brand’s site. It adds weight and mainly makes sense for long mountain rides on high assistance."
+     "a": "Yes. Specialized sells a 280 Wh range extender, bringing capacity to 1,120 Wh; it is listed at €699 as an accessory on the brand’s site. It adds weight and mainly makes sense for long mountain rides on high assistance. Check that it is compatible with your frame size first."
     }
    ]
   }
@@ -101,7 +101,7 @@
   ],
   "fr": {
    "title": "Cube AMS Hybrid ONE44 : prix, poids, batterie et autonomie",
-   "description": "Cube AMS Hybrid ONE44 : VTT électrique léger à 18,1 kg, moteur Bosch SX de 60 Nm, batterie de 400 Wh, prix public de la marque et autonomie recalculée avec notre règle.",
+   "description": "Cube AMS Hybrid ONE44 : VTT électrique léger de 18,1 kg, moteur Bosch SX de 60 Nm, batterie de 400 Wh, prix public de la marque et autonomie recalculée.",
    "h1": "Cube AMS Hybrid ONE44 : la fiche du VTT électrique léger",
    "intro": "Le Cube AMS Hybrid ONE44 est le plus léger de nos VTT électriques : 18,1 kg annoncés. En échange, une batterie plus petite ; l’outil chiffre l’écart.",
    "faqs": [
@@ -121,7 +121,7 @@
   },
   "en": {
    "title": "Cube AMS Hybrid ONE44 in France: Price, Weight and Range",
-   "description": "Cube AMS Hybrid ONE44: a light 18.1 kg electric mountain bike, 60 Nm Bosch SX motor, 400 Wh battery, the brand’s French list price and range recalculated with our rule.",
+   "description": "Cube AMS Hybrid ONE44: a light 18.1 kg e-MTB, 60 Nm Bosch SX motor, 400 Wh battery, the brand’s French list price and range recalculated with our rule.",
    "h1": "Cube AMS Hybrid ONE44: the light e-MTB sheet",
    "intro": "The Cube AMS Hybrid ONE44 is the lightest of our e-MTBs: 18.1 kg claimed. In return, a smaller battery; the tool puts a number on the gap.",
    "faqs": [
@@ -148,7 +148,7 @@
   ],
   "fr": {
    "title": "Specialized Turbo Tero : prix, autonomie et fiche 2026",
-   "description": "Specialized Turbo Tero 4.0 EQ : vélo électrique polyvalent équipé pour la ville, batterie de 710 Wh, cadre droit ou bas, prix public de la marque et autonomie recalculée.",
+   "description": "Specialized Turbo Tero 4.0 EQ : vélo électrique polyvalent équipé pour la ville, batterie de 710 Wh, cadre droit ou bas, prix de la marque, autonomie.",
    "h1": "Specialized Turbo Tero : la fiche du vélo polyvalent",
    "intro": "Le Turbo Tero 4.0 EQ sert au trajet du travail comme aux chemins, garde-boue et éclairage compris. Entrez votre trajet pour voir les recharges.",
    "faqs": [
@@ -168,9 +168,9 @@
   },
   "en": {
    "title": "Specialized Turbo Tero in France: Price, Range and Specs",
-   "description": "Specialized Turbo Tero 4.0 EQ: an all-round e-bike equipped for town, 710 Wh battery, straight or step-through frame, the brand’s French list price and recalculated range.",
+   "description": "Specialized Turbo Tero 4.0 EQ: all-round e-bike equipped for town, 710 Wh battery, straight or step-through frame, French list price and recalculated range.",
    "h1": "Specialized Turbo Tero: the all-round e-bike sheet",
-   "intro": "The Turbo Tero 4.0 EQ handles the commute and the trails, with mudguards and lights included. Enter your ride to see how often you will charge.",
+   "intro": "The Specialized Turbo Tero in France, here the 4.0 EQ version, handles the commute and the trails, with mudguards and lights included. Enter your ride to see how often you charge.",
    "faqs": [
     {
      "q": "What is the price of the Specialized Turbo Tero 4.0 EQ?",
@@ -195,7 +195,7 @@
   ],
   "fr": {
    "title": "UTO PRO20 (ex-Eovolt) : vélo électrique pliant, prix 2026",
-   "description": "UTO PRO20, l’ancien Eovolt Afternoon Pro : vélo électrique pliant français, 21 kg, batterie de 352,8 Wh, moteur de 40 Nm, prix public de la marque et autonomie recalculée.",
+   "description": "UTO PRO20, ex-Eovolt Afternoon Pro : vélo électrique pliant français de 21 kg, batterie de 352,8 Wh, moteur de 40 Nm, prix public et autonomie recalculée.",
    "h1": "UTO PRO20 (ex-Eovolt Afternoon Pro) : la fiche du pliant",
    "intro": "L’UTO PRO20 est le vélo électrique pliant qu’Eovolt vendait sous le nom Afternoon Pro. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
    "faqs": [
@@ -215,7 +215,7 @@
   },
   "en": {
    "title": "UTO PRO20 (ex-Eovolt) Folding E-Bike in France: Price 2026",
-   "description": "UTO PRO20, the former Eovolt Afternoon Pro: a French folding e-bike, 21 kg, 352.8 Wh battery, 40 Nm motor, the brand’s list price and range recalculated with our rule.",
+   "description": "UTO PRO20, the former Eovolt Afternoon Pro: a 21 kg French folding e-bike, 352.8 Wh battery, 40 Nm motor, the brand’s list price and recalculated range.",
    "h1": "UTO PRO20 (ex-Eovolt Afternoon Pro): the folding bike sheet",
    "intro": "The UTO PRO20 is the folding e-bike Eovolt sold as the Afternoon Pro. Enter your ride: the tool shows how many days a charge lasts.",
    "faqs": [
@@ -229,7 +229,7 @@
     },
     {
      "q": "What range does the UTO PRO20 have?",
-     "a": "UTO quotes “up to 70 km”, a maximum with no conditions given. With our common rule its 352.8 Wh battery gives a more cautious mixed-use estimate, still enough for several station-to-office rides between charges."
+     "a": "UTO quotes “up to 70 km”, a maximum with no riding conditions given. With our common rule, applied to every bike on this site, its 352.8 Wh battery gives a more cautious estimate in mixed use, still enough for several station-to-office rides between two charges."
     }
    ]
   }
@@ -242,7 +242,7 @@
   ],
   "fr": {
    "title": "Tern GSD : vélo cargo électrique, prix et autonomie 2026",
-   "description": "Tern GSD S10 : vélo cargo électrique rallongé pour deux enfants, moteur Bosch Cargo Line, batterie de 545 Wh doublable, ABS, prix public de la marque et autonomie recalculée.",
+   "description": "Tern GSD S10 : vélo cargo électrique rallongé pour deux enfants, moteur Bosch Cargo Line, batterie de 545 Wh doublable, ABS, prix public et autonomie.",
    "h1": "Tern GSD : la fiche du vélo cargo rallongé",
    "intro": "Le Tern GSD porte deux enfants derrière la selle dans la longueur d’un vélo ordinaire. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
    "faqs": [
@@ -262,7 +262,7 @@
   },
   "en": {
    "title": "Tern GSD in France: Electric Cargo Bike, Price and Range",
-   "description": "Tern GSD S10: an electric longtail cargo bike for two children, Bosch Cargo Line motor, 545 Wh battery that can be doubled, ABS, French list price and recalculated range.",
+   "description": "Tern GSD S10: an electric longtail cargo bike for two children, Bosch Cargo Line motor, 545 Wh battery that can be doubled, ABS, list price and range in France.",
    "h1": "Tern GSD: the longtail cargo bike sheet",
    "intro": "The Tern GSD carries two children behind the saddle in the length of an ordinary bike. Enter your ride: the tool shows how many days a charge lasts.",
    "faqs": [

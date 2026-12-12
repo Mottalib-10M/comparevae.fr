@@ -28,9 +28,9 @@ function resumeEn(h: Helpers, v: Velo): string {
 function corps(h: Helpers, v: Velo, fr: boolean): string {
   const voisins = memesCat(v).slice(0, 5).map((x) => x.id);
   const T = (a: string, b: string) => (fr ? a : b);
-  return `<h2>${T(`${nom(v)} : notre lecture`, `${nom(v)}: our reading`)}</h2><p>${v.note[fr ? 'fr' : 'en']}</p>`
+  return `<h2>${T(`${nom(v)} : les chiffres de la fiche`, `${nom(v)}: the figures on the sheet`)}</h2><p>${fr ? resumeFr(h, v) : resumeEn(h, v)}</p>`
     + `<h2>${T(`${nom(v)} face aux vélos du même usage`, `${nom(v)} against bikes for the same use`)}</h2>${h.tableVelos([v.id, ...voisins])}`
-    + `<p>${T(`Le tableau garde les fiches qui partagent au moins un usage avec le ${nom(v)}. Pour comparer deux vélos écart par écart, utilisez le ${h.a('comparatif-velo-electrique', 'comparatif')} ; la gamme complète et ses prix sont sur le ${h.src ? `<a href="${MARQUES[v.marqueId]?.url}" target="_blank" rel="nofollow noopener noreferrer">site de ${MARQUES[v.marqueId]?.nom ?? v.marque}</a>` : ''}.`, `The table keeps the sheets that share at least one use with the ${nom(v)}. To compare two bikes point by point, use the ${h.a('comparatif-velo-electrique', 'comparison')}; the full range and its prices are on ${`<a href="${MARQUES[v.marqueId]?.url}" target="_blank" rel="nofollow noopener noreferrer">${MARQUES[v.marqueId]?.nom ?? v.marque}’s website</a>`}.`)}</p>`;
+    + `<p>${T(`Le tableau garde les fiches qui partagent au moins un usage avec le ${nom(v)}. Pour comparer deux vélos écart par écart, utilisez le ${h.a('comparatif-velo-electrique', 'comparatif')} ; la gamme complète et ses prix sont sur le <a href="${MARQUES[v.marqueId]?.url}" target="_blank" rel="nofollow noopener noreferrer">site de ${MARQUES[v.marqueId]?.nom ?? v.marque}</a>.`, `The table keeps the sheets that share at least one use with the ${nom(v)}. To compare two bikes point by point, use the ${h.a('comparatif-velo-electrique', 'comparison')}; the full range and its prices are on ${`<a href="${MARQUES[v.marqueId]?.url}" target="_blank" rel="nofollow noopener noreferrer">${MARQUES[v.marqueId]?.nom ?? v.marque}’s website</a>`}.`)}</p>`;
 }
 export function fiche(id: string, order: number): PageDef {
   const v = velo(id), f = F[id];
@@ -39,8 +39,8 @@ export function fiche(id: string, order: number): PageDef {
     id, group: 'modele', order, mini: 'autonomie', tool: 'mini', outil: { velo: v.n }, verrou: ['velo'], velos: [id],
     miniHref: 'comparatif-velo-electrique',
     related: f.related, sources: ['sp_immat'],
-    fr: { slug: v.chemin.fr.split('/')[2], nav: nom(v), card: `${h0(v, true)}`, title: f.fr.title, description: f.fr.description, h1: f.fr.h1, intro: f.fr.intro, resume: (h) => resumeFr(h, v), faqs: () => f.fr.faqs, body: (h) => corps(h, v, true) },
-    en: { slug: v.chemin.en.split('/')[2], nav: nom(v), card: `${h0(v, false)}`, title: f.en.title, description: f.en.description, h1: f.en.h1, intro: f.en.intro, resume: (h) => resumeEn(h, v), faqs: () => f.en.faqs, body: (h) => corps(h, v, false) },
+    fr: { slug: v.chemin.fr.split('/')[2], nav: nom(v), card: `${h0(v, true)}`, title: f.fr.title, description: f.fr.description, h1: f.fr.h1, intro: f.fr.intro, resume: () => v.note.fr, faqs: () => f.fr.faqs, body: (h) => corps(h, v, true) },
+    en: { slug: v.chemin.en.split('/')[2], nav: nom(v), card: `${h0(v, false)}`, title: f.en.title, description: f.en.description, h1: f.en.h1, intro: f.en.intro, resume: () => v.note.en, faqs: () => f.en.faqs, body: (h) => corps(h, v, false) },
   });
 }
 /** Ligne de carte : type, batterie, prix (texte court, sans chiffre inventé). */

@@ -14,7 +14,7 @@ const pos = { pedalier: T('pédalier', 'mid-drive'), roue_ar: T('roue arrière',
 const cases: Array<[string, string]> = [
   [T('Prix public', 'List price'), v.prixMax ? `${formatMoney(v.prix, 0, lang)} ${T('à', 'to')} ${formatMoney(v.prixMax, 0, lang)}` : formatMoney(v.prix, 0, lang)],
   [T('Batterie', 'Battery'), v.whMax ? `${n(v.wh)} ${T('à', 'to')} ${n(v.whMax)} Wh` : `${n(v.wh)} Wh`],
-  [T('Autonomie estimée, mode mixte', 'Estimated range, mixed mode'), `${n(autonomie(v.wh, 2))} km`],
+  [T('Autonomie calculée, mode mixte', 'Calculated range, mixed mode'), `${n(autonomie(v.wh, 2))} km`],
   [T('Autonomie annoncée', 'Range quoted'), v.autonomie ? `${n(v.autonomie[0])} ${T('à', 'to')} ${n(v.autonomie[1])} km` : T('non publiée', 'not published')],
   [T('Moteur', 'Motor'), `${v.moteur.nom}${v.moteur.coupleNm ? `, ${n(v.moteur.coupleNm)} Nm` : ''}`],
   [T('Position du moteur', 'Motor position'), pos],
