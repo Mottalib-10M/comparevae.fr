@@ -39,6 +39,8 @@ export interface Velo {
   cadreBasNom?: string;
   /** Prix de la version à cadre bas quand il diffère de `prix`. */
   prixBas?: number;
+  /** Nom de la version à cadre bas, si elle en a un autre. */
+  nomBas?: string;
   /** Dimensions plié publiées par la marque (pliants). */
   plie?: { fr: string; en: string };
   /** Ce que vaut le prix affiché pour la version à cadre bas (relevé chez la marque). */

@@ -162,7 +162,7 @@ main td[data-long] { text-align: left; }
   .velo-prix small { font-size: .8125rem; font-weight: 600; color: var(--color-navy-700); }
   .velo-chiffres { display: flex; flex-wrap: wrap; align-content: start; gap: 0 .75rem; margin-block: .15rem .7rem; font-size: .9375rem; color: var(--color-navy-800); font-variant-numeric: tabular-nums; }
   .velo-chiffres > span { white-space: nowrap; }
-  .velo-bas { display: none; } .velo-note { display: none; } [data-bas-actif] .velo-bas, [data-grille] .velo-note { display: block; margin-bottom: .6rem; font-size: .8125rem; line-height: 1.35; color: var(--color-navy-700); }
+  .velo-bas { display: none; } .velo-note { display: none; } [data-bas-actif] .velo-bas, [data-grille] .velo-note, .velo-note-prix { display: block; margin-bottom: .6rem; font-size: .8125rem; line-height: 1.35; color: var(--color-navy-700); }
   .velo { position: relative; } .velo-voir { margin-top: auto; padding-bottom: .6rem; font-size: .875rem; font-weight: 600; color: var(--color-bleu); } .velo-plus { margin-top: auto; }
   .velo-plus summary { cursor: pointer; list-style: none; } .velo-plus summary::-webkit-details-marker { display: none; }
   .velo-plus:not([open]) summary::after { content: ""; position: absolute; inset: 0; } /* toute la carte est cliquable */
@@ -236,3 +236,4 @@ main td[data-long] { text-align: left; }
 /* Valeurs longues (data-long) : le tableau de duel reste symétrique, la fiche reste alignée à droite. */
 main .duel-table td[data-long] { text-align: center; } main .lignes td[data-long] { text-align: right; }
 .recherche select.champ-liste { padding-right: 2.25rem; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23334155' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right .9rem center / .75rem; }
+@media (max-width: 599px) { .recherche select.champ-liste { font-size: 1rem; padding: .5rem 2rem .5rem .75rem; background-position: right .7rem center; } .recherche button { padding-inline: 1rem; } }

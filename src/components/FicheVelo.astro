@@ -38,7 +38,7 @@ const calculs: Array<[string, string]> = w === null ? [] : [
   <div data-resultat>
     <div class="mb-4"><AutreVelo v={v} lang={lang} /></div>
     <p class="fiche-prix"><strong>{eur(v.prix)}</strong> <span>{v.tarif ? T(`en offre, tarif normal ${eur(v.tarif)}`, `on offer, normal price ${eur(v.tarif)}`) : v.vendeur ? T(`chez ${v.vendeur}, revendeur`, `at ${v.vendeur}, a dealer`) : T('prix public', 'list price')}{v.prixMax && v.prixMax > v.prix ? T(`, jusqu’à ${eur(v.prixMax)} selon la version`, `, up to ${eur(v.prixMax)} depending on version`) : ''}</span></p>
-    {net && <p class="mt-1 text-navy-800">{T(`${eur(net.prix)} après l’aide d’Île-de-France. `, `${eur(net.prix)} after the Île-de-France grant. `)}<a class="font-semibold text-accent-700 underline" data-lien-outil href={`${route('prime-velo-electrique', lang)}?prix=${Math.round(v.prix)}&type=${v.categories[0] === 'cargo' ? 2 : v.categories[0] === 'pliant' ? 3 : 1}`}>{T('Et dans ma ville ?', 'And in my city?')}</a></p>}
+    {net && <p class="mt-1 text-navy-800"><span data-apres={`${v.prix}|${net.type}`} data-point=". ">{T(`${eur(net.prix)} après l’aide d’Île-de-France, par exemple. `, `${eur(net.prix)} after the Île-de-France grant, for example. `)}</span><a class="font-semibold text-accent-700 underline" data-lien-outil href={`${route('prime-velo-electrique', lang)}?prix=${Math.round(v.prix)}&type=${v.categories[0] === 'cargo' ? 2 : v.categories[0] === 'pliant' ? 3 : 1}`}>{T('Et dans ma ville ?', 'And in my city?')}</a></p>}
     <dl class="trois">{[
       [T('Autonomie estimée', 'Estimated range'), est === null ? NPF : `≈ ${n(est)} km`],
       [T('Annoncée', 'Quoted'), annonce(v, lang) ?? NPF],

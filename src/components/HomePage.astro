@@ -35,7 +35,7 @@ const cherches = parRecherche(VELOS).filter((v) => MARQUES[v.marqueId].recherche
 // Les plus recherchés : au plus deux vélos par marque, pour montrer plusieurs marques.
 const top = cherches.filter((v) => cherches.filter((y) => y.marqueId === v.marqueId).indexOf(v) < 2).slice(0, 8);
 const pasChers = VELOS.slice().sort((a, b) => a.prix - b.prix).slice(0, 4);
-const budgets = [2000, 3000, 4000].map((b) => ({ href: `${tous}?budget=${b}`, t: `${T('Moins de', 'Under')} ${H.eur(b)}` }));
+const budgets = [2000, 3000].map((b) => ({ href: `${tous}?budget=${b}`, t: `${T('Moins de', 'Under')} ${H.eur(b)}` }));
 const besoins: Array<[string, string, (v: Velo) => boolean]> = [
   ['velo-electrique-ville', T('Aller au travail', 'Getting to work'), (v) => v.categories[0] === 'ville'],
   ['velo-electrique-femme', T('Cadre bas, facile à enjamber', 'Low step-through frame'), (v) => !!v.photoCadreBas && v.categories[0] !== 'cargo'],
@@ -57,7 +57,7 @@ const guides = ['prime-velo-electrique', 'batterie-velo-electrique', 'assurance-
       <select id="q" class="champ-liste"><option value="">{T('Choisir un vélo', 'Choose a bike')}</option>{[...VELOS].sort((a, b) => nomVelo(a).localeCompare(nomVelo(b), 'fr')).map((v) => <option value={lienVelo(v, lang)}>{nomCourt(v)}</option>)}</select>
       <button type="submit">{T('Ouvrir', 'Open')}</button>
     </form>
-    <p class="puces" data-resultat>{budgets.map((b) => <a data-lien-outil href={b.href}>{b.t}</a>)}{['velo-cargo-electrique', 'velo-electrique-pliant', 'vtt-electrique', 'velo-electrique-femme'].map((id) => <a href={route(id, lang)}>{label(id, lang)}</a>)}<a href={route('prime-velo-electrique', lang)}>{T('Mon aide à l’achat', 'My purchase grant')}</a><a href={route('comparatif-velo-electrique', lang)}>{T('Comparer deux vélos', 'Compare two bikes')}</a></p>
+    <p class="puces" data-resultat>{budgets.map((b) => <a data-lien-outil href={b.href}>{b.t}</a>)}{['velo-electrique-ville', 'velo-electrique-femme', 'velo-cargo-electrique', 'velo-electrique-pliant'].map((id) => <a href={route(id, lang)}>{label(id, lang)}</a>)}<a href={route('prime-velo-electrique', lang)}>{T('Mon aide à l’achat', 'My purchase grant')}</a><a href={route('comparatif-velo-electrique', lang)}>{T('Comparer deux vélos', 'Compare two bikes')}</a><a href={route('leasing-velo-electrique', lang)}>{T('Louer ou acheter ?', 'Rent or buy?')}</a></p>
   </div>
   <section class="bande-aide mt-8" aria-labelledby="t-aide">
     <div><h2 id="t-aide" class="text-xl font-bold text-navy-900">{T('Quelle aide pour votre vélo électrique ?', 'Which grant for your e-bike?')}</h2><p class="mt-1 text-navy-800">{T(`L’État ne paie plus rien. Montant calculé pour ${AIDES.length} villes et régions, ${AIDES_FICHES.length} autres à confirmer. Choisissez la vôtre.`, `The state pays nothing any more. Amount worked out for ${AIDES.length} cities and regions, ${AIDES_FICHES.length} more to confirm. Choose yours.`)}</p></div>
@@ -78,7 +78,7 @@ const guides = ['prime-velo-electrique', 'batterie-velo-electrique', 'assurance-
   </section>
   <section class="mt-10" aria-labelledby="t-besoin">
     <h2 id="t-besoin" class="titre-section text-xl font-bold text-navy-900">{T('Selon le besoin', 'By need')}</h2>
-    <ul class="tuiles mt-4">{tuiles.map((o) => <li><a href={o.href} class="tuile"><img src={o.v.photo.fichier.replace('/photos/', '/photos/petit/')} width="480" height={Math.round(480 * o.v.photo.hauteur / o.v.photo.largeur)} alt={o.v.photo.alt[lang]} loading="lazy" decoding="async" /><span>{o.t}<small>{o.s}</small></span></a></li>)}</ul>
+    <ul class="tuiles mt-4">{tuiles.map((o) => <li><a href={o.href} class="tuile"><img src={o.v.photo.fichier.replace('/photos/', '/photos/petit/')} width="480" height={Math.round(480 * o.v.photo.hauteur / o.v.photo.largeur)} alt={o.v.photo.alt[lang]} loading="lazy" decoding="async" /><span>{o.t}{o.s !== o.t && <small>{o.s}</small>}</span></a></li>)}</ul>
   </section>
   {DUELS.length > 0 && <section class="mt-10" aria-labelledby="t-duels">
     <div class="rang-titre"><h2 id="t-duels" class="titre-section text-xl font-bold text-navy-900">{T('Duels : lequel des deux ?', 'Head to head: which of the two?')}</h2><a href={route('comparatif-velo-electrique', lang)}>{T('Faire mon propre duel', 'Make my own comparison')}</a></div>

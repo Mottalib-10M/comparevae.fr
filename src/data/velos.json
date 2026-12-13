@@ -532,7 +532,8 @@
     "en": "step-through (LD 940 E Connect): €2,799.99"
    },
    "cadreBasNom": "LD 940 E Connect",
-   "prixBas": 2799.99
+   "prixBas": 2799.99,
+   "nomBas": "Btwin LD 940 E Connect"
   },
   {
    "id": "btwin-f900e",

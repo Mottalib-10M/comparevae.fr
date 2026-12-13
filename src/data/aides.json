@@ -899,8 +899,8 @@
     "en": "Reference tax income of €26,740 or less per share."
    },
    "conditions": {
-    "fr": "Nouvelle règle depuis le 12 octobre 2026 : vélo neuf ou d’occasion, acheté chez un vélociste partenaire. VTT et vélos de course exclus ; les étudiants de la Métropole peuvent demander l’aide.",
-    "en": "New rule since 12 October 2026: new or used bike, bought from a partner shop. Mountain and racing bikes excluded; students in the Metropolis may apply."
+    "fr": "Achetez chez un magasin de vélos partenaire de la Métropole : c’est obligatoire, et la liste est sur sa page. Vélo neuf ou d’occasion, sauf VTT et vélos de course. Ouverte aussi aux étudiants. Demandez si le dossier se dépose avant l’achat.",
+    "en": "Buy from a bike shop that is a partner of the Metropolis: this is compulsory, and the list is on its page. New or used bike, except mountain and racing bikes. Also open to students. Ask whether to apply before buying."
    },
    "tranches": [
     {
@@ -1639,10 +1639,10 @@
   {
    "n": 301,
    "ville": "Grenoble",
-   "nom": "Grenoble-Alpes Métropole et SMMAG",
+   "nom": "Grenoble-Alpes Métropole et syndicat des transports (SMMAG)",
    "texte": {
-    "fr": "Le dispositif est arrivé à son terme après trois ans. Seules les demandes reçues jusqu’au 30 septembre sont traitées.",
-    "en": "The scheme came to an end after three years. Only applications received by 30 September are processed."
+    "fr": "Le dispositif est arrivé à son terme après trois ans. Seules les demandes reçues jusqu’au 30 septembre 2026 sont traitées.",
+    "en": "The scheme came to an end after three years. Only applications received by 30 September 2026 are processed."
    },
    "url": "https://aidevelo.mobilites-m.fr/"
   },

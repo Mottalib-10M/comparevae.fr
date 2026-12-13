@@ -69,9 +69,9 @@ export function aideSelonRevenu(a: Aide, type: TypeVelo, prixTTC: number, revenu
 }
 /** Prix après l'aide d'Île-de-France Mobilités, la seule grande aide sans condition de revenu ; null si le vélo n'entre pas
  *  dans ses types (VTT, fatbike, 45 km/h : non vérifié). Montré avec son hypothèse sur les cartes, les fiches et les duels. */
-export function apresAideIdf(v: { categories: string[]; prix: number; vitesseKmh: number }): { prix: number; aide: number } | null {
+export function apresAideIdf(v: { categories: string[]; prix: number; vitesseKmh: number }): { prix: number; aide: number; type: TypeVelo } | null {
   const c = v.categories[0];
   if (v.vitesseKmh > 25 || !['ville', 'trekking', 'pliant', 'cargo'].includes(c)) return null;
-  const m = montantAide(aide('idfm'), c === 'cargo' ? 'cargo' : c === 'pliant' ? 'pliant' : 'vae', v.prix)!;
-  return { prix: v.prix - m, aide: m };
+  const type: TypeVelo = c === 'cargo' || c === 'pliant' ? c : 'vae', m = montantAide(aide('idfm'), type, v.prix)!;
+  return { prix: v.prix - m, aide: m, type };
 }

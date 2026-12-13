@@ -1,0 +1,5 @@
+import { AIDES, AIDES_ARRETEES, AIDES_FICHES, VILLES_CHERCHEES } from './engine/aides';
+/** Ville ou territoire en tête du libellé : le lecteur cherche « Angers », pas « Angers Loire Métropole ». */
+export const VILLE: Record<string, string> = { idfm: 'Île-de-France', paris: 'Paris', lyon: 'Lyon', bordeaux: 'Bordeaux', toulouse: 'Toulouse', marseille: 'Marseille', nantes: 'Nantes', strasbourg: 'Strasbourg', montpellier: 'Montpellier', rouen: 'Rouen', toulon: 'Toulon', saintetienne: 'Saint-Étienne', angers: 'Angers', occitanie: 'Occitanie', limoges: 'Limoges', perigueux: 'Périgueux', nancy: 'Nancy', laroche: 'La Roche-sur-Yon', ca2bm: 'Berck, Le Touquet, Montreuil', pornic: 'Pornic', saintes: 'Saintes' };
+/** Nom court d'un territoire de la liste, par son numéro ; null si inconnu. */
+export const nomVille = (n: number, l: 'fr' | 'en'): string | null => { const a = AIDES.find((x) => x.n === n); return a ? VILLE[a.id] ?? a.nom[l] : [...AIDES_FICHES, ...AIDES_ARRETEES, ...VILLES_CHERCHEES].find((x) => x.n === n)?.ville ?? null; };

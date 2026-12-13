@@ -14,7 +14,7 @@ it('montants calculés à la main', () => {
   expect([m('lyon', 'vae', 3200), m('lyon', 'vae', 3201)]).toEqual([400, null]);
 });
 it('prix après l’aide d’Île-de-France : 50 %, 400 € au plus, 600 € pour un cargo, rien pour un VTT', () => {
-  expect(apresAideIdf(velo('tenways-cgo600-pro'))).toEqual({ prix: 1399, aide: 400 });
+  expect(apresAideIdf(velo('tenways-cgo600-pro'))).toEqual({ prix: 1399, aide: 400, type: 'vae' });
   expect(apresAideIdf(velo('tern-gsd'))!.aide).toBe(600);
   expect(apresAideIdf(velo('moustache-game'))).toBeNull();
 });

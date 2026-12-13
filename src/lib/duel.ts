@@ -30,7 +30,7 @@ export function lignes(v: Velo, l: L): Array<[string, string]> {
     [T(l, 'Poids', 'Weight'), kg(v, l) ?? NP(l)],
     [T(l, 'Moteur', 'Motor'), `${v.moteur.nom}, ${position(v, l)}`],
     [T(l, 'Couple du moteur', 'Motor torque'), v.moteur.coupleNm ? `${num(v.moteur.coupleNm, l)} Nm` : NP(l)],
-    [T(l, 'Cadre bas', 'Step-through frame'), v.cadreBas ? T(l, 'oui', 'yes') : T(l, 'non', 'no')],
+    [T(l, 'Cadre bas', 'Step-through frame'), v.prixBas ? T(l, `oui, à ${eur(v.prixBas, l)} ; non à ${eur(v.prix, l)}`, `yes, at ${eur(v.prixBas, l)}; not at ${eur(v.prix, l)}`) : v.cadreBas ? T(l, 'oui', 'yes') : T(l, 'non', 'no')],
     ...(v.cadreBas || v.enjambement ? [[T(l, 'Hauteur à enjamber', 'Step-over height'), v.enjambement ? `${num(v.enjambement, l, v.enjambement % 1 ? 1 : 0)} cm` : T(l, 'non relevée, à essayer en magasin', 'not recorded, try it in a shop')] as [string, string]] : []),
     ...(v.categories.includes('pliant') ? [[T(l, 'Bagage gratuit en TGV INOUI', 'Free luggage on TGV INOUI'), trainPlie(v, l)] as [string, string]] : []),
     ...(v.categories.includes('pliant') ? [[T(l, 'Dimensions plié', 'Folded size'), v.plie ? v.plie[l] : NPF(l)] as [string, string]] : []),
@@ -40,7 +40,7 @@ export function lignes(v: Velo, l: L): Array<[string, string]> {
 /** Lignes du tableau d'un duel : libellé, puis la valeur de chaque vélo (deux ou trois). */
 export function tableau(vs: Velo[], l: L): Array<[string, string[]]> {
   const ls = vs.map((v) => new Map(lignes(v, l)));
-  return [...new Set(ls.flatMap((m) => [...m.keys()]))].map((k) => [k, ls.map((m) => m.get(k) ?? '–')]);
+  return [...new Set(ls.flatMap((m) => [...m.keys()]))].map((k) => [k, ls.map((m, i) => m.get(k) ?? (k === T(l, 'Prix en cadre bas', 'Step-through price') ? (vs[i].cadreBas ? eur(vs[i].prix, l) : T(l, 'pas de cadre bas', 'no step-through')) : '–'))]);
 }
 
 type Crit = { id: 'prix' | 'autonomie' | 'poids' | 'couple'; v: (x: Velo) => number | null; petit: boolean; /** Écart relatif sous lequel on ne tranche pas. */ min: number };
@@ -65,7 +65,10 @@ export function points(vs: Velo[], l: L): Point[] {
   });
 }
 /** Verdict en une phrase : les critères gagnés par chaque vélo, jamais une note. */
-export function verdict(vs: Velo[], l: L): string {
+/** Prix des versions à cadre bas, quand l'une d'elles coûte plus cher que le prix affiché : le verdict peut s'inverser. */
+const enCadreBas = (vs: Velo[], l: L) => (!vs.some((v) => v.prixBas) ? '' : T(l, ` En cadre bas : ${vs.map((v) => `${v.nomBas ?? nomVelo(v)} ${v.cadreBas ? eur(v.prixBas ?? v.prix, l) : 'n’existe pas'}`).join(', ')}.`, ` Step-through: ${vs.map((v) => `${v.nomBas ?? nomVelo(v)} ${v.cadreBas ? eur(v.prixBas ?? v.prix, l) : 'not available'}`).join(', ')}.`));
+export const verdict = (vs: Velo[], l: L): string => verdictChiffres(vs, l) + enCadreBas(vs, l);
+function verdictChiffres(vs: Velo[], l: L): string {
   const ps = points(vs, l), de = (v: Velo) => ps.filter((p) => p.gagnant === v), dp = l === 'fr' ? ' :' : ':';
   const liste = (v: Velo) => de(v).map((p) => p.titre.toLowerCase()).join(', ');
   const g = vs.filter((v) => de(v).length).sort((x, y) => de(y).length - de(x).length);

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { PAGES } from '../src/lib/guides';
-import { points, pourQui } from '../src/lib/duel';
+import { points, pourQui, tableau, verdict } from '../src/lib/duel';
 import { velo } from '../src/lib/engine';
 const conseil = (a: string, b: string) => pourQui([velo(a), velo(b)], 'fr').map(([, t]) => t);
 it('pas de conseil sur un petit écart ou un niveau insuffisant', () => {
@@ -22,4 +22,10 @@ it('à trois vélos, le premier doit devancer nettement le deuxième', () => {
 });
 it('duels écrits : chaque vélo a une raison, et « s’il » est élidé', () => {
   for (const p of PAGES.filter((x) => x.group === 'duel')) for (const [v, t] of pourQui(p.velos!.map(velo), 'fr', p.raisons)) { expect(t, `${p.id} ${v.id}`).not.toContain('aucun de ces'); expect(t).not.toContain('si il'); }
+});
+it('cadre bas plus cher : le verdict et le tableau le disent', () => {
+  const vs = [velo('tenways-ago-t'), velo('btwin-ld-e')], t = Object.fromEntries(tableau(vs, 'fr')), n = (x: string) => x.replace(/\s/g, ' ');
+  expect(n(verdict(vs, 'fr'))).toContain('En cadre bas : Tenways AGO T 2 699 €, Btwin LD 940 E Connect 2 800 €.');
+  expect(n(t['Cadre bas'][1])).toBe('oui, à 2 800 € ; non à 2 500 €');
+  expect(n(t['Prix en cadre bas'][0])).toBe('2 699 €');
 });

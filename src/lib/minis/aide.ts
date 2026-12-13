@@ -1,11 +1,10 @@
-import { AIDES, AIDES_FICHES, VILLES_CHERCHEES, AIDES_ARRETEES, MES_AIDES, aideN, aideSelonRevenu, R, P, type TypeVelo } from '../engine';
+import { AIDES, AIDES_FICHES, CATALOGUE, VILLES_CHERCHEES, AIDES_ARRETEES, MES_AIDES, aideN, aideSelonRevenu, R, P, type TypeVelo } from '../engine';
 const PLAFONDS = AIDES.map((a) => a.regles.vae?.plafond).filter((x): x is number => !!x);
+import { VILLE } from '../ville-aide';
 import { T, eur, num, EX, vers, dateL, type L } from './_kit';
 import type { MiniSpec, MiniOut } from '../mini-types';
 /** Aide locale à l'achat : montant selon la collectivité, le type de vélo et son prix (aides.json). */
 const TYPES: Array<[TypeVelo, string, string]> = [['vae', 'Vélo à assistance électrique', 'Electric bike'], ['cargo', 'Vélo cargo électrique', 'Electric cargo bike'], ['pliant', 'Vélo pliant', 'Folding bike'], ['occasion', 'Occasion ou reconditionné', 'Used or refurbished'], ['adapte', 'Vélo adapté (handicap)', 'Adapted bike (disability)']];
-/** Ville ou territoire en tête du libellé : le lecteur cherche « Angers », pas « Angers Loire Métropole ». */
-const VILLE: Record<string, string> = { idfm: 'Île-de-France', paris: 'Paris', lyon: 'Lyon', bordeaux: 'Bordeaux', toulouse: 'Toulouse', marseille: 'Marseille', nantes: 'Nantes', strasbourg: 'Strasbourg', montpellier: 'Montpellier', rouen: 'Rouen', toulon: 'Toulon', saintetienne: 'Saint-Étienne', angers: 'Angers', occitanie: 'Occitanie', limoges: 'Limoges', perigueux: 'Périgueux', nancy: 'Nancy', laroche: 'La Roche-sur-Yon', ca2bm: 'Berck, Le Touquet, Montreuil', pornic: 'Pornic', saintes: 'Saintes' };
 const HORS = 99;
 /** Villes et régions de l'outil, aussi proposées sur l'accueil. */
 export const optionsVille = (l: L) => [{ value: String(HORS), label: T(l, 'Ma ville n’est pas dans la liste', 'My town is not on the list') }, ...[...AIDES.map((a) => ({ value: String(a.n), label: VILLE[a.id] ?? a.nom[l] })), ...AIDES_FICHES.map((a) => ({ value: String(a.n), label: a.ville })), ...AIDES_ARRETEES.map((a) => ({ value: String(a.n), label: a.ville })), ...VILLES_CHERCHEES.map((a) => ({ value: String(a.n), label: a.ville }))].sort((x, y) => x.label.localeCompare(y.label, 'fr'))];
@@ -42,10 +41,12 @@ export default (l: L): MiniSpec => ({
         sources: `${P.sources.sp_bonus.label[l]} ; ${P.sources.sp_fmd.label[l]}`,
       };
     }
+    const budget = [1500, 2000, 2500, 3000, 4000, 5000, 6000].find((g) => g >= v.prix); // mêmes pas que le filtre du catalogue (GrilleVelos)
+    const velos: [string, string] = [budget ? T(l, `Voir les vélos à ${eur(budget, l)} ou moins →`, `See bikes at ${eur(budget, l)} or less →`) : T(l, 'Voir tous les vélos →', 'See all bikes →'), `${CATALOGUE[l]}${budget ? `?budget=${budget}` : ''}`];
     const fin = AIDES_ARRETEES.find((x) => x.n === v.aide);
     if (fin) return {
-      head: [fin.nom, T(l, 'plus d’aide à l’achat', 'no purchase grant any more')], reponse: T(l, `${fin.ville} : aide arrêtée`, `${fin.ville}: grant ended`), ton: 'defavorable',
-      rows: [[T(l, 'Ce que dit la page officielle', 'What the official page says'), fin.texte[l]], [T(l, 'Ce qui reste', 'What is left'), T(l, `Votre commune peut avoir sa propre aide : appelez la mairie. Votre employeur peut verser jusqu’à ${eur(R.fmd.plafond_annuel, l)} par an.`, `Your town may have its own grant: call the town hall. Your employer may pay up to ${eur(R.fmd.plafond_annuel, l)} a year.`)]],
+      head: [fin.nom, T(l, 'plus d’aide à l’achat', 'no purchase grant any more')], go: velos, reponse: T(l, `${fin.ville} : aide arrêtée`, `${fin.ville}: grant ended`), ton: 'defavorable',
+      rows: [[T(l, 'Ce que dit la page officielle', 'What the official page says'), fin.texte[l]], [T(l, 'Ce qui reste', 'What is left'), T(l, `Vous habitez une autre commune de l’agglomération ? Demandez à votre mairie. Salarié ? Votre employeur peut verser jusqu’à ${eur(R.fmd.plafond_annuel, l)} par an.`, `You live in another town of the area? Ask your town hall. Employed? Your employer may pay up to ${eur(R.fmd.plafond_annuel, l)} a year.`)]],
       ensuite: { texte: T(l, 'Vérifiez sur la page officielle, une aide peut revenir.', 'Check the official page, a grant may come back.'), lien: [T(l, 'La page officielle →', 'The official page →'), fin.url] },
       sources: T(l, `${fin.nom}, page lue le 13 décembre 2026`, `${fin.nom}, page read on 13 December 2026`),
     };
@@ -74,7 +75,8 @@ export default (l: L): MiniSpec => ({
       head: [sous, de(bas, haut)],
       ...(haut === 0 ? { reponse: T(l, 'Pas d’aide à ce revenu', 'No grant at this income'), ton: 'defavorable' as const } : {}),
       rows: [[T(l, 'Prix restant à payer', 'Price left to pay'), de(Math.max(0, v.prix - haut), Math.max(0, v.prix - bas))], [T(l, 'À savoir', 'Good to know'), conditions]],
-      alert: a.revenu ? a.revenu[l] : undefined,
+      alert: selon && revenu && haut > 0 ? T(l, `Votre revenu ouvre cette aide. Faites confirmer le montant par ${a.nom.fr} avant d’acheter : le budget est limité.`, `Your income qualifies for this grant. Have ${a.nom.en} confirm the amount before buying: the budget is limited.`) : selon ? a.revenu![l] : undefined,
+      go: velos,
       details: [[T(l, 'Règle', 'Rule'), r.base === 'forfait' ? T(l, `forfait, ${eur(r.plafond, l)} au plus, jamais plus que le prix du vélo`, `flat amount, up to ${eur(r.plafond, l)}, never more than the bike’s price`) : T(l, `${r.pct} % du prix ${r.base === 'HT' ? 'hors taxes' : 'payé'}, ${eur(r.plafond, l)} au plus`, `${r.pct}% of the price ${r.base === 'HT' ? 'before VAT' : 'paid'}, up to ${eur(r.plafond, l)}`)], [T(l, 'Aide de l’État', 'National grant'), T(l, `supprimée le ${dateL(R.bonus_etat_fin, l)}`, `ended on ${dateL(R.bonus_etat_fin, l)}`)]],
       ensuite: { texte: T(l, `Faites la demande auprès de ${a.nom.fr}, facture à votre nom, en suivant son règlement (délai, pièces).`, `Apply to ${a.nom.en} with the invoice in your name, following its rules (deadline, documents).`), lien: [T(l, 'La page officielle de l’aide →', 'The grant’s official page →'), P.sources[a.source].url] },
       note: T(l, `Salarié ? Votre employeur peut aussi verser jusqu’à ${eur(R.fmd.plafond_annuel, l)} par an de forfait mobilités durables : demandez-le aux ressources humaines.`, `Employed? Your employer may also pay up to ${eur(R.fmd.plafond_annuel, l)} a year as a sustainable mobility allowance: ask HR.`),
