@@ -17,17 +17,18 @@ export function Face({ a, b, l }: { a: Velo; b: Velo; l: L }) {
         <span className="credit">{T(l, 'Photo : ', 'Photo: ')}<a href={v.photo.source} target="_blank" rel="nofollow noopener">{v.photo.auteur}</a>, <a href={v.photo.licenceUrl} target="_blank" rel="nofollow noopener">{v.photo.licence}</a></span>
       </figcaption>
     </figure>); };
-  return <div className="face">{un(a)}{un(b)}</div>;
+  return <div className="face">{un(a)}<span className="face-ou" aria-hidden="true">{T(l, 'ou', 'or')}</span>{un(b)}</div>;
 }
 export function Points({ a, b, l }: { a: Velo; b: Velo; l: L }) {
   return <dl className="points">{points(a, b, l).map((p: Point) => <div key={p.id} className={p.gagnant ? '' : 'neutre'}><dt>{p.titre}</dt><dd>{p.gagnant ? nomVelo(p.gagnant) : T(l, 'Pas de gagnant', 'No winner')}</dd><dd className="detail">{p.detail}</dd></div>)}</dl>;
 }
+/** Symétrique : un vélo de chaque côté, l'intitulé au centre ; au téléphone, l'intitulé au-dessus des deux valeurs. */
 export function Tableau({ a, b, l }: { a: Velo; b: Velo; l: L }) {
   return (
     <div className="overflow-x-auto">
       <table className="duel-table" data-pas-de-fiches>
-        <thead><tr><td></td><th scope="col">{nomVelo(a)}</th><th scope="col">{nomVelo(b)}</th></tr></thead>
-        <tbody>{tableau(a, b, l).map(([k, x, y]) => <tr key={k}><th scope="row">{k}</th><td>{x}</td><td>{y}</td></tr>)}</tbody>
+        <thead><tr><th scope="col">{nomVelo(a)}</th><td></td><th scope="col">{nomVelo(b)}</th></tr></thead>
+        <tbody>{tableau(a, b, l).map(([k, x, y]) => <tr key={k}><td>{x}</td><th scope="row">{k}</th><td>{y}</td></tr>)}</tbody>
       </table>
       <p className="mt-2 text-sm text-navy-700">{T(l, 'Sources : ', 'Sources: ')}{[a, b].map((v, i) => <span key={v.id}>{i ? ' ; ' : ''}<a className="underline" href={v.url} target="_blank" rel="nofollow noopener">{v.vendeur ?? MARQUES[v.marqueId].nom}, {v.modele}</a> ({T(l, 'lu le', 'read on')} {displayDate(v.lu, l === 'en' ? 'en-GB' : 'fr-FR')})</span>)}. {T(l, 'Autonomie estimée : même règle pour les deux.', 'Estimated range: one rule for both.')}</p>
     </div>
