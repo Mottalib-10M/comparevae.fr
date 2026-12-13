@@ -189,7 +189,8 @@
     "fr": "Moustache est une marque française, installée dans les Vosges, et le Game est son VTT électrique tout suspendu. Le 160 désigne la version à grand débattement, pour les descentes engagées ; la famille commence avec le Game 150, plus sage. Depuis la génération actuelle, la batterie ne sort plus par une découpe du tube diagonal : la marque décrit un cadre « no-cut », batterie retirée par une trappe devant le moteur, ce qui rigidifie le cadre. Son moteur Bosch CX est annoncé à 120 Nm. Le prix de la version d’entrée 160.7 tient avec la batterie de 600 Wh ; la même avec 750 Wh coûte un peu plus cher. Au-delà de 5 000 €, l’essai et le réseau de revendeurs comptent autant que la fiche.",
     "en": "Moustache is a French brand based in the Vosges, and the Game is its full-suspension electric mountain bike. The 160 is the long-travel version, built for demanding descents; the family starts with the tamer Game 150. In the current generation the battery no longer comes out through a cut in the down tube: the brand describes a “no-cut” frame, with the battery removed through a hatch in front of the motor, which stiffens the frame. The Bosch CX motor is rated at 120 Nm. The entry 160.7 price is for the 600 Wh battery; the same bike with 750 Wh costs a little more. Above €5,000, a test ride and the dealer network matter as much as the sheet. Two sizes of battery, one frame: choose the battery by the length of your rides."
    },
-   "photoCadreBas": false
+   "photoCadreBas": false,
+   "tarif": 6499
   },
   {
    "id": "specialized-turbo-levo",

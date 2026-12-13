@@ -57,6 +57,7 @@ export function points(vs: Velo[], l: L): Point[] {
   const f = { prix: (n: number) => eur(n, l), autonomie: (n: number) => `${num(n, l)} km`, poids: (n: number) => `${num(n, l, 1)} kg`, couple: (n: number) => `${num(n, l)} Nm` };
   return CRIT.map((c) => {
     const titre = titres[c.id], muet = vs.find((v) => c.v(v) === null);
+    if (muet && c.id === 'autonomie') return { id: c.id, titre, gagnant: null, detail: T(l, `batterie non publiée pour ${nomVelo(muet)} : estimation impossible`, `battery not published for ${nomVelo(muet)}: no estimate possible`) };
     if (muet) return { id: c.id, titre, gagnant: null, detail: T(l, `non publié pour ${nomVelo(muet)}`, `not published for ${nomVelo(muet)}`) };
     const [g, ...reste] = [...vs].sort((x, y) => (c.petit ? 1 : -1) * (c.v(x)! - c.v(y)!)), w = c.v(g)!, p = c.v(reste[0])!;
     const autres = (mot: string) => reste.map((v) => f[c.id](c.v(v)!)).join(` ${mot} `);
