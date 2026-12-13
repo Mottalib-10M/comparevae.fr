@@ -28,6 +28,7 @@ const filtre = vs.length > 4;
         <option value="auto" selected={tri === 'auto'}>{T('Autonomie', 'Range')}</option>
         <option value="poids" selected={tri === 'poids'}>{T('Poids', 'Weight')}</option>
       </select></label>
+      {bas && <button type="button" class="bas-direct" data-bas-direct aria-pressed="false">{T('Cadre bas, facile à enjamber', 'Step-through, easy to mount')}</button>}
       <button type="button" class="volet" aria-expanded="false">{T('Filtrer : prix, cadre bas, marque', 'Filter: price, frame, brand')}<span data-actifs></span></button>
       {budgets.length > 0 && <label>{T('Budget', 'Budget')}<select data-f="budget" class="champ-liste"><option value="">{T('Tous', 'Any')}</option>{budgets.map((g) => <option value={g}>{formatMoney(g, 0, lang)} {T('max', 'max')}</option>)}</select></label>}
       {complet && <label>{T('Type', 'Type')}<select data-f="type" class="champ-liste"><option value="">{T('Tous', 'All')}</option>{types.map((t) => <option value={t}>{TYPES[t][fr ? 0 : 1]}</option>)}</select></label>}
@@ -43,7 +44,7 @@ const filtre = vs.length > 4;
   </div>
   <button type="button" class="plus-cartes" data-plus hidden>{T('Afficher plus de vélos', 'Show more bikes')}</button>
   {complet && <dialog data-fenetre class="velo-fenetre" aria-labelledby="fenetre-nom"><button type="button" data-fermer aria-label={T('Fermer', 'Close')}>×</button><div data-contenu></div></dialog>}
-  <p class="mt-3 text-sm text-navy-700">{T('Prix public lu chez chaque marque ; autonomie estimée en mode mixte, avec la même règle pour tous.', 'List price read on each brand’s site; range estimated in mixed mode with one rule for all.')}</p>
+  <p class="mt-3 text-sm text-navy-700">{T('Prix public lu chez chaque marque ; autonomie estimée en mode mixte, avec la même règle pour tous, sans jamais dépasser le maximum annoncé par la marque.', 'List price read on each brand’s site; range estimated in mixed mode with one rule for all, never above the brand’s own maximum.')}</p>
 </div>
 <script>
   const simple = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -86,11 +87,14 @@ const filtre = vs.length > 4;
       const mot = g.querySelector('[data-mot]'); if (mot) mot.textContent = mot.textContent!.replace(/s?$/, n > 1 ? 's' : '');
       const actifs = ['budget', 'type', 'marque', 'auto', 'bas'].filter(val).length, badge = g.querySelector('[data-actifs]');
       if (badge) badge.textContent = actifs ? ` (${actifs})` : '';
+      f.querySelector('[data-bas-direct]')?.setAttribute('aria-pressed', String(bas));
       if (plus) plus.hidden = n <= limite;
       if (vide) vide.hidden = n > 0;
     };
     const q = new URLSearchParams(location.search); let lu = false;
     ['q', 'budget', 'type', 'marque', 'auto', 'bas', 'tri'].forEach((k) => { const v = q.get(k), c = ch(k); if (v && c) { c.value = v; if (c.value !== v) c.value = ''; lu = true; } });
+    const direct = f.querySelector<HTMLButtonElement>('[data-bas-direct]');
+    direct?.addEventListener('click', () => { const c = ch('bas')!; c.value = c.value ? '' : '1'; limite = pas; faire(); });
     const volet = f.querySelector<HTMLButtonElement>('.volet');
     volet?.addEventListener('click', () => volet.setAttribute('aria-expanded', String(volet.getAttribute('aria-expanded') !== 'true')));
     f.addEventListener('submit', (e) => e.preventDefault());

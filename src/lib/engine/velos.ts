@@ -13,6 +13,10 @@ export interface Velo {
   categories: Categorie[];
   /** Cadre ouvert (enjambement bas) disponible. */
   cadreBas: boolean;
+  /** Forme du cadre sur la photo. */
+  cadre: 'bas' | 'trapeze' | 'haut' | 'pliant';
+  /** Enfants transportés, quand la marque donne un nombre (cargos). */
+  enfants?: { n: number; fr: string; en: string };
   prix: number; prixMax?: number | null;
   /** Tarif normal (barré) quand `prix` est une offre : c'est lui qui sert aux écarts de prix. */
   tarif?: number;
@@ -89,5 +93,6 @@ export const prixParWh = (v: Velo & { wh: number }) => tarif(v) / v.wh;
 export type VeloWh = Velo & { wh: number };
 /** Vélos dont la marque publie la batterie : seuls eux ont une autonomie estimée et un prix au Wh. */
 export const avecWh = (vs: Velo[]) => vs.filter((v): v is VeloWh => v.wh !== null);
-/** Autonomie estimée d'un vélo (km) ; null quand sa batterie n'est pas publiée. */
-export const autoVelo = (v: Velo, mode = 2) => (v.wh === null ? null : autonomie(v.wh, mode));
+/** Autonomie estimée d'un vélo (km), jamais au-dessus du maximum annoncé par sa marque (un cargo chargé consomme plus que la
+ *  règle commune) ; null quand sa batterie n'est pas publiée. */
+export const autoVelo = (v: Velo, mode = 2, sante = 100) => (v.wh === null ? null : Math.min(autonomie(v.wh, mode, sante), v.autonomie?.[1] ?? Infinity));

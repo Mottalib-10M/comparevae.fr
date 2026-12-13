@@ -38,3 +38,9 @@ it('aide selon le revenu : chaque tranche, sans plafond, exempté, inconnu', () 
   expect([s('strasbourg', 'vae', 2000, 20000), s('strasbourg', 'cargo', 5000, 90000)]).toEqual([[300, 500], [500, 500]]);
   expect([s('paris', 'adapte', 6000, 90000), s('limoges', 'vae', 2000, 0), s('limoges', 'vae', 2000, 26740)]).toEqual([[1500, 1500], [0, 300], [300, 300]]);
 });
+it('avant ou après l’achat : dit pour chaque territoire calculé ; aide non confirmée : aucun montant en tête', () => {
+  const s = getSpec('aide', 'fr'), d = Object.fromEntries(s.inputs.map((i) => [i.id, i.def])), ligne = (n: number) => s.run({ ...d, aide: n }).rows.find(([k]) => k.startsWith('Demande'))?.[1];
+  expect(ligne(aide('perigueux').n)).toContain('AVANT'); expect(ligne(aide('lyon').n)).toContain('Après'); expect(ligne(aide('limoges').n)).toContain('posez la question');
+  for (const f of AIDES_FICHES) expect(s.run({ ...d, aide: f.n }).head[1], f.ville).not.toMatch(/\d/);
+  expect([m('rouen', 'vae', 4000), m('rouen', 'vae', 4001)]).toEqual([500, null]);
+});

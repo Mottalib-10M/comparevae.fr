@@ -1,7 +1,7 @@
 ---
 /** Fiche d'un vélo : grande photo et résumé côte à côte (prix, trois chiffres, points forts et faibles), puis la fiche
  *  technique, les versions et les résultats déjà calculés. Aucun simulateur : le duel à deux vélos a sa propre page. */
-import { velo, VELOS, apresAideIdf, luSur, R, autonomie, autoVelo, avecWh, prixParWh, coutRecharge, type Velo, type VeloWh } from '../lib/engine';
+import { velo, VELOS, apresAideIdf, luSur, R, autoVelo, avecWh, prixParWh, coutRecharge, type Velo, type VeloWh } from '../lib/engine';
 import { formatMoney, formatNumber, displayDate } from '../lib/format';
 import AutreVelo from './AutreVelo.astro';
 import { fortsFaibles, trainPlie, annonce, NP, kg, lignes, type as typeVelo } from '../lib/duel';
@@ -20,9 +20,9 @@ const recharges = (km: number) => Math.max(1, Math.floor(est! / (km * 2)));
 const net = apresAideIdf(v);
 const rang = w === null ? 0 : 1 + avecWh(VELOS).filter((x) => prixParWh(x) < prixParWh(w)).length;
 const calculs: Array<[string, string]> = w === null ? [] : [
-  [T('En mode éco, sur le plat', 'Eco mode, flat ground'), `≈ ${n(autonomie(w.wh, 1))} km`],
-  [T('En mode fort, ou en côte', 'High mode, or uphill'), `≈ ${n(autonomie(w.wh, 3))} km`],
-  [T('Batterie usée à 80 %, mode mixte', 'Battery worn to 80%, mixed mode'), `≈ ${n(autonomie(w.wh, 2, 80))} km`],
+  [T('En mode éco, sur le plat', 'Eco mode, flat ground'), `≈ ${n(autoVelo(w, 1)!)} km`],
+  [T('En mode fort, ou en côte', 'High mode, or uphill'), `≈ ${n(autoVelo(w, 3)!)} km`],
+  [T('Batterie usée à 80 %, mode mixte', 'Battery worn to 80%, mixed mode'), `≈ ${n(autoVelo(w, 2, 80)!)} km`],
   [T('Trajet de 5 km aller : une charge tient', '5 km each way: one charge lasts'), `${n(recharges(5))} ${T(recharges(5) > 1 ? 'jours' : 'jour', recharges(5) > 1 ? 'days' : 'day')}`],
   [T('Trajet de 12 km aller : une charge tient', '12 km each way: one charge lasts'), `${n(recharges(12))} ${T(recharges(12) > 1 ? 'jours' : 'jour', recharges(12) > 1 ? 'days' : 'day')}`],
   [T('Électricité d’une recharge complète', 'Electricity for a full charge'), eur(coutRecharge(w.wh), 2)],
@@ -37,7 +37,7 @@ const calculs: Array<[string, string]> = w === null ? [] : [
   </figure>
   <div data-resultat>
     <div class="mb-4"><AutreVelo v={v} lang={lang} /></div>
-    <p class="fiche-prix"><strong>{eur(v.prix)}</strong> <span>{v.tarif ? T(`en offre, tarif normal ${eur(v.tarif)}`, `on offer, normal price ${eur(v.tarif)}`) : v.vendeur ? T(`chez ${v.vendeur}, revendeur`, `at ${v.vendeur}, a dealer`) : T('prix public', 'list price')}{v.prixMax && v.prixMax > v.prix ? T(`, jusqu’à ${eur(v.prixMax)} selon la version`, `, up to ${eur(v.prixMax)} depending on version`) : ''}</span></p>
+    <p class="fiche-prix"><strong>{eur(v.prix)}</strong> <span>{v.tarif ? T(`en offre, tarif normal ${eur(v.tarif)}`, `on offer, normal price ${eur(v.tarif)}`) : v.vendeur ? T(`chez ${v.vendeur}, revendeur`, `at ${v.vendeur}, a dealer`) : T('prix public', 'list price')}{v.prixBas ? T(`, ${eur(v.prixBas)} en cadre bas${v.photoCadreBas ? ' comme sur la photo' : ''}`, `, ${eur(v.prixBas)} step-through${v.photoCadreBas ? ' as pictured' : ''}`) : ''}{v.prixMax && v.prixMax > v.prix ? T(`, jusqu’à ${eur(v.prixMax)} selon la version`, `, up to ${eur(v.prixMax)} depending on version`) : ''}</span></p>
     {net && <p class="mt-1 text-navy-800"><span data-apres={`${v.prix}|${net.type}`} data-point=". ">{T(`${eur(net.prix)} après l’aide d’Île-de-France, par exemple. `, `${eur(net.prix)} after the Île-de-France grant, for example. `)}</span><a class="font-semibold text-accent-700 underline" data-lien-outil href={`${route('prime-velo-electrique', lang)}?prix=${Math.round(v.prix)}&type=${v.categories[0] === 'cargo' ? 2 : v.categories[0] === 'pliant' ? 3 : 1}`}>{T('Et dans ma ville ?', 'And in my city?')}</a></p>}
     <dl class="trois">{[
       [T('Autonomie estimée', 'Estimated range'), est === null ? NPF : `≈ ${n(est)} km`],
@@ -45,7 +45,7 @@ const calculs: Array<[string, string]> = w === null ? [] : [
       [T('Batterie', 'Battery'), v.wh === null ? NPF : `${n(v.wh)} Wh`],
       [T('Poids', 'Weight'), kg(v, lang) ?? NP(lang)],
       [T('Couple', 'Torque'), v.moteur.coupleNm ? `${n(v.moteur.coupleNm)} Nm` : NP(lang)],
-      [T('Cadre bas', 'Step-through'), v.cadreBas ? T('oui', 'yes') : T('non', 'no')],
+      [T('Cadre bas', 'Step-through'), v.prixBas ? T(`oui, ${eur(v.prixBas)}`, `yes, ${eur(v.prixBas)}`) : v.cadreBas ? T('oui', 'yes') : v.cadre === 'trapeze' ? T('trapèze', 'trapeze') : T('non', 'no')],
     ].map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
     {v.avant?.[lang] && <p class="verdict">{T('À savoir : ', 'Good to know: ')}{v.avant[lang]}{v.categories[0] === 'pliant' ? T(` Train, bagage gratuit en TGV INOUI : ${trainPlie(v, 'fr')}.`, ` Train, free luggage on TGV INOUI: ${trainPlie(v, 'en')}.`) : ''}</p>}
   </div>

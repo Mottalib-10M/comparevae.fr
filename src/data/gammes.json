@@ -1,5 +1,5 @@
 {
- "_lisezmoi": "Gammes de marques lues sur leur site français le 2026-12-13 (prix publics, hors accessoires). [modèle, usage, prix, tarif normal si le prix est une offre, « dès » si plusieurs versions].",
+ "_lisezmoi": "Gammes de marques lues sur leur site français le 2026-12-13 (prix publics, hors accessoires). [modèle, usage, prix, tarif normal si le prix est une offre, « dès » si plusieurs versions]. Sixième valeur : forme du cadre écrite par la marque (ou visible dans son catalogue), null si elle ne la donne pas.",
  "lu": "2026-12-13",
  "btwin": [
   [
@@ -7,133 +7,152 @@
    "Chemins et ville",
    999.99,
    null,
-   false
+   false,
+   "bas ou haut"
   ],
   [
    "E-Fold 500",
    "Pliant, 20 pouces",
    999.99,
    null,
-   false
+   false,
+   "pliant"
   ],
   [
    "E-EXPL 100",
    "VTT, débuter",
    999.99,
    null,
-   false
+   false,
+   "haut"
   ],
   [
    "Elops 900 E cadre bas",
    "Ville",
    1299.99,
    null,
-   false
+   false,
+   "bas"
   ],
   [
    "Elops 900 E cadre haut",
    "Ville",
    949.99,
    1299.99,
-   false
+   false,
+   "haut"
   ],
   [
    "E-EXPL 140",
    "VTT, débuter",
    1499.99,
    null,
-   false
+   false,
+   "haut"
   ],
   [
    "Longue distance 500 (LD 500 E)",
    "Ville, longs trajets",
    1499.99,
    null,
-   false
+   false,
+   "bas ou haut"
   ],
   [
    "E-Fold 900",
    "Pliant, 20 pouces",
    1699.99,
    null,
-   false
+   false,
+   "pliant"
   ],
   [
    "E-ACTV 500",
    "Chemins et ville, moteur central",
    1999.99,
    null,
-   false
+   false,
+   "bas ou haut"
   ],
   [
    "E-EXPL 520",
    "VTT semi-rigide",
    1999.99,
    null,
-   false
+   false,
+   "haut"
   ],
   [
    "LD 920 E",
    "Ville, boîte automatique",
    2499.99,
    null,
-   false
+   false,
+   "haut"
   ],
   [
    "E-ACTV 900",
    "Chemins et ville, boîte automatique",
    2499.99,
    null,
-   false
+   false,
+   "bas ou haut"
   ],
   [
    "E-three 500",
    "Cargo rallongé (longtail)",
    2499.99,
    null,
-   false
+   false,
+   null
   ],
   [
    "E-EXPL 700",
    "VTT semi-rigide",
    2499.99,
    null,
-   false
+   false,
+   "haut"
   ],
   [
    "LD 940 E Connect",
    "Ville, cadre bas, boîte automatique",
    2799.99,
    null,
-   false
+   false,
+   "bas"
   ],
   [
    "E-GRVL AF HD",
    "Gravel",
    2899.99,
    null,
-   false
+   false,
+   "haut"
   ],
   [
    "E-EXPL 520 S",
    "VTT tout suspendu",
    2999.99,
    null,
-   false
+   false,
+   "haut"
   ],
   [
    "E-EDR CF",
    "Route",
    4199.99,
    null,
-   false
+   false,
+   "haut"
   ],
   [
    "F900E",
    "Cargo biporteur",
    4999.99,
    null,
-   false
+   false,
+   "bas"
   ]
  ],
  "moustache": [
@@ -142,133 +161,152 @@
    "Ville",
    2399,
    null,
-   false
+   false,
+   "bas"
   ],
   [
    "Samedi 28 ES",
    "Polyvalent",
    2699,
    null,
-   false
+   false,
+   "bas"
   ],
   [
    "Xroad ES",
    "Route et chemins",
    2899,
    null,
-   false
+   false,
+   "bas"
   ],
   [
    "Samedi 28.2",
    "Polyvalent",
    2999,
    null,
-   false
+   false,
+   "bas"
   ],
   [
    "Xroad 2",
    "Route et chemins",
    3199,
    null,
-   true
+   true,
+   "bas"
   ],
   [
    "Mardi 27 ES",
    "Ville, confort",
    3399,
    null,
-   false
+   false,
+   "bas"
   ],
   [
    "Dimanche 28 Road 2",
    "Route",
    3399,
    null,
-   false
+   false,
+   null
   ],
   [
    "Dimanche 29 Gravel 2",
    "Gravel",
    3499,
    null,
-   true
+   true,
+   null
   ],
   [
    "Mardi 27.2",
    "Ville, confort",
    3699,
    null,
-   false
+   false,
+   "bas"
   ],
   [
    "Dimanche 28 Urban",
    "Ville, sportif",
    3799,
    null,
-   false
+   false,
+   null
   ],
   [
    "Xroad FS 2",
    "Chemins, tout suspendu",
    3799,
    null,
-   false
+   false,
+   null
   ],
   [
    "Trail 150.2",
    "VTT",
    3999,
    null,
-   true
+   true,
+   null
   ],
   [
    "Game 150.5",
    "VTT tout suspendu",
    4499,
    4999,
-   false
+   false,
+   "haut"
   ],
   [
    "Lundi 20 Cargo 3",
    "Cargo compact",
    4699,
    null,
-   true
+   true,
+   "bas"
   ],
   [
    "Game 160.7",
    "VTT tout suspendu",
    5529,
    6499,
-   true
+   true,
+   "haut"
   ],
   [
    "Lundi 20 Cargo 5",
    "Cargo compact",
    5599,
    null,
-   true
+   true,
+   null
   ],
   [
    "Clutch 150.7",
    "VTT, transmission simplifiée",
    5999,
    null,
-   false
+   false,
+   null
   ],
   [
    "Clutch SUV 150.7",
    "Chemins, équipé",
    6199,
    null,
-   false
+   false,
+   null
   ],
   [
    "Samedi 27 X2 VTT",
    "Tandem",
    7799,
    null,
-   false
+   false,
+   null
   ]
  ],
  "o2feel": [
@@ -277,91 +315,104 @@
    "Ville",
    1999,
    null,
-   true
+   true,
+   "bas"
   ],
   [
    "Duma",
    "Ville",
    2099,
    null,
-   true
+   true,
+   "bas"
   ],
   [
    "iPop",
    "Ville, style cruiser",
    2199,
    null,
-   true
+   true,
+   "bas"
   ],
   [
    "iSwan",
    "Ville, cadre bas",
    2399,
    null,
-   true
+   true,
+   "bas"
   ],
   [
    "Duma Adventure",
    "Chemins et ville",
    2499,
    null,
-   true
+   true,
+   "bas"
   ],
   [
    "iVog Explorer",
    "Chemins et ville",
    2599,
    null,
-   true
+   true,
+   "bas"
   ],
   [
    "Vern",
    "Ville et chemins",
    2799,
    null,
-   true
+   true,
+   null
   ],
   [
    "iSwan Explorer",
    "Chemins, cadre bas",
    2899,
    null,
-   true
+   true,
+   "bas"
   ],
   [
    "Jim",
    "Pliant",
    2999,
    null,
-   true
+   true,
+   "pliant"
   ],
   [
    "Vern FS",
    "Chemins, tout suspendu",
    3299,
    null,
-   true
+   true,
+   null
   ],
   [
    "Equo",
    "Cargo rallongé (longtail)",
    3699,
    null,
-   true
+   true,
+   "bas"
   ],
   [
    "Buzz",
    "Cargo",
    3999,
    null,
-   true
+   true,
+   null
   ],
   [
    "Equo Adventure",
    "Cargo rallongé, chemins",
    4399,
    null,
-   true
+   true,
+   "bas"
   ]
  ]
 }

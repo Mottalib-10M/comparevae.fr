@@ -93,7 +93,12 @@
    ],
    "exempts": [
     "adapte"
-   ]
+   ],
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, avec la facture.",
+    "en": "After buying, with the invoice."
+   }
   },
   {
    "id": "lyon",
@@ -190,7 +195,12 @@
       }
      }
     }
-   ]
+   ],
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat : un achat de 2026 se demande avant le 31 janvier 2027.",
+    "en": "After buying: a 2026 purchase must be claimed by 31 January 2027."
+   }
   },
   {
    "id": "bordeaux",
@@ -309,7 +319,12 @@
       }
      }
     }
-   ]
+   ],
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, dans l’année.",
+    "en": "After buying, within a year."
+   }
   },
   {
    "id": "toulouse",
@@ -387,7 +402,12 @@
       }
      }
     }
-   ]
+   ],
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, avec la facture.",
+    "en": "After buying, with the invoice."
+   }
   },
   {
    "id": "marseille",
@@ -428,6 +448,11 @@
    "conditions": {
     "fr": "Majeur, facture d’un professionnel postérieure au 1er novembre 2024 avec numéro d’identification du vélo, pas de revente pendant 2 ans, aides ouvertes jusqu’au 31 octobre 2027 d’après le règlement.",
     "en": "Adult, invoice from a professional dated after 1 November 2024 with the bike’s identification number, no resale for 2 years, grants open until 31 October 2027 according to the rules."
+   },
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, dans les 6 mois.",
+    "en": "After buying, within 6 months."
    }
   },
   {
@@ -521,7 +546,12 @@
       }
      }
     }
-   ]
+   ],
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, facture de moins d’un an. Quotient familial de 500 au plus : une avance peut être versée au magasin, voyez-le avant d’acheter.",
+    "en": "After buying, invoice under a year old. Family quotient of 500 or less: an advance can go to the shop, ask before buying."
+   }
   },
   {
    "id": "strasbourg",
@@ -568,7 +598,12 @@
    ],
    "exempts": [
     "cargo"
-   ]
+   ],
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, dans les 3 mois.",
+    "en": "After buying, within 3 months."
+   }
   },
   {
    "id": "montpellier",
@@ -594,6 +629,11 @@
    "conditions": {
     "fr": "Seulement pour un VAE d’occasion ou un kit, acheté dans un commerce de la Métropole jusqu’au 31 décembre 2026 ; aucune aide affichée pour un VAE neuf ; pas de revente avant 3 ans.",
     "en": "Only for a used e-bike or a conversion kit, bought from a shop in the Metropolis until 31 December 2026; no grant shown for a new e-bike; no resale within 3 years."
+   },
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, avec la facture.",
+    "en": "After buying, with the invoice."
    }
   },
   {
@@ -614,25 +654,29 @@
      "pct": 50,
      "plafond": 500,
      "base": "TTC",
-     "plancherTranche": 300
+     "plancherTranche": 300,
+     "prixMax": 4000
     },
     "pliant": {
      "pct": 50,
      "plafond": 500,
      "base": "TTC",
-     "plancherTranche": 300
+     "plancherTranche": 300,
+     "prixMax": 4000
     },
     "occasion": {
      "pct": 50,
      "plafond": 500,
      "base": "TTC",
-     "plancherTranche": 300
+     "plancherTranche": 300,
+     "prixMax": 4000
     },
     "cargo": {
      "pct": 50,
      "plafond": 1000,
      "base": "TTC",
-     "plancherTranche": 600
+     "plancherTranche": 600,
+     "prixMax": 9000
     },
     "adapte": {
      "pct": 50,
@@ -683,7 +727,12 @@
       }
      }
     }
-   ]
+   ],
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, mais il faut AVANT avoir signé une location longue durée LOVÉLO.",
+    "en": "After buying, but you must FIRST have signed a long-term LOVÉLO rental."
+   }
   },
   {
    "id": "toulon",
@@ -761,7 +810,12 @@
       }
      }
     }
-   ]
+   ],
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, avec la facture.",
+    "en": "After buying, with the invoice."
+   }
   },
   {
    "id": "saintetienne",
@@ -787,6 +841,11 @@
    "conditions": {
     "fr": "VAE neuf facturé à partir du 1er janvier 2026, jusqu’à épuisement de l’enveloppe, aucune aide de la Métropole reçue de 2016 à 2025, pas de revente pendant 3 ans. Le règlement complet n’a pas pu être lu : la condition de revenu éventuelle n’est pas indiquée ici.",
     "en": "New e-bike invoiced from 1 January 2026, until the budget runs out, no Metropolis grant received from 2016 to 2025, no resale for 3 years. The full rules could not be read: any income condition is not shown here."
+   },
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, avec la facture.",
+    "en": "After buying, with the invoice."
    }
   },
   {
@@ -852,7 +911,12 @@
     {
      "max": 14089
     }
-   ]
+   ],
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, dans les 6 mois.",
+    "en": "After buying, within 6 months."
+   }
   },
   {
    "id": "limoges",
@@ -899,8 +963,8 @@
     "en": "Reference tax income of €26,740 or less per share."
    },
    "conditions": {
-    "fr": "Achetez chez un magasin de vélos partenaire de la Métropole : c’est obligatoire, et la liste est sur sa page. Vélo neuf ou d’occasion, sauf VTT et vélos de course. Ouverte aussi aux étudiants. Demandez si le dossier se dépose avant l’achat.",
-    "en": "Buy from a bike shop that is a partner of the Metropolis: this is compulsory, and the list is on its page. New or used bike, except mountain and racing bikes. Also open to students. Ask whether to apply before buying."
+    "fr": "Achetez chez un magasin de vélos partenaire de la Métropole : c’est obligatoire, et la liste est sur sa page. Vélo neuf ou d’occasion, sauf VTT et vélos de course. Ouverte aussi aux étudiants.",
+    "en": "Buy from a bike shop that is a partner of the Metropolis: this is compulsory, and the list is on its page. New or used bike, except mountain and racing bikes. Also open to students."
    },
    "tranches": [
     {
@@ -947,6 +1011,11 @@
    "conditions": {
     "fr": "Demandez le chèque vélo AVANT d’acheter, chez un partenaire. Nombre limité en 2026 : 80 chèques pour un VAE neuf, 14 pour un cargo. Demandez s’il en reste. Un chèque par foyer, VTT et vélos de course exclus.",
     "en": "Request the bike voucher BEFORE buying, from a partner shop. Limited number in 2026: 80 vouchers for new e-bikes, 14 for cargo bikes. Ask whether any are left. One per household, mountain and racing bikes excluded."
+   },
+   "demande": {
+    "quand": "avant",
+    "fr": "AVANT l’achat : sans le chèque remis au magasin, pas d’aide.",
+    "en": "BEFORE buying: without the voucher handed to the shop, no grant."
    }
   },
   {
@@ -1018,7 +1087,12 @@
       }
      }
     }
-   ]
+   ],
+   "demande": {
+    "quand": "avant",
+    "fr": "AVANT l’achat : dossier avec un devis, accord écrit, puis achat et facture.",
+    "en": "BEFORE buying: file with a quote, written approval, then purchase and invoice."
+   }
   },
   {
    "id": "laroche",
@@ -1061,6 +1135,11 @@
    "conditions": {
     "fr": "VAE neuf de 1 800 € au plus, d’occasion de 1 200 € au plus, acheté chez un vélociste partenaire. L’aide double si votre employeur a signé le plan de déplacement (PDIE). Dans la limite du budget, pas de revente pendant 3 ans.",
     "en": "New e-bike at most €1,800, used at most €1,200, bought from a partner shop. The grant doubles if your employer has joined the travel plan (PDIE). Within the budget, no resale for 3 years."
+   },
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, avec la facture acquittée.",
+    "en": "After buying, with the paid invoice."
    }
   },
   {
@@ -1092,6 +1171,11 @@
    "conditions": {
     "fr": "250 € au lieu de 200 € si le vendeur est dans l’agglomération. Achats du 1er juillet 2025 au 31 décembre 2026 ; occasion en magasin seulement. La suite en 2027 n’est pas publiée au 13 décembre 2026.",
     "en": "€250 instead of €200 if the shop is in the area. Purchases from 1 July 2025 to 31 December 2026; used bikes from a shop only. What happens in 2027 was not published as of 13 December 2026."
+   },
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, avec la facture.",
+    "en": "After buying, with the invoice."
    }
   },
   {
@@ -1146,7 +1230,12 @@
     {
      "max": 15600
     }
-   ]
+   ],
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, dans les 6 mois.",
+    "en": "After buying, within 6 months."
+   }
   },
   {
    "id": "saintes",
@@ -1182,6 +1271,11 @@
    "conditions": {
     "fr": "Achat chez un vélociste de l’agglomération, dossier dans les 30 jours. « Occasion » ne vaut que pour un vélo reconditionné. Une aide par foyer, dans la limite du budget de l’année.",
     "en": "Buy from a shop in the area, apply within 30 days. “Used” only covers refurbished bikes. One grant per household, within the year’s budget."
+   },
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, dans les 30 jours.",
+    "en": "After buying, within 30 days."
    }
   }
  ],
@@ -1218,7 +1312,12 @@
     "fr": "Vélo fabriqué ou assemblé en France, 2 000 € au plus. Attendez l’accord d’Agglopolys avant d’acheter.",
     "en": "Bike made or assembled in France, €2,000 at most. Wait for Agglopolys’ approval before buying."
    },
-   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/agglopolys/aide-a-l-achat-d-un-velo-electrique-communaute-d-agglomeration-de-blois"
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/agglopolys/aide-a-l-achat-d-un-velo-electrique-communaute-d-agglomeration-de-blois",
+   "demande": {
+    "quand": "avant",
+    "fr": "AVANT l’achat : attendez l’accord d’Agglopolys.",
+    "en": "BEFORE buying: wait for Agglopolys’ approval."
+   }
   },
   {
    "n": 103,
@@ -1316,7 +1415,12 @@
    },
    "url": "https://www.agglo-epinal.fr/wp-content/uploads/2025/12/reglement-octroi-subvention-vae-2026.pdf",
    "officiel": true,
-   "etat": "close"
+   "etat": "close",
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, avec la facture.",
+    "en": "After buying, with the invoice."
+   }
   },
   {
    "n": 109,
@@ -1332,7 +1436,12 @@
     "fr": "Vélo de moins de 2 999 €, acheté chez un commerçant depuis moins de six mois ; condition de revenu.",
     "en": "Bike under €2,999, bought from a shop within the last six months; income condition."
    },
-   "url": "https://mes-aides.francetravail.fr/transport-et-mobilite/acheter-ou-louer-un-velo/sete-agglopole/aide-a-l-achat-d-un-velo-electrique-sete-agglopole"
+   "url": "https://mes-aides.francetravail.fr/transport-et-mobilite/acheter-ou-louer-un-velo/sete-agglopole/aide-a-l-achat-d-un-velo-electrique-sete-agglopole",
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, dans les 6 mois.",
+    "en": "After buying, within 6 months."
+   }
   },
   {
    "n": 110,
@@ -1348,7 +1457,12 @@
     "fr": "Demandez le chèque avant d’acheter. VTT exclus.",
     "en": "Request the voucher before buying. Mountain bikes excluded."
    },
-   "url": "https://mes-aides.francetravail.fr/transport-et-mobilite/acheter-ou-louer-un-velo/agglomeration-de-brive/aide-a-l-achat-de-velo-electrique-agglo-de-brive"
+   "url": "https://mes-aides.francetravail.fr/transport-et-mobilite/acheter-ou-louer-un-velo/agglomeration-de-brive/aide-a-l-achat-de-velo-electrique-agglo-de-brive",
+   "demande": {
+    "quand": "avant",
+    "fr": "AVANT l’achat : demandez d’abord le chèque.",
+    "en": "BEFORE buying: request the voucher first."
+   }
   },
   {
    "n": 112,
@@ -1364,7 +1478,12 @@
     "fr": "Revenu fiscal de référence de 15 400 € par part au plus ; dossier dans les deux mois.",
     "en": "Reference tax income of €15,400 per share at most; apply within two months."
    },
-   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/agglomeration-de-saumur-val-de-loire/aide-a-l-achat-d-un-velo-a-assistance-electrique-agglomeration-saumur-val-de-loire"
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/agglomeration-de-saumur-val-de-loire/aide-a-l-achat-d-un-velo-a-assistance-electrique-agglomeration-saumur-val-de-loire",
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, dans les 2 mois.",
+    "en": "After buying, within 2 months."
+   }
   },
   {
    "n": 113,
@@ -1382,7 +1501,12 @@
    },
    "url": "https://www.grandpoitiers.fr/au-quotidien/deplacements/velos-et-mobilites-actives/aide-a-lachat-dun-velo-a-assistance-electrique-vae",
    "officiel": true,
-   "etat": "close"
+   "etat": "close",
+   "demande": {
+    "quand": "avant",
+    "fr": "AVANT l’achat : sans le chèque, pas d’aide.",
+    "en": "BEFORE buying: without the voucher, no grant."
+   }
   },
   {
    "n": 114,
@@ -1431,7 +1555,12 @@
     "fr": "La fiche parle d’achats jusqu’au 31 décembre 2025 : demandez la règle de 2026. Vélo neuf, acheté dans l’agglomération.",
     "en": "The sheet covers purchases until 31 December 2025: ask for the 2026 rule. New bike, bought in the area."
    },
-   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/communaute-urbaine-de-dunkerque-grand-littoral/aide-a-l-achat-d-un-velo-communaute-urbaine-de-dunkerque"
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/communaute-urbaine-de-dunkerque-grand-littoral/aide-a-l-achat-d-un-velo-communaute-urbaine-de-dunkerque",
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, dans les 6 mois.",
+    "en": "After buying, within 6 months."
+   }
   },
   {
    "n": 117,
@@ -1447,7 +1576,12 @@
     "fr": "La fiche couvre les achats de 2025 : demandez si l’aide existe en 2026. VTT et gravel exclus.",
     "en": "The sheet covers 2025 purchases: ask whether the grant exists in 2026. Mountain and gravel bikes excluded."
    },
-   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/valenciennes-metropole/aide-a-l-acquisition-d-un-velo-ou-d-une-trottinette-electriquerenouvellementvalenciennes-metropole"
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/valenciennes-metropole/aide-a-l-acquisition-d-un-velo-ou-d-une-trottinette-electriquerenouvellementvalenciennes-metropole",
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, dans les 3 mois.",
+    "en": "After buying, within 3 months."
+   }
   },
   {
    "n": 118,
@@ -1511,7 +1645,12 @@
     "fr": "Sous condition de ressources.",
     "en": "Subject to an income condition."
    },
-   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/mairie-de-cournon-d-auvergne/aide-pour-l-achat-d-un-velo-a-assistance-electrique-cournon-d-auvergne"
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/mairie-de-cournon-d-auvergne/aide-pour-l-achat-d-un-velo-a-assistance-electrique-cournon-d-auvergne",
+   "demande": {
+    "quand": "apres",
+    "fr": "Après l’achat, avec la facture.",
+    "en": "After buying, with the invoice."
+   }
   }
  ],
  "_cherchees": "Grandes villes cherchées le 2026-12-13 : aucune page officielle de 2026 donnant un montant n'a été trouvée. `fait` : ce qui a été lu sur un site officiel.",

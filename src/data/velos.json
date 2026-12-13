@@ -132,10 +132,6 @@
   "orbea": {
    "nom": "Orbea",
    "url": "https://www.orbea.com/fr-fr/"
-  },
-  "scott": {
-   "nom": "Scott",
-   "url": "https://www.scott-sports.com/fr/fr/"
   }
  },
  "velos": [
@@ -190,7 +186,8 @@
     "en": "Moustache is a French brand based in the Vosges, and the Game is its full-suspension electric mountain bike. The 160 is the long-travel version, built for demanding descents; the family starts with the tamer Game 150. In the current generation the battery no longer comes out through a cut in the down tube: the brand describes a “no-cut” frame, with the battery removed through a hatch in front of the motor, which stiffens the frame. The Bosch CX motor is rated at 120 Nm. The entry 160.7 price is for the 600 Wh battery; the same bike with 750 Wh costs a little more. Above €5,000, a test ride and the dealer network matter as much as the sheet. Two sizes of battery, one frame: choose the battery by the length of your rides."
    },
    "photoCadreBas": false,
-   "tarif": 6499
+   "tarif": 6499,
+   "cadre": "haut"
   },
   {
    "id": "specialized-turbo-levo",
@@ -239,7 +236,8 @@
     "fr": "Le Turbo Levo est le VTT électrique tout suspendu de Specialized, et le Levo 4 sa quatrième génération. La version Alloy, à cadre aluminium, ouvre la gamme ; la photo montre la version S-Works en carbone, même géométrie et même moteur, présentée en salon. Specialized développe son propre moteur, annoncé à 105 Nm, et une grosse batterie de 840 Wh, qu’une batterie d’appoint de 280 Wh peut prolonger. La marque n’annonce pas d’autonomie en kilomètres, seulement en heures de sortie : notre estimation est donc la seule en kilomètres. Le cadre permet de régler la géométrie (angle de direction, hauteur du boîtier, longueur des bases), ce qui en fait un vélo à ajuster selon le terrain plus qu’un vélo de balade.",
     "en": "The Turbo Levo is Specialized’s full-suspension electric mountain bike, and the Levo 4 its fourth generation. The Alloy version, with an aluminium frame, opens the range; the photo shows the carbon S-Works version, with the same geometry and motor, displayed at a show. Specialized develops its own motor, rated at 105 Nm, and a large 840 Wh battery, which a 280 Wh range extender can stretch. The brand quotes range in hours of riding, not kilometres, so our estimate is the only figure in kilometres. The frame lets you adjust geometry (head angle, bottom bracket height, chainstay length), which makes it a bike to tune to the terrain rather than a leisure bike. Like every bike on this site within 250 W and 25 km/h, it needs no registration in France."
    },
-   "photoCadreBas": false
+   "photoCadreBas": false,
+   "cadre": "haut"
   },
   {
    "id": "cube-ams-hybrid-one44",
@@ -288,7 +286,8 @@
     "fr": "Le Cube AMS Hybrid ONE44 appartient à la famille des VTT électriques légers : moteur Bosch SX de 60 Nm au lieu des 85 à 120 Nm d’un e-VTT classique, batterie de 400 Wh fixée dans le cadre, et 18,1 kg annoncés par la marque. L’idée est d’avoir un vélo qui se pilote presque comme un VTT sans moteur, quitte à garder moins de réserve : avec notre règle, 400 Wh donnent nettement moins de kilomètres qu’un Levo ou un Game. Cube propose une batterie d’appoint de 250 Wh pour les longues sorties. La photo, prise en 2024, montre une version haut de gamme C:68X de la même plateforme ONE44 ; la version d’entrée C:62 garde le même cadre en carbone et le même moteur.",
     "en": "The Cube AMS Hybrid ONE44 belongs to the light e-MTB family: a 60 Nm Bosch SX motor instead of the 85 to 120 Nm of a classic e-MTB, a 400 Wh battery fixed in the frame, and 18.1 kg claimed by the brand. The idea is a bike that rides almost like an unpowered mountain bike, at the cost of less reserve: under our rule, 400 Wh gives clearly fewer kilometres than a Levo or a Game. Cube offers a 250 Wh range extender for long rides. The photo, taken in 2024, shows a high-end C:68X version of the same ONE44 platform; the entry C:62 version keeps the same carbon frame and motor. Within 250 W and 25 km/h, it is a bicycle in French law, with no registration."
    },
-   "photoCadreBas": false
+   "photoCadreBas": false,
+   "cadre": "haut"
   },
   {
    "id": "specialized-turbo-tero",
@@ -349,7 +348,8 @@
    "cadreBasPrix": {
     "fr": "version à cadre bas au même prix que le cadre droit",
     "en": "step-through version at the same price as the straight frame"
-   }
+   },
+   "cadre": "haut"
   },
   {
    "id": "uto-pro20",
@@ -418,7 +418,8 @@
    "avant": {
     "fr": "Édition limitée à ce prix : vérifiez le stock et les batteries de rechange.",
     "en": "Limited edition at this price: check stock and spare batteries."
-   }
+   },
+   "cadre": "bas"
   },
   {
    "id": "tern-gsd",
@@ -470,7 +471,8 @@
     "fr": "Le Tern GSD est un vélo cargo rallongé, ou longtail, compact : à peine plus long qu’un vélo ordinaire, il porte deux enfants ou de grosses sacoches à l’arrière. La version S10 de la photo appartient à la troisième génération, au cadre redessiné et plus rigide d’après Tern, avec un ABS Bosch, rare sur un vélo. Son moteur Bosch Cargo Line de 85 Nm est réglé pour les démarrages chargés. La batterie de 545 Wh peut être doublée pour atteindre 1 090 Wh, et la marque annonce alors 90 à 196 km. Il pèse 37,32 kg à vide. Le prix public de 6 850 € était remisé sur la boutique de la marque le jour de notre lecture ; la version P10, moins équipée, commence à 5 800 €.",
     "en": "The Tern GSD is a compact longtail cargo bike: barely longer than an ordinary bike, it carries two children or big panniers at the back. The S10 version in the photo belongs to the third generation, with a frame Tern describes as redesigned and stiffer, and Bosch ABS, rare on a bicycle. Its 85 Nm Bosch Cargo Line motor is tuned for loaded starts. The 545 Wh battery can be doubled to 1,090 Wh, for which the brand quotes 90 to 196 km. It weighs 37.32 kg empty. The €6,850 list price was discounted on the brand’s own shop on the day we read it; the less equipped P10 version starts at €5,800. Seats, bars and footrests for children are sold separately, so ask for a quote on the fully equipped bike."
    },
-   "photoCadreBas": false
+   "photoCadreBas": false,
+   "cadre": "trapeze"
   },
   {
    "id": "btwin-ld-e",
@@ -534,7 +536,8 @@
    },
    "cadreBasNom": "LD 940 E Connect",
    "prixBas": 2799.99,
-   "nomBas": "Btwin LD 940 E Connect"
+   "nomBas": "Btwin LD 940 E Connect",
+   "cadre": "bas"
   },
   {
    "id": "btwin-f900e",
@@ -587,13 +590,19 @@
     "en": "The F900E is Decathlon’s front-box cargo bike: a box at the front, with a bench and belts for children, and a rain canopy in the family version shown. The Brose S Mag mid motor is rated at 90 Nm, enough to pull away loaded. Decathlon quotes 40 to 80 km from the 630 Wh battery, depending on mode and load. It weighs 66 kg: this bike is parked on the ground floor, not carried up stairs. The version without a canopy, called Box, costs less. For a family replacing a second car, it is the cargo bike that is easiest to try in a store anywhere in France. Its low frame also makes stopping and starting with children on board much easier."
    },
    "carte": {
-    "fr": "Biporteur : caisse avant pour deux enfants.",
-    "en": "Front-box cargo bike for two children."
+    "fr": "Biporteur : banquette et capote à l’avant.",
+    "en": "Front-box cargo bike with a bench and canopy."
    },
    "photoCadreBas": true,
    "cadreBasPrix": {
     "fr": "cadre bas d’origine",
     "en": "low frame as standard"
+   },
+   "cadre": "bas",
+   "enfants": {
+    "n": 3,
+    "fr": "avec la banquette et le porte-bagages",
+    "en": "with the bench and the rack"
    }
   },
   {
@@ -651,6 +660,12 @@
    "cadreBasPrix": {
     "fr": "cadre mixte d’origine",
     "en": "mid-step frame as standard"
+   },
+   "cadre": "bas",
+   "enfants": {
+    "n": 2,
+    "fr": "à l’arrière, coussins en option",
+    "en": "at the back, cushions optional"
    }
   },
   {
@@ -712,7 +727,8 @@
    "avant": {
     "fr": "Mesurez-le plié en magasin avant de compter sur le train.",
     "en": "Measure it folded in the shop before relying on the train."
-   }
+   },
+   "cadre": "pliant"
   },
   {
    "id": "vanmoof-s6",
@@ -773,7 +789,8 @@
     "fr": "S6 Open au même prix",
     "en": "S6 Open at the same price"
    },
-   "cadreBasNom": "S6 Open"
+   "cadreBasNom": "S6 Open",
+   "cadre": "haut"
   },
   {
    "id": "engwe-mapfour-n1-pro",
@@ -830,7 +847,8 @@
     "en": "Carbon frame, 19 kg, sold online."
    },
    "photoCadreBas": false,
-   "tarif": 2899
+   "tarif": 2899,
+   "cadre": "haut"
   },
   {
    "id": "canyon-pathlite-on",
@@ -888,7 +906,8 @@
    "cadreBasPrix": {
     "fr": "version cadre bas, prix de la fiche",
     "en": "step-through version, price shown"
-   }
+   },
+   "cadre": "bas"
   },
   {
    "id": "trek-verve-plus",
@@ -938,7 +957,8 @@
    "vendeur": "Matériel-vélo",
    "note": {
     "fr": "Le Verve+ est le vélo de ville confortable de Trek, et le Lowstep sa version à cadre bas, celle de la photo. La troisième génération reçoit un moteur Bosch Performance Line de 75 Nm, une batterie de 545 Wh intégrée au tube et amovible, et neuf vitesses Shimano CUES. Ce qui le distingue d’un vélo urbain ordinaire, c’est le confort : fourche de 60 mm de débattement, tige de selle suspendue et pneus de 2,4 pouces résistants à la crevaison. Garde-boue, éclairage, béquille et porte-bagages de 25 kg sont montés d’origine. Il pèse 26,59 kg en taille M : un vélo de plain-pied. Le prix de 3 459 € est celui d’un revendeur français, Matériel-vélo, parce que Trek n’affichait pas de prix lisible le jour de notre passage ; le même magasin vend une version de 800 Wh, plus chère. Plusieurs tailles étaient épuisées : demandez la disponibilité avant de vous déplacer."
-   }
+   },
+   "cadre": "bas"
   },
   {
    "id": "cowboy-cross",
@@ -994,7 +1014,8 @@
    },
    "note": {
     "fr": "Le Cross est le modèle confortable de Cowboy, marque belge connue pour ses vélos de ville très dépouillés. Il en garde l’esprit, pas de vitesses, une courroie en carbone et une application qui verrouille et localise le vélo, mais ajoute ce qui manquait aux autres : une fourche et une tige de selle suspendues, des pneus de 60 mm et un porte-bagages intégré. La batterie de 540 Wh, amovible, pèse 3,3 kg et se recharge en un peu moins de quatre heures d’après la marque, qui annonce 60 à 120 km. Le moteur de 45 Nm est logé dans la roue arrière ; il convient aux villes peu pentues. À 27,9 kg, le Cross est lourd, et l’absence de petit développement se paie en côte avec une charge. Il va aux cyclistes de 1,65 à 1,95 m, et sa variante Cross ST, à cadre bas, est au même prix."
-   }
+   },
+   "cadre": "haut"
   },
   {
    "id": "urban-arrow-family",
@@ -1045,6 +1066,12 @@
    "photoCadreBas": true,
    "note": {
     "fr": "Le Family est le biporteur qui a rendu la caisse avant courante devant les écoles, et Urban Arrow le vend depuis plus de dix ans en le retouchant par petites étapes. La caisse est en mousse EPP, un matériau de casque, avec des ceintures à trois points ; la marque y place jusqu’à trois enfants, à partir de trois mois. Le vélo mesure 2,74 m de long et 70 cm de large pour 50 kg à vide, ce qui en fait l’un des biporteurs les moins lourds de notre catalogue. La version d’entrée à 4 999 € reçoit un moteur Bosch de 50 Nm, doux et suffisant sur le plat, juste en côte. Urban Arrow annonce 50 km sans publier la capacité de la batterie : nous n’estimons donc pas d’autonomie. Le poids total autorisé est de 250 kg. Avant tout achat, mesurez la porte du garage et le rayon de braquage dont vous disposez."
+   },
+   "cadre": "bas",
+   "enfants": {
+    "n": 3,
+    "fr": "dans la caisse",
+    "en": "in the box"
    }
   },
   {
@@ -1095,7 +1122,8 @@
    },
    "note": {
     "fr": "Le CGO600 Pro est le vélo qui a fait connaître Tenways : un cadre fin en aluminium, une seule vitesse, une courroie Gates et un moteur arrière discret. À 16 kg sans accessoires, il est le plus léger des vélos de notre catalogue, et il reste agréable moteur coupé. La marque ne cache pas sa limite : elle écrit que le Pro « convient pour le plat », et renvoie vers le CGO600 Plus, au même prix mais à huit vitesses, pour les pentes modérées. La batterie de 360 Wh est petite et amovible ; Tenways annonce jusqu’à 100 km, une valeur maximale que notre règle commune ramène plus bas. Garde-boue, béquille et porte-bagages font monter le poids à 18 kg ; la marque les offre par moments. Le vélo s’achète surtout en ligne, avec deux ans de garantie. Trois tailles existent, pour des cyclistes à partir de 1,65 m environ en taille M."
-   }
+   },
+   "cadre": "haut"
   },
   {
    "id": "heybike-helio-f",
@@ -1157,7 +1185,8 @@
    },
    "avant": {
     "fr": "Se vend surtout en ligne : vérifiez où l’essayer et qui le répare."
-   }
+   },
+   "cadre": "pliant"
   },
   {
    "id": "orbea-diem",
@@ -1200,7 +1229,8 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Orbea,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170850%29.jpg"
    },
-   "vendeur": "My-Vélo"
+   "vendeur": "My-Vélo",
+   "cadre": "trapeze"
   },
   {
    "id": "specialized-turbo-vado-3",
@@ -1246,7 +1276,8 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045275%29.jpg"
    },
-   "photoCadreBas": true
+   "photoCadreBas": true,
+   "cadre": "bas"
   },
   {
    "id": "specialized-turbo-tero-x",
@@ -1288,7 +1319,8 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Specialized,_VELO_2025,_Berlin_%28P1047022%29.jpg"
-   }
+   },
+   "cadre": "haut"
   },
   {
    "id": "specialized-porto",
@@ -1330,7 +1362,8 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045274%29.jpg"
    },
-   "photoCadreBas": true
+   "photoCadreBas": true,
+   "cadre": "bas"
   },
   {
    "id": "cube-trike-family",
@@ -1376,7 +1409,8 @@
    "carte": {
     "fr": "Trois roues, enfants à l’arrière sous une capote.",
     "en": "Three wheels, children at the back under a hood."
-   }
+   },
+   "cadre": "bas"
   },
   {
    "id": "tern-quick-haul",
@@ -1423,7 +1457,8 @@
    },
    "photoCadreBas": true,
    "prixUrl": "https://euwest.ternbicycles.com/fr/products/tern-quick-haul-p9",
-   "enjambement": 49
+   "enjambement": 49,
+   "cadre": "bas"
   },
   {
    "id": "tern-quick-haul-long",
@@ -1469,7 +1504,13 @@
     "source": "https://commons.wikimedia.org/wiki/File:Tern,_Cycling_World_Europe_2025,_Meerbusch_%28File1313-2%29.jpg"
    },
    "photoCadreBas": true,
-   "prixUrl": "https://euwest.ternbicycles.com/fr/products/tern-quick-haul-long-d9"
+   "prixUrl": "https://euwest.ternbicycles.com/fr/products/tern-quick-haul-long-d9",
+   "cadre": "bas",
+   "enfants": {
+    "n": 2,
+    "fr": "à l’arrière, sièges en option",
+    "en": "at the back, seats optional"
+   }
   },
   {
    "id": "tern-orox",
@@ -1516,7 +1557,8 @@
     "source": "https://commons.wikimedia.org/wiki/File:Tern_Orox,_Eurobike_2025,_Frankfurt_am_Main_%28P1048254%29.jpg"
    },
    "prixUrl": "https://euwest.ternbicycles.com/fr/products/tern-orox-s12",
-   "enjambement": 70
+   "enjambement": 70,
+   "cadre": "haut"
   },
   {
    "id": "kalkhoff-entice-3",
@@ -1557,7 +1599,8 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Kalkhoff_E-Bike_Entice_3.jpg"
-   }
+   },
+   "cadre": "haut"
   },
   {
    "id": "kalkhoff-image-3",
@@ -1600,7 +1643,8 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045081%29.jpg"
    },
-   "photoCadreBas": true
+   "photoCadreBas": true,
+   "cadre": "bas"
   },
   {
    "id": "stromer-st5",
@@ -1644,7 +1688,8 @@
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Stromer_ST5,_Electrify_Expo_Orlando.jpg"
-   }
+   },
+   "cadre": "haut"
   },
   {
    "id": "rm-charger4",
@@ -1690,7 +1735,8 @@
    "carte": {
     "fr": "Fin de série : la marque n’annonce plus que des stocks restants.",
     "en": "End of line: the brand says only remaining stock is left."
-   }
+   },
+   "cadre": "haut"
   },
   {
    "id": "rm-culture-mixte",
@@ -1703,7 +1749,7 @@
    "categories": [
     "ville"
    ],
-   "cadreBas": true,
+   "cadreBas": false,
    "prix": 4339,
    "prixMax": 4539,
    "moteur": {
@@ -1732,8 +1778,8 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045112%29.jpg"
    },
-   "photoCadreBas": true,
-   "enjambement": 62.9
+   "enjambement": 62.9,
+   "cadre": "trapeze"
   },
   {
    "id": "rm-delite4",
@@ -1778,7 +1824,8 @@
    "carte": {
     "fr": "Fin de série : la marque n’annonce plus que des stocks restants.",
     "en": "End of line: the brand says only remaining stock is left."
-   }
+   },
+   "cadre": "haut"
   },
   {
    "id": "rm-delite5",
@@ -1823,7 +1870,8 @@
    "carte": {
     "fr": "Photo : version à boîte Pinion.",
     "en": "Photo: version with the Pinion gearbox."
-   }
+   },
+   "cadre": "haut"
   },
   {
    "id": "chike-e-kids",
@@ -1869,6 +1917,12 @@
    "carte": {
     "fr": "Trois roues, qui s’inclinent dans les virages.",
     "en": "Three wheels that lean into corners."
+   },
+   "cadre": "bas",
+   "enfants": {
+    "n": 2,
+    "fr": "côte à côte dans la cabine",
+    "en": "side by side in the cabin"
    }
   },
   {
@@ -1915,7 +1969,8 @@
    "carte": {
     "fr": "Photo : avec la tente de transport, en option.",
     "en": "Photo: with the optional transport tent."
-   }
+   },
+   "cadre": "bas"
   },
   {
    "id": "ca-go-cs70",
@@ -1957,7 +2012,8 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Ca_Go,_Cyclingworld_Europe_2025,_Meerbusch_%28P1045092%29.jpg"
    },
-   "enjambement": 53
+   "enjambement": 53,
+   "cadre": "trapeze"
   },
   {
    "id": "ca-go-cs90",
@@ -2000,7 +2056,8 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045257%29.jpg"
    },
-   "enjambement": 53
+   "enjambement": 53,
+   "cadre": "trapeze"
   },
   {
    "id": "ca-go-cs150",
@@ -2042,7 +2099,8 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Ca_Go,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170968%29.jpg"
    },
-   "enjambement": 53
+   "enjambement": 53,
+   "cadre": "trapeze"
   },
   {
    "id": "stevens-e-maverick",
@@ -2087,7 +2145,8 @@
    "carte": {
     "fr": "Photo : version 9.4.3, même cadre.",
     "en": "Photo: 9.4.3 version, same frame."
-   }
+   },
+   "cadre": "haut"
   },
   {
    "id": "winora-yakun",
@@ -2129,7 +2188,8 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Winora,_Cyclingworld_Europe_2024,_Meerbusch_%28P1180009%29.jpg"
-   }
+   },
+   "cadre": "haut"
   },
   {
    "id": "tenways-cgo009",
@@ -2173,7 +2233,8 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Eurobike_2025,_Frankfurt_am_Main_%28P1048225%29.jpg"
-   }
+   },
+   "cadre": "haut"
   },
   {
    "id": "tenways-ago-t",
@@ -2219,7 +2280,8 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045222%29.jpg"
    },
-   "photoCadreBas": true
+   "photoCadreBas": true,
+   "cadre": "bas"
   },
   {
    "id": "tenways-ago-air",
@@ -2264,7 +2326,8 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Eurobike_2025,_Frankfurt_am_Main_%28P1048228%29.jpg"
    },
-   "enjambement": 55.4
+   "enjambement": 55.4,
+   "cadre": "trapeze"
   },
   {
    "id": "tenways-cargo-one",
@@ -2309,7 +2372,8 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Tenways,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170781%29.jpg"
    },
-   "photoCadreBas": true
+   "photoCadreBas": true,
+   "cadre": "bas"
   },
   {
    "id": "o2feel-equo-7",
@@ -2355,6 +2419,12 @@
    "carte": {
     "fr": "Photo : avec la cabine pour enfants, en option.",
     "en": "Photo: with the optional child cabin."
+   },
+   "cadre": "bas",
+   "enfants": {
+    "n": 2,
+    "fr": "à l’arrière, coussins en option",
+    "en": "at the back, cushions optional"
    }
   },
   {
@@ -2400,7 +2470,8 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045060%29.jpg"
    },
-   "photoCadreBas": true
+   "photoCadreBas": true,
+   "cadre": "bas"
   },
   {
    "id": "lovens-explorer",
@@ -2445,7 +2516,13 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Lovens,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170849%29.jpg"
    },
-   "photoCadreBas": true
+   "photoCadreBas": true,
+   "cadre": "bas",
+   "enfants": {
+    "n": 3,
+    "fr": "dans la caisse, selon l’âge et la taille",
+    "en": "in the box, depending on age and size"
+   }
   },
   {
    "id": "vello-sub",
@@ -2486,6 +2563,12 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Eurobike_2025,_Frankfurt_am_Main_%28P1048361%29.jpg"
+   },
+   "cadre": "trapeze",
+   "enfants": {
+    "n": 2,
+    "fr": "à l’arrière, sièges en option",
+    "en": "at the back, seats optional"
    }
   },
   {
@@ -2531,7 +2614,8 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045046%29.jpg"
-   }
+   },
+   "cadre": "trapeze"
   },
   {
    "id": "super-mighty",
@@ -2575,7 +2659,8 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Super_Mighty,_VELO_2025,_Berlin_%2801047000%29.jpg"
-   }
+   },
+   "cadre": "haut"
   },
   {
    "id": "victoria-avyon-6",
@@ -2620,7 +2705,8 @@
    "cadreBasPrix": {
     "fr": "version Wave, même prix",
     "en": "Wave version, same price"
-   }
+   },
+   "cadre": "haut"
   },
   {
    "id": "brekr-f250",
@@ -2668,7 +2754,8 @@
    "carte": {
     "fr": "Aussi appelé Model F. Selle pour deux, pneus de 4 pouces.",
     "en": "Also called Model F. Two-person saddle, 4-inch tyres."
-   }
+   },
+   "cadre": "trapeze"
   },
   {
    "id": "kobra-v1-2",
@@ -2716,57 +2803,8 @@
    "carte": {
     "fr": "Selle pour deux, pneus de 4 pouces.",
     "en": "Two-person saddle, 4-inch tyres."
-   }
-  },
-  {
-   "id": "scott-sub",
-   "n": 54,
-   "chemin": null,
-   "marque": "Scott",
-   "marqueId": "scott",
-   "modele": "Sub 10 Belt",
-   "millesime": null,
-   "categories": [
-    "ville",
-    "trekking"
-   ],
-   "cadreBas": true,
-   "prix": 4999,
-   "prixMax": null,
-   "moteur": {
-    "nom": "Bosch Performance Line CX",
-    "position": "pedalier",
-    "coupleNm": null
    },
-   "wh": 800,
-   "whMax": null,
-   "autonomie": null,
-   "poidsKg": null,
-   "vitesseKmh": 25,
-   "puissanceW": 250,
-   "url": "https://www.scott-sports.com/fr/fr/product/scott-sub-10-belt-bike",
-   "lu": "2026-12-13",
-   "photo": {
-    "fichier": "/photos/scott-sub.webp",
-    "largeur": 1000,
-    "hauteur": 750,
-    "alt": {
-     "fr": "Scott Sub eRIDE noir à courroie, cadre droit, sur un stand",
-     "en": "Black belt-drive Scott Sub eRIDE with a straight frame on a stand"
-    },
-    "auteur": "Matti Blume",
-    "licence": "CC BY-SA 4.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
-    "source": "https://commons.wikimedia.org/wiki/File:Scott,_Cycling_World_Europe_2025,_Meerbusch_%28P1045288%29.jpg"
-   },
-   "carte": {
-    "fr": "Photo : version 20 Belt, de la même gamme Sub eRIDE.",
-    "en": "Photo: 20 Belt version, from the same Sub eRIDE range."
-   },
-   "cadreBasPrix": {
-    "fr": "version Wave, même prix",
-    "en": "Wave version, same price"
-   }
+   "cadre": "haut"
   }
  ]
 }

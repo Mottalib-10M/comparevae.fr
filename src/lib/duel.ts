@@ -17,6 +17,11 @@ const NPF = (l: L) => T(l, 'non publiée', 'not published');
 export const TYPES: Record<string, [string, string]> = { ville: ['Ville', 'City'], trekking: ['Polyvalent', 'All-rounder'], vtt: ['VTT', 'Mountain'], cargo: ['Cargo', 'Cargo'], pliant: ['Pliant', 'Folding'], fatbike: ['Fatbike', 'Fat bike'], speed: ['45 km/h', '45 km/h'], route: ['Route, gravel', 'Road, gravel'] };
 export const type = (v: Velo, l: L) => TYPES[v.categories[0]][l === 'en' ? 1 : 0];
 
+/** Cadre en clair : forme sur la photo, hauteur à enjamber si elle est connue, version à cadre bas s'il y en a une. */
+export const cadre = (v: Velo, l: L) => ({ bas: T(l, 'Cadre bas', 'Step-through frame'), trapeze: T(l, 'Cadre trapèze', 'Trapeze frame'), haut: T(l, 'Cadre haut', 'High frame'), pliant: T(l, 'Cadre pliant', 'Folding frame') })[v.cadre]
+  + (v.enjambement ? T(l, `, ${num(v.enjambement, l, v.enjambement % 1 ? 1 : 0)} cm à enjamber`, `, ${num(v.enjambement, l, v.enjambement % 1 ? 1 : 0)} cm step-over`) : '') + (v.cadreBas && v.cadre !== 'bas' ? T(l, ' ; existe en cadre bas', '; also step-through') : '');
+/** Enfants transportés par un cargo, ou l'aveu que la marque ne donne pas de nombre ; null pour les autres vélos. */
+export const enfants = (v: Velo, l: L) => (!v.categories.includes('cargo') ? null : v.enfants ? T(l, `Jusqu’à ${v.enfants.n} enfants ${v.enfants.fr}`, `Up to ${v.enfants.n} children ${v.enfants.en}`) : T(l, 'Nombre d’enfants non précisé par la marque', 'Number of children not stated by the brand'));
 /** Fiche complète d'un vélo, ligne par ligne : fiche, panneau du catalogue et tableau des duels lisent la même liste. */
 export function lignes(v: Velo, l: L): Array<[string, string]> {
   const est = autoVelo(v), eco = autoVelo(v, 1), fort = autoVelo(v, 3);
@@ -30,7 +35,8 @@ export function lignes(v: Velo, l: L): Array<[string, string]> {
     [T(l, 'Poids', 'Weight'), kg(v, l) ?? NP(l)],
     [T(l, 'Moteur', 'Motor'), `${v.moteur.nom}, ${position(v, l)}`],
     [T(l, 'Couple du moteur', 'Motor torque'), v.moteur.coupleNm ? `${num(v.moteur.coupleNm, l)} Nm` : NP(l)],
-    [T(l, 'Cadre bas', 'Step-through frame'), v.prixBas ? T(l, `oui, à ${eur(v.prixBas, l)} ; non à ${eur(v.prix, l)}`, `yes, at ${eur(v.prixBas, l)}; not at ${eur(v.prix, l)}`) : v.cadreBas ? T(l, 'oui', 'yes') : T(l, 'non', 'no')],
+    ...(enfants(v, l) ? [[T(l, 'Enfants', 'Children'), v.enfants ? T(l, `jusqu’à ${v.enfants.n}, ${v.enfants.fr}`, `up to ${v.enfants.n}, ${v.enfants.en}`) : T(l, 'nombre non précisé par la marque', 'number not stated by the brand')] as [string, string]] : []),
+    [T(l, 'Cadre bas', 'Step-through frame'), v.prixBas ? T(l, `oui, à ${eur(v.prixBas, l)} ; non à ${eur(v.prix, l)}`, `yes, at ${eur(v.prixBas, l)}; not at ${eur(v.prix, l)}`) : v.cadreBas ? T(l, 'oui', 'yes') : v.cadre === 'trapeze' ? T(l, 'non, trapèze', 'no, trapeze') : T(l, 'non', 'no')],
     ...(v.cadreBas || v.enjambement ? [[T(l, 'Hauteur à enjamber', 'Step-over height'), v.enjambement ? `${num(v.enjambement, l, v.enjambement % 1 ? 1 : 0)} cm` : T(l, 'non relevée, à essayer en magasin', 'not recorded, try it in a shop')] as [string, string]] : []),
     ...(v.categories.includes('pliant') ? [[T(l, 'Bagage gratuit en TGV INOUI', 'Free luggage on TGV INOUI'), trainPlie(v, l)] as [string, string]] : []),
     ...(v.categories.includes('pliant') ? [[T(l, 'Dimensions plié', 'Folded size'), v.plie ? v.plie[l] : NPF(l)] as [string, string]] : []),

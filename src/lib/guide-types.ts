@@ -66,6 +66,10 @@ export interface PageDef {
   velos?: string[];
   /** Réponse courte montrée sous les cartes, hors du texte replié. */
   visible?: (h: Helpers) => string;
+  /** Bouton « cadre bas » vers le catalogue filtré. */
+  basDirect?: boolean;
+  /** Page de marque : texte et vélos montrés avant ceux de la page. */
+  avant?: { texte: (h: Helpers) => string; velos: string[]; /** Titre posé ensuite, au-dessus des vélos de la page. */ suite: string };
   /** Duel : noms courts des deux vélos, pour les cartes et les liens. */
   noms?: [string, string];
   /** Duel écrit : pour qui est chaque vélo, une phrase écrite à la main par vélo. */

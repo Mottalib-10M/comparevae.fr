@@ -1,5 +1,5 @@
 /** Repères d'une catégorie, calculés sur les fiches (fichier ignoré par le registre : préfixe « _ »). */
-import { VELOS, autonomie, avecWh, type Categorie, type Velo } from '../lib/engine';
+import { VELOS, autoVelo, avecWh, type Categorie, type Velo } from '../lib/engine';
 export const ids = (c: Categorie | ((v: Velo) => boolean)) => VELOS.filter(typeof c === 'string' ? (v) => v.categories.includes(c) : c).map((v) => v.id);
 export function stats(c: Categorie | ((v: Velo) => boolean)) {
   const vs = VELOS.filter(typeof c === 'string' ? (v) => v.categories.includes(c) : c);
@@ -11,9 +11,9 @@ export function stats(c: Categorie | ((v: Velo) => boolean)) {
     whMin: Math.min(...wh), whMax: Math.max(...wh),
     kgMin: kg.length ? Math.min(...kg) : null, kgMax: kg.length ? Math.max(...kg) : null,
     moinsCher: tri[0], plusCher: tri[tri.length - 1],
-    plusAutonome: avecWh(vs).sort((a, b) => b.wh - a.wh)[0],
-    autoMax: wh.length ? autonomie(Math.max(...wh), 2) : 0,
-    autoMin: wh.length ? autonomie(Math.min(...wh), 2) : 0,
+    plusAutonome: avecWh(vs).sort((a, b) => autoVelo(b)! - autoVelo(a)!)[0],
+    autoMax: wh.length ? Math.max(...avecWh(vs).map((v) => autoVelo(v)!)) : 0,
+    autoMin: wh.length ? Math.min(...avecWh(vs).map((v) => autoVelo(v)!)) : 0,
     pedalier: vs.filter((v) => v.moteur.position === 'pedalier').length,
   };
 }
