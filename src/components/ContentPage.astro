@@ -54,6 +54,7 @@ const voisins = fiche ? proches(fiche, VELOS) : duel ? proches(duel[0], VELOS.fi
   {page.lienOutil && <p slot="outil" class="mt-3"><a data-lien-outil class="bouton bouton-clair" href={`${route(page.lienOutil.id, lang)}?${page.lienOutil.q}`}>{page.lienOutil[lang]}</a></p>}
   <article>
     {fiche && <FicheVelo id={fiche.id} lang={lang} />}
+    {page.id === 'tous-les-velos' && <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-4" />}
     {grille && <GrilleVelos ids={grille} lang={lang} complet={page.id === 'tous-les-velos'} />}
     {outil && <div id="outil" data-outil class="cadre-outil scroll-mt-24"><FaireDuel client:load lang={lang} depart={DUELS[0]?.velos ?? [VELOS[0].id, VELOS[1].id]} ecrits={ecrits()} /></div>}
     {duel && <div data-outil>
@@ -61,7 +62,7 @@ const voisins = fiche ? proches(fiche, VELOS) : duel ? proches(duel[0], VELOS.fi
       <div class="mt-4"><Points a={duel[0]} b={duel[1]} l={lang} /></div>
       <p class="mt-4"><a data-lien-outil class="bouton" href={`${route('comparatif-velo-electrique', lang)}?a=${duel[0].id}&b=${duel[1].id}`}>Changer un des deux vélos</a></p>
     </div>}
-    <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-6" />
+    {page.id !== 'tous-les-velos' && <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={2} class="mb-3 mt-6" />}
     <p class="mb-8 text-sm text-navy-700">{T('Site édité par', 'Site published by')} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a>{T(', comparateur indépendant : ne vend aucun vélo, aucune commission.', ', independent comparison: sells no bike, takes no commission.')} · <a href={route('editorial', lang)} class="underline hover:text-navy-900">{ui.editorialPolicy}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method', lang)}</a></p>
     {duel && <>
       <section aria-labelledby="t-tableau"><h2 id="t-tableau" class="titre-section text-xl font-bold text-navy-900">{page.noms!.join(' et ')} : le tableau complet</h2><div class="mt-3"><Tableau a={duel[0]} b={duel[1]} l={lang} /></div></section>

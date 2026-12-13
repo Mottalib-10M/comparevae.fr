@@ -1,4 +1,4 @@
-import { AIDES, aideN, montantAide, montantAideBas, R, P, type TypeVelo } from '../engine';
+import { AIDES, AIDES_FICHES, MES_AIDES, aideN, montantAide, montantAideBas, R, P, type TypeVelo } from '../engine';
 const PLAFONDS = AIDES.map((a) => a.regles.vae?.plafond).filter((x): x is number => !!x);
 import { T, eur, EX, vers, dateL, type L } from './_kit';
 import type { MiniSpec, MiniOut } from '../mini-types';
@@ -14,23 +14,31 @@ export default (l: L): MiniSpec => ({
   ensuite: { texte: T(l, 'Déposez la demande sur le site de la collectivité, facture au nom du demandeur, dans le délai qu’elle fixe.', 'Apply on the local authority’s site, with the invoice in the applicant’s name, within the deadline it sets.') },
   memeEnsuite: 'Toutes les aides se demandent auprès de la collectivité, facture à l’appui : l’étape suivante ne change pas.',
   inputs: [
-    { id: 'aide', label: T(l, 'Où habitez-vous ?', 'Where do you live?'), def: 0, choisir: T(l, 'Choisir votre ville ou région', 'Choose your city or region'), options: [...AIDES.map((a) => ({ value: String(a.n), label: `${VILLE[a.id] ?? a.nom[l]} (${a.nom[l]})` })).sort((x, y) => x.label.localeCompare(y.label, 'fr')), { value: String(HORS), label: T(l, 'Ma ville n’est pas dans la liste', 'My town is not on the list') }], remember: 'cvae-aide' },
-    { id: 'type', label: T(l, 'Type de vélo', 'Type of bike'), def: 1, showIf: (v) => v.aide !== HORS, options: TYPES.map((t, i) => ({ value: String(i + 1), label: T(l, t[1], t[2]) })) },
-    { id: 'prix', label: T(l, 'Prix payé, TTC', 'Price paid, incl. VAT'), def: EX.prix, max: 20000, unit: '€', remember: 'cvae-prix', showIf: (v) => v.aide !== HORS },
+    { id: 'aide', label: T(l, 'Où habitez-vous ?', 'Where do you live?'), def: 0, choisir: T(l, 'Choisir votre ville ou région', 'Choose your city or region'), options: [...[...AIDES.map((a) => ({ value: String(a.n), label: `${VILLE[a.id] ?? a.nom[l]} (${a.nom[l]})` })), ...AIDES_FICHES.map((a) => ({ value: String(a.n), label: `${a.ville} (${a.nom})` }))].sort((x, y) => x.label.localeCompare(y.label, 'fr')), { value: String(HORS), label: T(l, 'Ma ville n’est pas dans la liste', 'My town is not on the list') }], remember: 'cvae-aide' },
+    { id: 'type', label: T(l, 'Type de vélo', 'Type of bike'), def: 1, showIf: (v) => v.aide < HORS, options: TYPES.map((t, i) => ({ value: String(i + 1), label: T(l, t[1], t[2]) })) },
+    { id: 'prix', label: T(l, 'Prix payé, TTC', 'Price paid, incl. VAT'), def: EX.prix, max: 20000, unit: '€', remember: 'cvae-prix', showIf: (v) => v.aide < HORS },
     { id: 'tranche', label: T(l, 'Votre revenu fiscal par part (sur votre avis d’impôt)', 'Your reference tax income per share (on your tax notice)'), def: 1, options: [{ value: '1', label: T(l, 'Je ne sais pas', 'I don’t know') }, { value: '2', label: T(l, 'Tranche la plus aidée', 'Most-helped band') }, { value: '3', label: T(l, 'Tranche la moins aidée', 'Least-helped band') }, { value: '4', label: T(l, 'Au-dessus du plafond', 'Above the ceiling') }], showIf: (v) => !!aideN(v.aide)?.revenu, help: T(l, 'Revenu fiscal de référence ÷ nombre de parts (1 part si vous vivez seul) ; les seuils de votre collectivité s’affichent sous le montant.', 'Reference tax income ÷ number of shares (1 share if you live alone); your authority’s thresholds appear under the amount.') },
   ],
   run: (v): MiniOut => {
     if (v.aide === HORS) return {
-      head: [T(l, `Ailleurs en France, une aide locale va souvent de ${eur(Math.min(...PLAFONDS), l)} à ${eur(Math.max(...PLAFONDS), l)} au plus (les ${AIDES.length} aides que nous avons lues) ; pour savoir si votre ville en verse une, voici où demander`, `Elsewhere in France, a local grant is often worth ${eur(Math.min(...PLAFONDS), l)} to ${eur(Math.max(...PLAFONDS), l)} at most (the ${AIDES.length} schemes we read); to find out whether your town pays one, here is where to ask`), T(l, `${eur(Math.min(...PLAFONDS), l)} à ${eur(Math.max(...PLAFONDS), l)}`, `${eur(Math.min(...PLAFONDS), l)} to ${eur(Math.max(...PLAFONDS), l)}`)],
+      head: [T(l, 'Votre ville n’est pas dans notre liste : cela ne veut pas dire qu’elle n’aide pas', 'Your town is not on our list: that does not mean it pays nothing'), T(l, 'à vérifier', 'to be checked')],
+      reponse: T(l, 'À vérifier en deux minutes', 'Check it in two minutes'), ton: 'attention',
       rows: [
-        [T(l, '1. Votre mairie', '1. Your town hall'), T(l, 'certaines communes aident même quand la métropole ne le fait pas : demandez à l’accueil ou cherchez « vélo » sur le site de la mairie', 'some towns help even when the wider area does not: ask at reception or search “vélo” on the town hall’s site')],
-        [T(l, '2. Le regroupement de communes, puis la région', '2. Your group of towns, then your region'), T(l, 'la mairie vous dit de quel regroupement vous dépendez ; cherchez ensuite « vélo » sur son site et sur celui de la région, pages officielles seulement', 'the town hall tells you which group you belong to; then search “vélo” on its site and the region’s, official pages only')],
-        [T(l, '3. Votre employeur', '3. Your employer'), T(l, `forfait mobilités durables, jusqu’à ${eur(R.fmd.plafond_annuel, l)} par an, facultatif dans le privé : demandez aux ressources humaines`, `sustainable mobility allowance, up to ${eur(R.fmd.plafond_annuel, l)} a year, optional in the private sector: ask HR`)],
+        [T(l, '1. Mes aides, le site de France Travail', '1. Mes aides, the France Travail site'), T(l, 'tapez votre commune : le service public affiche les aides de la ville, de l’agglomération et de la région', 'type your town: this public service shows the town’s, wider area’s and region’s grants')],
+        [T(l, '2. Votre mairie', '2. Your town hall'), T(l, 'si rien ne s’affiche, demandez s’il existe une aide de la commune ou de l’agglomération', 'if nothing shows, ask whether the town or wider area has a grant')],
+        [T(l, '3. Votre employeur, si vous êtes salarié', '3. Your employer, if you have one'), T(l, `forfait mobilités durables, jusqu’à ${eur(R.fmd.plafond_annuel, l)} par an`, `sustainable mobility allowance, up to ${eur(R.fmd.plafond_annuel, l)} a year`)],
       ],
-      alert: T(l, `L’État ne verse plus rien depuis le ${dateL(R.bonus_etat_fin, l)}.`, `The national government has paid nothing since ${dateL(R.bonus_etat_fin, l)}.`),
-      ensuite: { texte: T(l, 'Appelez ou écrivez à votre mairie avant d’acheter : demandez s’il existe une aide au vélo électrique, de la commune ou de l’agglomération, et ses conditions.', 'Call or write to your town hall before buying: ask whether the town or wider area offers an e-bike grant, and on what terms.') },
-      note: T(l, 'Achetez seulement après avoir lu le règlement : la plupart des aides exigent une demande après l’achat, dans un délai fixé, avec une facture à votre nom chez un professionnel.', 'Buy only after reading the rules: most grants require an application after purchase, within a set deadline, with an invoice in your name from a professional seller.'),
+      ensuite: { texte: T(l, 'Vérifiez avant d’acheter : certaines aides doivent être demandées d’abord.', 'Check before you buy: some grants must be requested first.'), lien: [T(l, 'Chercher ma commune sur Mes aides →', 'Search my town on Mes aides →'), MES_AIDES] },
+      note: T(l, `Pour situer : les ${AIDES.length} aides que nous avons lues plafonnent entre ${eur(Math.min(...PLAFONDS), l)} et ${eur(Math.max(...PLAFONDS), l)}. L’État ne verse plus rien depuis le ${dateL(R.bonus_etat_fin, l)}.`, `For reference: the ${AIDES.length} grants we read are capped between ${eur(Math.min(...PLAFONDS), l)} and ${eur(Math.max(...PLAFONDS), l)}. The national government has paid nothing since ${dateL(R.bonus_etat_fin, l)}.`),
       sources: `${P.sources.sp_bonus.label[l]} ; ${P.sources.sp_fmd.label[l]}`,
+    };
+    const f = AIDES_FICHES.find((x) => x.n === v.aide);
+    if (f) return {
+      head: [T(l, `${f.nom} : montant annoncé par la fiche publique`, `${f.nom}: amount given by the public sheet`), T(l, `jusqu’à ${eur(f.max, l)}`, `up to ${eur(f.max, l)}`)],
+      rows: [[T(l, 'Règle', 'Rule'), f.montant[l]], [T(l, 'Condition', 'Condition'), f.condition[l]]],
+      alert: T(l, `Fiche mise à jour le ${dateL(f.maj, l)} : confirmez auprès de la collectivité avant d’acheter.`, `Sheet updated on ${dateL(f.maj, l)}: confirm with the local authority before buying.`),
+      ensuite: { texte: T(l, 'Ouvrez la fiche : elle donne le contact et les pièces à fournir.', 'Open the sheet: it gives the contact and the documents needed.'), lien: [T(l, 'La fiche Mes aides →', 'The Mes aides sheet →'), f.url] },
+      sources: T(l, 'Mes aides, service public de France Travail (lu le 13 décembre 2026)', 'Mes aides, a France Travail public service (read on 13 December 2026)'),
     };
     const a = aideN(v.aide);
     if (!a) return { head: [T(l, 'Aide', 'Grant'), T(l, 'collectivité à choisir', 'choose a local authority')], rows: [], vide: true };

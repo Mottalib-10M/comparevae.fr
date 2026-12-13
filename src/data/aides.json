@@ -581,5 +581,200 @@
     "en": "New e-bike bought from a professional based in Occitanie, apply within 6 months, no resale within 12 months; can be combined with Toulouse Metropolis’s grant."
    }
   }
+ ],
+ "_autres": "Territoires lus sur « Mes aides » (France Travail, service public) le 2026-12-13, pas sur le site de la collectivité : montant annoncé par la fiche, date de mise à jour de la fiche affichée, aucun calcul.",
+ "autres": [
+  {
+   "n": 101,
+   "ville": "Reims",
+   "nom": "Grand Reims",
+   "max": 500,
+   "montant": {
+    "fr": "300 € pour un VAE, 500 € pour un cargo électrique, 50 € de plus pour un étudiant",
+    "en": "€300 for an e-bike, €500 for an electric cargo bike, €50 more for a student"
+   },
+   "maj": "2026-02-10",
+   "condition": {
+    "fr": "Achat dans un commerce du Grand Reims. Les dossiers 2026 se sont clos le 31 octobre : attendez l’annonce de la campagne 2027.",
+    "en": "Buy from a shop in Grand Reims. Applications for 2026 closed on 31 October: wait for the 2027 scheme to be announced."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/communaute-urbaine-du-grand-reims/subvention-pour-l-achat-de-velo-grand-reims"
+  },
+  {
+   "n": 102,
+   "ville": "Blois",
+   "nom": "Agglopolys",
+   "max": 200,
+   "montant": {
+    "fr": "25 % du prix, 200 € au plus",
+    "en": "25% of the price, €200 at most"
+   },
+   "maj": "2026-06-01",
+   "condition": {
+    "fr": "Vélo fabriqué ou assemblé en France, 2 000 € au plus. Attendez l’accord d’Agglopolys avant d’acheter.",
+    "en": "Bike made or assembled in France, €2,000 at most. Wait for Agglopolys’ approval before buying."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/agglopolys/aide-a-l-achat-d-un-velo-electrique-communaute-d-agglomeration-de-blois"
+  },
+  {
+   "n": 103,
+   "ville": "Rochefort",
+   "nom": "Rochefort Océan",
+   "max": 325,
+   "montant": {
+    "fr": "40 % du prix : 225 € au plus pour un VAE, 325 € pour un cargo électrique",
+    "en": "40% of the price: €225 at most for an e-bike, €325 for an electric cargo bike"
+   },
+   "maj": "2026-05-21",
+   "condition": {
+    "fr": "Revenu fiscal de référence de 15 400 € par part au plus. Neuf ou occasion.",
+    "en": "Reference tax income of €15,400 per share at most. New or used."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/communaute-d-agglomeration-rochefort-ocean/aide-a-l-acquisition-de-velo-tricycle-et-kit-d-electrification-communaute-d-agglo-rochefort-ocean"
+  },
+  {
+   "n": 104,
+   "ville": "Lorient",
+   "nom": "Lorient Agglomération",
+   "max": 300,
+   "montant": {
+    "fr": "30 % du prix : 230 € au plus pour un VAE, 300 € pour un cargo",
+    "en": "30% of the price: €230 at most for an e-bike, €300 for a cargo bike"
+   },
+   "maj": "2026-04-22",
+   "condition": {
+    "fr": "Il faut avoir loué un VAE du service local trois mois. La fiche parle d’achats jusqu’au 31 décembre 2025 : demandez si l’aide est reconduite.",
+    "en": "You must have rented an e-bike from the local service for three months. The sheet mentions purchases up to 31 December 2025: ask whether the grant was renewed."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/lorient-agglomeration/prime-pour-encourager-l-acquisition-d-un-velo-lorient-agglomeration"
+  },
+  {
+   "n": 105,
+   "ville": "Corse",
+   "nom": "Collectivité de Corse",
+   "max": 500,
+   "montant": {
+    "fr": "25 % du prix, 500 € au plus",
+    "en": "25% of the price, €500 at most"
+   },
+   "maj": "2025-08-05",
+   "condition": {
+    "fr": "Premier VAE, acheté dans un magasin partenaire. VTT et achats en ligne exclus.",
+    "en": "First e-bike, bought in a partner shop. Mountain bikes and online purchases excluded."
+   },
+   "url": "https://mes-aides.francetravail.fr/region-corse/aide-a-l-achat-de-velo-a-assistance-electrique-corse"
+  },
+  {
+   "n": 106,
+   "ville": "Quimper",
+   "nom": "Quimper Bretagne Occidentale",
+   "max": 500,
+   "montant": {
+    "fr": "20 à 50 % du prix, de 200 à 500 € au plus selon le revenu",
+    "en": "20 to 50% of the price, capped at €200 to €500 depending on income"
+   },
+   "maj": "2025-07-28",
+   "condition": {
+    "fr": "Vélo neuf, revenu fiscal de référence de 26 350 € par part au plus.",
+    "en": "New bike, reference tax income of €26,350 per share at most."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/agglomeration-quimper-bretagne-occidentale/prime-a-l-achat-d-un-velo-a-assistance-electrique-quimper-bretagne-occidentale"
+  },
+  {
+   "n": 107,
+   "ville": "Caen",
+   "nom": "Ville de Caen",
+   "max": 400,
+   "montant": {
+    "fr": "300 € pour un VAE neuf, 400 € pour un cargo",
+    "en": "€300 for a new e-bike, €400 for a cargo bike"
+   },
+   "maj": "2025-01-20",
+   "condition": {
+    "fr": "Revenu fiscal de référence de 15 400 € par part au plus.",
+    "en": "Reference tax income of €15,400 per share at most."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/mairie-de-caen/aides-a-l-achat-d-un-velo-caen-"
+  },
+  {
+   "n": 108,
+   "ville": "Épinal",
+   "nom": "Agglomération d’Épinal",
+   "max": 300,
+   "montant": {
+    "fr": "20 % du prix : 200 € au plus pour un VAE, 300 € pour un cargo",
+    "en": "20% of the price: €200 at most for an e-bike, €300 for a cargo bike"
+   },
+   "maj": "2025-07-29",
+   "condition": {
+    "fr": "Avoir 18 ans et habiter l’agglomération.",
+    "en": "Be 18 or over and live in the area."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/agglomeration-epinal/aide-a-l-achat-d-un-velo-electrique-agglomeration-epinal"
+  },
+  {
+   "n": 109,
+   "ville": "Sète",
+   "nom": "Sète Agglopôle",
+   "max": 200,
+   "montant": {
+    "fr": "25 % du prix, 200 € au plus",
+    "en": "25% of the price, €200 at most"
+   },
+   "maj": "2025-08-07",
+   "condition": {
+    "fr": "Vélo de moins de 2 999 €, acheté chez un commerçant depuis moins de six mois ; condition de revenu.",
+    "en": "Bike under €2,999, bought from a shop within the last six months; income condition."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport-et-mobilite/acheter-ou-louer-un-velo/sete-agglopole/aide-a-l-achat-d-un-velo-electrique-sete-agglopole"
+  },
+  {
+   "n": 110,
+   "ville": "Brive",
+   "nom": "Agglo de Brive",
+   "max": 200,
+   "montant": {
+    "fr": "30 % du prix, 200 € au plus",
+    "en": "30% of the price, €200 at most"
+   },
+   "maj": "2025-07-30",
+   "condition": {
+    "fr": "Demandez le chèque avant d’acheter. VTT exclus.",
+    "en": "Request the voucher before buying. Mountain bikes excluded."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport-et-mobilite/acheter-ou-louer-un-velo/agglomeration-de-brive/aide-a-l-achat-de-velo-electrique-agglo-de-brive"
+  },
+  {
+   "n": 111,
+   "ville": "La Roche-sur-Yon",
+   "nom": "La Roche-sur-Yon Agglomération",
+   "max": 200,
+   "montant": {
+    "fr": "100 € ; 200 € si votre employeur a signé le plan de déplacement",
+    "en": "€100; €200 if your employer has joined the travel plan"
+   },
+   "maj": "2025-07-29",
+   "condition": {
+    "fr": "VAE neuf de 1 500 € au plus, acheté chez un vélociste partenaire.",
+    "en": "New e-bike of €1,500 at most, bought from a partner shop."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/mairie-de-la-roche-sur-yon/aide-communale-a-l-acquisition-d-un-velo-a-assistance-electrique-la-roche-sur-yon"
+  },
+  {
+   "n": 112,
+   "ville": "Saumur",
+   "nom": "Saumur Val de Loire",
+   "max": 100,
+   "montant": {
+    "fr": "10 % du prix, 100 € au plus",
+    "en": "10% of the price, €100 at most"
+   },
+   "maj": "2025-02-03",
+   "condition": {
+    "fr": "Revenu fiscal de référence de 15 400 € par part au plus ; dossier dans les deux mois.",
+    "en": "Reference tax income of €15,400 per share at most; apply within two months."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/agglomeration-de-saumur-val-de-loire/aide-a-l-achat-d-un-velo-a-assistance-electrique-agglomeration-saumur-val-de-loire"
+  }
  ]
 }

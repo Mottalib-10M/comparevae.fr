@@ -18,7 +18,7 @@ const marques = [...new Set(vs.map((v) => v.marqueId))].sort((a, b) => MARQUES[a
 const bas = vs.some((v) => v.cadreBas) && vs.some((v) => !v.cadreBas);
 const filtre = vs.length > 4;
 ---
-<div data-grille>
+<div data-grille data-outil={filtre || undefined}>
   {filtre && (
     <form class="filtres" aria-label={T('Filtrer et trier les vélos', 'Filter and sort the bikes')}>
       {complet && <label class="large">{T('Chercher un modèle', 'Search a model')}<input type="search" data-f="q" placeholder={T('Moustache, cargo, S6…', 'Moustache, cargo, S6…')} autocomplete="off" /></label>}

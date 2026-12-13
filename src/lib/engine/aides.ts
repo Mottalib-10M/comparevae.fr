@@ -17,6 +17,11 @@ export interface Aide {
 export const AIDES = (DATA.aides as unknown as Aide[]).slice().sort((a, b) => a.n - b.n);
 export const aideN = (n: number) => AIDES.find((a) => a.n === n);
 export const aide = (id: string) => { const a = AIDES.find((x) => x.id === id); if (!a) throw new Error(`Aide inconnue : ${id}`); return a; };
+/** Autres territoires : fiche du service public « Mes aides » (France Travail), montrée telle quelle avec sa date, sans calcul. */
+export interface AideFiche { n: number; ville: string; nom: string; max: number; montant: { fr: string; en: string }; maj: string; condition: { fr: string; en: string }; url: string }
+export const AIDES_FICHES = DATA.autres as AideFiche[];
+/** Recherche par commune du même service public, pour une ville absente des deux listes. */
+export const MES_AIDES = 'https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule';
 export const TVA = DATA.tva as number;
 /** Montant d'une aide pour un vélo payé `prixTTC` : pourcentage de la base (HT ou TTC) dans la limite du plafond. */
 export function montantAide(a: Aide, type: TypeVelo, prixTTC: number): number | null {
