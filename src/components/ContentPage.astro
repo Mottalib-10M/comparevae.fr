@@ -52,7 +52,7 @@ const voisins = fiche ? proches(fiche, VELOS) : duel ? proches(duel[0], VELOS.fi
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={fiche || duel ? [{ label: label(fiche ? 'tous-les-velos' : 'comparatif-velo-electrique', lang), href: route(fiche ? 'tous-les-velos' : 'comparatif-velo-electrique', lang) }, { label: x.nav }] : [{ label: x.nav }]} hero={{ h1: x.h1, intro: (typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '') }}>
   {page.mini && <div slot="outil" id="outil" data-outil class="carte-outil scroll-mt-24"><MiniSim client:load kind={page.mini} lang={lang} idPrefix="outil" href={miniHref} defaults={page.outil} locked={page.verrou} /></div>}
-  {page.lienOutil && <p slot="outil" class="mt-3"><a data-lien-outil class="bouton bouton-clair" href={`${route(page.lienOutil.id, lang)}?${page.lienOutil.q}`}>{page.lienOutil[lang]}</a>{page.basDirect && <a data-lien-outil class="bouton bouton-clair ml-2" href={`${route('tous-les-velos', lang)}?bas=1`}>{T('Cadre bas, facile à enjamber', 'Step-through, easy to mount')}</a>}</p>}
+  {page.lienOutil && <p slot="outil" class="mt-3 flex flex-wrap gap-2"><a data-lien-outil class="bouton bouton-clair" href={`${route(page.lienOutil.id, lang)}?${page.lienOutil.q}`}>{page.lienOutil[lang]}</a>{page.basDirect && <a data-lien-outil class="bouton bouton-clair" href={`${route('tous-les-velos', lang)}?bas=1`}>{T('Cadre bas, facile à enjamber', 'Step-through, easy to mount')}</a>}</p>}
   <article>
     {fiche && <FicheVelo id={fiche.id} lang={lang} />}
     {page.id === 'tous-les-velos' && <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-4" />}

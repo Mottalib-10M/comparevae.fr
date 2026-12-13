@@ -42,7 +42,8 @@ export default (l: L): MiniSpec => ({
       };
     }
     const budget = [1500, 2000, 2500, 3000, 4000, 5000, 6000].find((g) => g >= v.prix); // mêmes pas que le filtre du catalogue (GrilleVelos)
-    const velos: [string, string] = [budget ? T(l, `Voir les vélos à ${eur(budget, l)} ou moins →`, `See bikes at ${eur(budget, l)} or less →`) : T(l, 'Voir tous les vélos →', 'See all bikes →'), `${CATALOGUE[l]}${budget ? `?budget=${budget}` : ''}`];
+    const genre = v.type === 2 ? [T(l, 'vélos cargo', 'cargo bikes'), '&type=cargo'] : v.type === 3 ? [T(l, 'vélos pliants', 'folding bikes'), '&type=pliant'] : [T(l, 'vélos', 'bikes'), ''];
+    const velos: [string, string] = [budget ? T(l, `Voir les ${genre[0]} à ${eur(budget, l)} ou moins →`, `See ${genre[0]} at ${eur(budget, l)} or less →`) : T(l, 'Voir tous les vélos →', 'See all bikes →'), `${CATALOGUE[l]}${budget ? `?budget=${budget}${genre[1]}` : ''}`];
     const fin = AIDES_ARRETEES.find((x) => x.n === v.aide);
     if (fin) return {
       head: [fin.nom, T(l, 'plus d’aide à l’achat', 'no purchase grant any more')], go: velos, reponse: T(l, `${fin.ville} : aide arrêtée`, `${fin.ville}: grant ended`), ton: 'defavorable',
@@ -75,10 +76,10 @@ export default (l: L): MiniSpec => ({
       head: [sous, de(bas, haut)],
       ...(haut === 0 ? { reponse: T(l, 'Pas d’aide à ce revenu', 'No grant at this income'), ton: 'defavorable' as const } : {}),
       rows: [[T(l, 'Prix restant à payer', 'Price left to pay'), de(Math.max(0, v.prix - haut), Math.max(0, v.prix - bas))], [T(l, 'Demande : avant ou après l’achat ?', 'Apply before or after buying?'), a.demande ? a.demande[l] : T(l, 'La page que nous avons lue ne le précise pas : posez la question avant d’acheter.', 'The page we read does not say: ask before buying.')], [T(l, 'À savoir', 'Good to know'), conditions]],
-      alert: selon && revenu && haut > 0 ? T(l, `Votre revenu ouvre cette aide. Faites confirmer le montant par ${a.nom.fr} avant d’acheter : le budget est limité.`, `Your income qualifies for this grant. Have ${a.nom.en} confirm the amount before buying: the budget is limited.`) : selon ? a.revenu![l] : undefined,
+      alert: selon && revenu && haut > 0 ? T(l, `Votre revenu ouvre cette aide. Faites confirmer le montant par la collectivité avant d’acheter : le budget est limité.`, `Your income qualifies for this grant. Have the local authority confirm the amount before buying: the budget is limited.`) : selon ? a.revenu![l] : undefined,
       go: velos,
       details: [[T(l, 'Règle', 'Rule'), r.base === 'forfait' ? T(l, `forfait, ${eur(r.plafond, l)} au plus, jamais plus que le prix du vélo`, `flat amount, up to ${eur(r.plafond, l)}, never more than the bike’s price`) : T(l, `${r.pct} % du prix ${r.base === 'HT' ? 'hors taxes' : 'payé'}, ${eur(r.plafond, l)} au plus`, `${r.pct}% of the price ${r.base === 'HT' ? 'before VAT' : 'paid'}, up to ${eur(r.plafond, l)}`)], [T(l, 'Aide de l’État', 'National grant'), T(l, `supprimée le ${dateL(R.bonus_etat_fin, l)}`, `ended on ${dateL(R.bonus_etat_fin, l)}`)]],
-      ensuite: { texte: a.demande?.quand === 'avant' ? T(l, `Déposez la demande auprès de ${a.nom.fr} et attendez sa réponse avant d’acheter.`, `Apply to ${a.nom.en} and wait for its answer before buying.`) : T(l, `Vérifiez qu’il reste du budget auprès de ${a.nom.fr}, puis achetez avec une facture à votre nom.`, `Check with ${a.nom.en} that funds remain, then buy with an invoice in your name.`), lien: [T(l, 'La page officielle de l’aide →', 'The grant’s official page →'), P.sources[a.source].url] },
+      ensuite: { texte: a.demande?.quand === 'avant' ? T(l, 'Déposez d’abord la demande, et attendez la réponse de la collectivité avant d’acheter.', 'Apply first, and wait for the local authority’s answer before buying.') : T(l, 'Demandez à la collectivité s’il reste du budget, puis achetez avec une facture à votre nom.', 'Ask the local authority whether funds remain, then buy with an invoice in your name.'), lien: [T(l, 'La page officielle de l’aide →', 'The grant’s official page →'), P.sources[a.source].url] },
       note: T(l, `Salarié ? Votre employeur peut aussi verser jusqu’à ${eur(R.fmd.plafond_annuel, l)} par an de forfait mobilités durables : demandez-le aux ressources humaines.`, `Employed? Your employer may also pay up to ${eur(R.fmd.plafond_annuel, l)} a year as a sustainable mobility allowance: ask HR.`),
       sources: src,
     };

@@ -29,12 +29,12 @@ const filtre = vs.length > 4;
         <option value="poids" selected={tri === 'poids'}>{T('Poids', 'Weight')}</option>
       </select></label>
       {bas && <button type="button" class="bas-direct" data-bas-direct aria-pressed="false">{T('Cadre bas, facile à enjamber', 'Step-through, easy to mount')}</button>}
-      <button type="button" class="volet" aria-expanded="false">{T('Filtrer : prix, cadre bas, marque', 'Filter: price, frame, brand')}<span data-actifs></span></button>
+      <button type="button" class="volet" aria-expanded="false">{T('Filtrer : prix, autonomie, marque', 'Filter: price, range, brand')}<span data-actifs></span></button>
       {budgets.length > 0 && <label>{T('Budget', 'Budget')}<select data-f="budget" class="champ-liste"><option value="">{T('Tous', 'Any')}</option>{budgets.map((g) => <option value={g}>{formatMoney(g, 0, lang)} {T('max', 'max')}</option>)}</select></label>}
       {complet && <label>{T('Type', 'Type')}<select data-f="type" class="champ-liste"><option value="">{T('Tous', 'All')}</option>{types.map((t) => <option value={t}>{TYPES[t][fr ? 0 : 1]}</option>)}</select></label>}
       {marques.length > 2 && <label>{T('Marque', 'Brand')}<select data-f="marque" class="champ-liste"><option value="">{T('Toutes', 'All')}</option>{marques.map((m) => <option value={m}>{MARQUES[m].nom.split(' (')[0]}</option>)}</select></label>}
       {autos.length > 0 && <label>{T('Autonomie estimée', 'Estimated range')}<select data-f="auto" class="champ-liste"><option value="">{T('Peu importe', 'Any')}</option>{autos.map((g) => <option value={g}>{g} km {T('et plus', 'or more')}</option>)}</select></label>}
-      {bas && <label>{T('Cadre', 'Frame')}<select data-f="bas" class="champ-liste"><option value="">{T('Tous', 'All')}</option><option value="1">{T('Cadre bas', 'Step-through')}</option></select></label>}
+      {bas && <label hidden>{T('Cadre', 'Frame')}<select data-f="bas" class="champ-liste"><option value="">{T('Tous', 'All')}</option><option value="1">{T('Cadre bas', 'Step-through')}</option></select></label>}
     </form>
   )}
   <div data-resultat={filtre || undefined} aria-live="polite">
@@ -85,7 +85,7 @@ const filtre = vs.length > 4;
       });
       if (nombre) nombre.textContent = String(n);
       const mot = g.querySelector('[data-mot]'); if (mot) mot.textContent = mot.textContent!.replace(/s?$/, n > 1 ? 's' : '');
-      const actifs = ['budget', 'type', 'marque', 'auto', 'bas'].filter(val).length, badge = g.querySelector('[data-actifs]');
+      const actifs = ['budget', 'type', 'marque', 'auto'].filter(val).length, badge = g.querySelector('[data-actifs]');
       if (badge) badge.textContent = actifs ? ` (${actifs})` : '';
       f.querySelector('[data-bas-direct]')?.setAttribute('aria-pressed', String(bas));
       if (plus) plus.hidden = n <= limite;

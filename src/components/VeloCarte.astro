@@ -26,7 +26,7 @@ const data = { 'data-prix': prix, 'data-auto': est === null ? 0 : Math.round(est
   <span class="velo-prix">{formatMoney(prix, 0, lang)}{v.tarif && <small> {T('offre', 'offer')}</small>}</span>
   <span class="velo-chiffres"><span>{est === null ? T('autonomie non publiée', 'range not published') : `≈ ${formatNumber(est, 0, lang)} km`}</span><span>{kg(v, lang) ?? T('poids non publié', 'weight not published')}</span></span>
   <span class="velo-cadre">{cadre(v, lang)}</span>
-  {enfants(v, lang) && <span class="velo-cadre">{enfants(v, lang)}</span>}
+  {enfants(v, lang) && <span class:list={['velo-cadre', !v.enfants && 'inconnu']}>{enfants(v, lang)}</span>}
   {v.cadreBas && !v.photoCadreBas && <span class="velo-bas">{T(`Existe en cadre bas${v.cadreBasPrix ? ` : ${v.cadreBasPrix.fr}` : ''}. La photo montre l’autre version.`, `Comes in a step-through version${v.cadreBasPrix ? `: ${v.cadreBasPrix.en}` : ''}. The photo shows the other one.`)}</span>}
   {v.prixBas && <span class="velo-note velo-note-prix">{bas ? T('Prix du vélo en photo. En cadre haut : ', 'Price of the bike pictured. High frame: ') : T('En cadre bas : ', 'Step-through: ')}{formatMoney(bas ? v.prix : v.prixBas, 0, lang)}</span>}
   {net && <span class="velo-note" data-apres={`${prix}|${net.type}`}>{T('Exemple, après l’aide d’Île-de-France : ', 'Example, after the Île-de-France grant: ')}{formatMoney(net.prix, 0, lang)}</span>}
