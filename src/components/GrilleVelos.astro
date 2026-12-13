@@ -37,7 +37,7 @@ const filtre = vs.length > 4;
     </form>
   )}
   <div data-resultat={filtre || undefined} aria-live="polite">
-    {filtre && <p class="mt-4 text-sm font-semibold text-navy-900"><span data-nombre>{vs.length}</span> {T('vélos', 'bikes')}</p>}
+    {filtre && <p class="mt-4 text-sm font-semibold text-navy-900"><span data-nombre>{vs.length}</span> <span data-mot>{T('vélos', 'bikes')}</span></p>}
     <p data-vide hidden class="mt-3 text-navy-900">{T('Aucun vélo ne répond à tous ces choix. Montez le budget ou retirez un filtre.', 'No bike meets all these choices. Raise the budget or remove a filter.')}</p>
     <div class="velos mt-3" data-cartes>{vs.map((v, i) => <VeloCarte v={v} lang={lang} panneau={complet} eager={i < 4} titre="h2" />)}</div>
   </div>
@@ -83,6 +83,7 @@ const filtre = vs.length > 4;
         if (ok) n++; c.hidden = !ok || n > limite;
       });
       if (nombre) nombre.textContent = String(n);
+      const mot = g.querySelector('[data-mot]'); if (mot) mot.textContent = mot.textContent!.replace(/s?$/, n > 1 ? 's' : '');
       const actifs = ['budget', 'type', 'marque', 'auto', 'bas'].filter(val).length, badge = g.querySelector('[data-actifs]');
       if (badge) badge.textContent = actifs ? ` (${actifs})` : '';
       if (plus) plus.hidden = n <= limite;

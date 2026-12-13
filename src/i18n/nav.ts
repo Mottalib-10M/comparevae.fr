@@ -27,7 +27,7 @@ export const footerColumns = (lang: Locale): NavCategory[] => [
 ].filter((c) => c.links.length);
 export const popularLinks = (_lang: Locale): NavLink[] => [];
 /** Nom raccourci pour la liste du menu, assez étroite pour tenir à 1 024 px. */
-const court = (v: (typeof VELOS)[number]) => nomVelo(v).replace(/ (et|C:62|\(|SUV|biporteur).*$/, '');
+const court = (v: (typeof VELOS)[number]) => nomVelo(v).replace(/ (et|C:62|Family Hybrid|\(|SUV|biporteur).*$/, '');
 /** Choix « Votre vélo » du menu : chaque vélo du catalogue, sa page ou sa fenêtre. */
 export const navChoix = (lang: Locale) => ({ label: lang === 'fr' ? 'Votre vélo' : 'Your bike', choisir: lang === 'fr' ? 'Choisir un vélo' : 'Choose a bike',
   options: VELOS.map((v) => ({ href: lienVelo(v, lang), label: court(v) })).sort((a, b) => a.label.localeCompare(b.label, 'fr')) });
