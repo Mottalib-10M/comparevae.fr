@@ -6,7 +6,7 @@ const avecPliant = () => AIDES.filter((a) => a.regles.pliant);
 /** Plié dans le train : cotes publiées par la marque face à la limite de SNCF Connect. */
 const train = (h: Helpers, fr: boolean) => { const t = h.R.train_plie, l = fr ? 'fr' : 'en'; return `<h2>${fr ? 'Plié dans le train : lesquels passent en bagage' : 'Folded on the train: which ones count as luggage'}</h2>${h.table(fr ? ['Vélo', 'Plié', 'Bagage SNCF'] : ['Bike', 'Folded', 'SNCF luggage'], ids('pliant').map(velo).map((v) => [nom(v), v.plie ? v.plie[l] : fr ? 'non publié' : 'not published', v.plie ? (passeTrain(v.plie.fr) ? (fr ? 'oui' : 'yes') : fr ? 'trop grand' : 'too big') : '–']))}<p>${fr ? `D’après SNCF Connect, un vélo plié dans ${t.dims_cm.join(' × ')} cm au plus voyage comme un bagage, gratuit et sans réservation en TGV INOUI et Intercités ; il coûte ${t.ouigo_eur} € le trajet en OUIGO. En TER, chaque région fixe ses règles.` : `According to SNCF Connect, a bike folded within ${t.dims_cm.join(' × ')} cm travels as luggage, free and without booking on TGV INOUI and Intercités; it costs €${t.ouigo_eur} per trip on OUIGO. On TER trains, each region sets its own rules.`}</p>`; };
 export default defineGuide({
-  id: 'velo-electrique-pliant', group: 'usage', order: 2,
+  id: 'velo-electrique-pliant', group: 'usage', order: 2, lienOutil: { id: 'prime-velo-electrique', q: 'type=3', fr: 'Calculer l’aide pour un vélo pliant', en: 'Work out the grant for a folding bike' },
   velos: ids('pliant'),
   related: ['velo-electrique-ville', 'prime-velo-electrique', 'batterie-velo-electrique'],
   sources: ['idfm_aide', 'aide_lyon', 'aide_bordeaux', 'sp_immat', 'sncf_velo'],

@@ -1,7 +1,7 @@
 ---
 /** Fiche d'un vélo : grande photo et résumé côte à côte (prix, trois chiffres, points forts et faibles), puis la fiche
  *  technique, les versions et les résultats déjà calculés. Aucun simulateur : le duel à deux vélos a sa propre page. */
-import { velo, VELOS, luSur, R, autonomie, autoVelo, prixParWh, coutRecharge, type Velo, type VeloWh } from '../lib/engine';
+import { velo, VELOS, luSur, R, autonomie, autoVelo, avecWh, prixParWh, coutRecharge, type Velo, type VeloWh } from '../lib/engine';
 import { formatMoney, formatNumber, displayDate } from '../lib/format';
 import { fortsFaibles, kg, lignes, type as typeVelo } from '../lib/duel';
 import { route } from '../i18n/routes';
@@ -15,6 +15,7 @@ const est = autoVelo(v), nom = `${v.marque} ${v.modele}`;
 const ff = fortsFaibles(v, VELOS, lang);
 const usage = typeVelo(v, lang).toLowerCase();
 const recharges = (km: number) => Math.max(1, Math.floor(est! / (km * 2)));
+const rang = w === null ? 0 : 1 + avecWh(VELOS).filter((x) => prixParWh(x) < prixParWh(w)).length;
 const calculs: Array<[string, string]> = w === null ? [] : [
   [T('En mode éco, sur le plat', 'Eco mode, flat ground'), `≈ ${n(autonomie(w.wh, 1))} km`],
   [T('En mode fort, ou en côte', 'High mode, or uphill'), `≈ ${n(autonomie(w.wh, 3))} km`],
@@ -23,6 +24,7 @@ const calculs: Array<[string, string]> = w === null ? [] : [
   [T('Trajet de 12 km aller : une charge tient', '12 km each way: one charge lasts'), `${n(recharges(12))} ${T(recharges(12) > 1 ? 'jours' : 'jour', recharges(12) > 1 ? 'days' : 'day')}`],
   [T('Électricité d’une recharge complète', 'Electricity for a full charge'), eur(coutRecharge(w.wh), 2)],
   [T('Prix au wattheure de batterie', 'Price per watt-hour of battery'), eur(prixParWh(w), 2)],
+  [T('Son rang, du wattheure le moins cher au plus cher', 'Its rank, cheapest watt-hour first'), T(`${rang}${rang === 1 ? 'er' : 'e'} sur ${avecWh(VELOS).length}`, `no. ${rang} of ${avecWh(VELOS).length}`)],
 ];
 ---
 <section aria-label={T('En bref', 'At a glance')} data-outil class="fiche">
@@ -45,13 +47,13 @@ const calculs: Array<[string, string]> = w === null ? [] : [
 </section>
 <div class="mt-8 grid gap-8 md:grid-cols-2">
   <section aria-labelledby="t-fiche">
-    <h2 id="t-fiche" class="titre-section text-xl font-bold text-navy-900">{T('Fiche technique', 'Spec sheet')}</h2>
-    <dl class="lignes">{lignes(v, lang).map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
+    <h2 id="t-fiche" class="titre-section text-xl font-bold text-navy-900">{T(`${nom} : fiche technique`, `${nom} in France: spec sheet`)}</h2>
+    <table class="lignes" data-pas-de-fiches><tbody>{lignes(v, lang).map(([k, x]) => <tr><th scope="row">{k}</th><td>{x}</td></tr>)}</tbody></table>
     <p class="mt-2 text-sm text-navy-700">{T('Lu sur', 'Read on')} <a href={v.url} rel="nofollow noopener" target="_blank" class="underline">{luSur(v, lang)}</a> {T('le', 'on')} <time datetime={v.lu}>{displayDate(v.lu, LANG_TAGS[lang])}</time>{v.millesime ? T(`, millésime ${v.millesime}`, `, ${v.millesime} model year`) : ''}.</p>
   </section>
   <section aria-labelledby="t-calculs">
     <h2 id="t-calculs" class="titre-section text-xl font-bold text-navy-900">{T('À l’usage : déjà calculé', 'In use: already worked out')}</h2>
-    {calculs.length > 0 ? <dl class="lignes">{calculs.map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl> : <p class="mt-3 text-navy-800">{T(`${v.marque} ne publie pas la capacité de la batterie du ${v.modele} : nous n’estimons donc ni son autonomie ni le coût d’une recharge.`, `${v.marque} does not publish the battery capacity of the ${v.modele}, so we estimate neither its range nor the cost of a charge.`)}</p>}
+    {calculs.length > 0 ? <table class="lignes" data-pas-de-fiches><tbody>{calculs.map(([k, x]) => <tr><th scope="row">{k}</th><td>{x}</td></tr>)}</tbody></table> : <p class="mt-3 text-navy-800">{T(`${v.marque} ne publie pas la capacité de la batterie du ${v.modele} : nous n’estimons donc ni son autonomie ni le coût d’une recharge.`, `${v.marque} does not publish the battery capacity of the ${v.modele}, so we estimate neither its range nor the cost of a charge.`)}</p>}
     <p class="mt-2 text-sm text-navy-700">{T('Même règle pour tous les vélos, expliquée dans la ', 'One rule for every bike, explained in the ')}<a class="underline" href={route('method', lang)}>{T('méthode', 'method')}</a>{T(`. Électricité au Tarif Bleu : ${n(R.electricite.prix_kwh, 4)} € le kWh.`, `. Electricity at the Tarif Bleu: €${n(R.electricite.prix_kwh, 4)} per kWh.`)}</p>
   </section>
 </div>

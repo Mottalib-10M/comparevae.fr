@@ -5,5 +5,7 @@
   {"page": "/fr/velo-electrique-ou-voiture/", "chiffre": "Plafond 2027 du forfait mobilités durables et barème kilométrique 2027", "source": "Service-Public A14046 ; economie.gouv.fr, barème kilométrique", "relireLe": "2027-02-15"},
   {"page": "/fr/batterie-velo-electrique/", "chiffre": "Prix du kWh Tarif Bleu au 1er février 2027", "source": "EDF, grille Tarif Bleu ; délibération CRE", "relireLe": "2027-02-02"},
   {"page": "/fr/prime-velo-electrique/", "chiffre": "Douze territoires repris de « Mes aides » (France Travail) ; campagne 2027 du Grand Reims", "source": "mes-aides.francetravail.fr, fiches liées dans src/data/aides.json (autres)", "relireLe": "2027-02-01"},
-  {"page": "/fr/tous-les-velos/", "chiffre": "Prix publics des 54 vélos", "source": "velos.json (url, prixUrl, lu)", "relireLe": "2027-03-13"}
+  {"page": "/fr/tous-les-velos/", "chiffre": "Prix publics des 54 vélos", "source": "velos.json (url, prixUrl, lu)", "relireLe": "2027-03-13"},
+  {"page": "/fr/cube-ams-hybrid-one44/", "chiffre": "Prix et caractéristiques du millésime 2027 du Cube AMS Hybrid ONE44", "source": "cube.eu/fr-fr, page du modèle", "relireLe": "2027-03-13"},
+  {"page": "/en/cube-ams-hybrid-one44/", "chiffre": "Prix et caractéristiques du millésime 2027 du Cube AMS Hybrid ONE44", "source": "cube.eu/fr-fr, page du modèle", "relireLe": "2027-03-13"}
 ]

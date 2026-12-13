@@ -56,38 +56,38 @@ const guides = ['speed-bike', 'batterie-velo-electrique', 'assurance-velo-electr
       <datalist id="modeles">{VELOS.map((v) => <option value={`${v.marque} ${v.modele}`} />)}</datalist>
       <button type="submit">{T('Chercher', 'Search')}</button>
     </form>
-    <p class="puces">{budgets.map((b) => <a href={b.href}>{b.t}</a>)}{['velo-cargo-electrique', 'velo-electrique-pliant', 'vtt-electrique', 'velo-electrique-femme'].map((id) => <a href={route(id, lang)}>{label(id, lang)}</a>)}</p>
+    <p class="puces">{budgets.map((b) => <a data-lien-outil href={b.href}>{b.t}</a>)}{['velo-cargo-electrique', 'velo-electrique-pliant', 'vtt-electrique', 'velo-electrique-femme'].map((id) => <a href={route(id, lang)}>{label(id, lang)}</a>)}</p>
   </div>
   <section class="grid gap-3 sm:grid-cols-2" aria-label={T('Les deux calculs à faire avant d’acheter', 'Two sums to do before buying')}>
-    <a href={route('prime-velo-electrique', lang)} class="outil-fort"><strong>{T('Quelle aide dans ma ville ?', 'Which grant in my city?')}</strong><span>{T(`${AIDES.length} villes et régions lues une à une, votre montant calculé.`, `${AIDES.length} cities and regions read one by one, your amount worked out.`)}</span></a>
-    <a href={route('velo-electrique-ou-voiture', lang)} class="outil-fort"><strong>{T('Vélo ou voiture : combien j’économise ?', 'E-bike or car: how much do I save?')}</strong><span>{T('Votre trajet chiffré avec le barème kilométrique.', 'Your commute costed with the official mileage scale.')}</span></a>
+    <a href={route('prime-velo-electrique', lang)} class="outil-fort"><h2>{T('Quelle aide dans ma ville ?', 'Which grant in my city?')}</h2><span>{T(`${AIDES.length} villes et régions lues une à une, votre montant calculé.`, `${AIDES.length} cities and regions read one by one, your amount worked out.`)}</span></a>
+    <a href={route('velo-electrique-ou-voiture', lang)} class="outil-fort"><h2>{T('Vélo ou voiture : combien j’économise ?', 'E-bike or car: how much do I save?')}</h2><span>{T('Votre trajet chiffré avec le barème kilométrique.', 'Your commute costed with the official mileage scale.')}</span></a>
   </section>
   <section class="mt-10" aria-labelledby="t-top">
-    <h2 id="t-top" class="titre-section text-xl font-bold text-navy-900">{T('Les plus recherchés', 'Most searched')}</h2>
-    <div class="velos mt-4">{top.map((v, i) => <div class:list={['contents', i > 3 && 'plus-tard']}><VeloCarte v={v} lang={lang} eager={i < 2} /></div>)}</div>
+    <h2 id="t-top" class="titre-section text-xl font-bold text-navy-900">{T('Vélo électrique : les plus recherchés', 'E-bikes in France: most searched')}</h2>
+    <div class="velos mt-4">{top.map((v, i) => <article class:list={['contents', i > 3 && 'plus-tard']}><VeloCarte v={v} lang={lang} eager={i < 2} /></article>)}</div>
     <p class="mt-3 text-sm text-navy-700">{T('Ordre des recherches Google par marque en France, décembre 2025 à novembre 2026. ', 'Order of Google searches by brand in France, December 2025 to November 2026. ')}<a class="font-semibold text-accent-700 underline" href={tous}>{T(`Voir les ${VELOS.length} vélos`, `See all ${VELOS.length} bikes`)}</a></p>
-  </section>
-  <section class="mt-10" aria-labelledby="t-prix">
-    <h2 id="t-prix" class="titre-section text-xl font-bold text-navy-900">{T('Les moins chers', 'Cheapest')}</h2>
-    <div class="velos mt-4">{pasChers.map((v) => <VeloCarte v={v} lang={lang} />)}</div>
-    <p class="mt-3 text-sm"><a class="font-semibold text-accent-700 underline" href={route('velo-electrique-pas-cher', lang)}>{T('Tous les vélos à petit prix', 'All the lower-priced bikes')}</a></p>
   </section>
   <section class="mt-10" aria-labelledby="t-besoin">
     <h2 id="t-besoin" class="titre-section text-xl font-bold text-navy-900">{T('Selon le besoin', 'By need')}</h2>
-    <div class="tuiles mt-4">{tuiles.map((o) => <a href={o.href} class="tuile"><img src={o.v.photo.fichier.replace('/photos/', '/photos/petit/')} width="480" height={Math.round(480 * o.v.photo.hauteur / o.v.photo.largeur)} alt={o.v.photo.alt[lang]} loading="lazy" decoding="async" /><span>{o.t}<small>{o.s}</small></span></a>)}</div>
+    <ul class="tuiles mt-4">{tuiles.map((o) => <li><a href={o.href} class="tuile"><img src={o.v.photo.fichier.replace('/photos/', '/photos/petit/')} width="480" height={Math.round(480 * o.v.photo.hauteur / o.v.photo.largeur)} alt={o.v.photo.alt[lang]} loading="lazy" decoding="async" /><span>{o.t}<small>{o.s}</small></span></a></li>)}</ul>
+  </section>
+  <section class="mt-10" aria-labelledby="t-prix">
+    <h2 id="t-prix" class="titre-section text-xl font-bold text-navy-900">{T('Les moins chers', 'Cheapest')}</h2>
+    <div class="velos mt-4">{pasChers.map((v) => <article class="contents"><VeloCarte v={v} lang={lang} /></article>)}</div>
+    <p class="mt-3 text-sm"><a class="font-semibold text-accent-700 underline" href={route('velo-electrique-pas-cher', lang)}>{T('Tous les vélos à petit prix', 'All the lower-priced bikes')}</a></p>
   </section>
   {DUELS.length > 0 && <section class="mt-10" aria-labelledby="t-duels">
     <h2 id="t-duels" class="titre-section text-xl font-bold text-navy-900">{T('Duels : lequel des deux ?', 'Head to head: which of the two?')}</h2>
-    <div class="velos mt-4">{DUELS.slice(0, 8).map((d, i) => <div class:list={['contents', i > 3 && 'plus-tard']}><DuelCarte d={d} lang={lang} /></div>)}</div>
+    <div class="velos mt-4">{DUELS.slice(0, 8).map((d, i) => <article class:list={['contents', i > 3 && 'plus-tard']}><DuelCarte d={d} lang={lang} /></article>)}</div>
     <p class="mt-3"><a class="bouton" href={route('comparatif-velo-electrique', lang)}>{T('Faire mon propre duel', 'Make my own comparison')}</a></p>
   </section>}
   <section class="mt-10" aria-labelledby="t-marques">
     <h2 id="t-marques" class="titre-section text-xl font-bold text-navy-900">{T('Par marque', 'By brand')}</h2>
-    <p class="puces puces-claires mt-4">{marques.map((m) => { const vs = parMarque(m); return <a href={vs.length === 1 && vs[0].chemin?.[lang] ? vs[0].chemin[lang]! : `${tous}?marque=${m}`}>{MARQUES[m].nom}{vs.length > 1 ? ` (${vs.length})` : ''}</a>; })}</p>
+    <ul class="puces puces-claires mt-4">{marques.map((m) => { const vs = parMarque(m); return <li><a href={vs.length === 1 && vs[0].chemin?.[lang] ? vs[0].chemin[lang]! : `${tous}?marque=${m}`}>{MARQUES[m].nom}{vs.length > 1 ? ` (${vs.length})` : ''}</a></li>; })}</ul>
   </section>
   <section class="mt-10" aria-labelledby="t-guides">
     <h2 id="t-guides" class="titre-section text-xl font-bold text-navy-900">{T('Avant d’acheter', 'Before you buy')}</h2>
-    <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">{guides.map((id) => <a href={route(id, lang)} class="carte-lien block rounded-md border-l-4 border-bleu bg-accent-50 p-3"><span class="block font-semibold text-navy-900">{label(id, lang)}</span><span class="mt-1 hidden text-sm text-navy-800 sm:block">{PAGES.find((p) => p.id === id)![lang]!.card}</span></a>)}</div>
+    <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">{guides.map((id) => <a href={route(id, lang)} class="carte-lien block rounded-md border-l-4 border-bleu bg-accent-50 p-3"><h3 class="font-semibold text-navy-900">{label(id, lang)}</h3><span class="mt-1 hidden text-sm text-navy-800 sm:block">{PAGES.find((p) => p.id === id)![lang]!.card}</span></a>)}</div>
   </section>
   <section class="mt-10" aria-labelledby="t-regles">
     <h2 id="t-regles" class="titre-section text-xl font-bold text-navy-900">{T('Ce qui fait un VAE, en quatre chiffres', 'What makes a legal e-bike, in four figures')}</h2>

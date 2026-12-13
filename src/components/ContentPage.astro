@@ -68,7 +68,7 @@ const voisins = fiche ? proches(fiche, VELOS) : duel ? proches(duel[0], VELOS.fi
       <section aria-labelledby="t-tableau"><h2 id="t-tableau" class="titre-section text-xl font-bold text-navy-900">{page.noms!.join(' et ')} : le tableau complet</h2><div class="mt-3"><Tableau a={duel[0]} b={duel[1]} l={lang} /></div></section>
       <section class="mt-8" aria-labelledby="t-pour"><h2 id="t-pour" class="titre-section text-xl font-bold text-navy-900">Pour qui</h2><div class="mt-3"><PourQui a={duel[0]} b={duel[1]} l={lang} /></div></section>
     </>}
-    {(fiche || duel) && <div class="prose prose-slate mt-8 max-w-none"><Fragment set:html={x.body(H)} /></div>}
+    {duel && <div class="prose prose-slate mt-8 max-w-none"><Fragment set:html={x.body(H)} /></div>}
     {duels.length > 0 && <section class="mt-10" aria-labelledby="t-duels"><h2 id="t-duels" class="titre-section text-xl font-bold text-navy-900">{fiche ? T(`Le ${fiche.modele} en duel`, `The ${fiche.modele} head to head`) : duel ? 'Autres duels' : T('Les duels déjà faits', 'Comparisons ready to open')}</h2><div class="velos mt-4">{duels.map((d) => <DuelCarte d={d} lang={lang} />)}</div></section>}
     {voisins.length > 0 && <section class="mt-10" aria-labelledby="t-proches"><h2 id="t-proches" class="titre-section text-xl font-bold text-navy-900">{T('Vélos proches', 'Similar bikes')}</h2><div class="velos mt-4">{voisins.map((v) => <VeloCarte v={v} lang={lang} />)}</div></section>}
   </article>
