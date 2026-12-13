@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { AIDES, AIDES_FICHES, AIDES_ARRETEES, VILLES_CHERCHEES, aide, apresAideIdf, montantAide, montantAideBas, velo } from '../src/lib/engine';
+import { aideSelonRevenu, AIDES, AIDES_FICHES, AIDES_ARRETEES, VILLES_CHERCHEES, aide, apresAideIdf, montantAide, montantAideBas, velo } from '../src/lib/engine';
 import { getSpec } from '../src/lib/mini-specs';
 const m = (id: string, t: Parameters<typeof montantAide>[1], p: number) => montantAide(aide(id), t, p);
 it('montants calculés à la main', () => {
@@ -27,4 +27,14 @@ it('chaque territoire de la liste répond, sans numéro en double ; une aide clo
     for (const a of AIDES_ARRETEES) expect(s.run({ ...d, aide: a.n }).ton).toBe('defavorable');
     for (const a of AIDES_FICHES.filter((x) => x.etat === 'close')) expect(s.run({ ...d, aide: a.n }).ton).toBe('attention');
   }
+});
+it('aide selon le revenu : chaque tranche, sans plafond, exempté, inconnu', () => {
+  const s = (id: string, t: Parameters<typeof montantAide>[1], p: number, r: number) => aideSelonRevenu(aide(id), t, p, r);
+  expect([s('lyon', 'vae', 2000, 12231), s('lyon', 'vae', 2000, 12232), s('lyon', 'vae', 2000, 26201)]).toEqual([[400, 400], [100, 100], [0, 0]]);
+  expect([s('bordeaux', 'vae', 2000, 15000), s('bordeaux', 'cargo', 5000, 15000)]).toEqual([[200, 200], [250, 250]]);
+  expect([s('rouen', 'vae', 900, 50000), s('rouen', 'vae', 2000, 50000), s('rouen', 'vae', 2000, 0)]).toEqual([[270, 270], [300, 300], [300, 500]]);
+  expect(s('toulon', 'cargo', 5000, 40000)).toEqual([100, 100]);
+  expect([s('nantes', 'vae', 1000, 600), s('nantes', 'vae', 1000, 901), s('nantes', 'cargo', 5000, 600)]).toEqual([[250, 250], [0, 0], [300, 1500]]);
+  expect([s('strasbourg', 'vae', 2000, 20000), s('strasbourg', 'cargo', 5000, 90000)]).toEqual([[300, 500], [500, 500]]);
+  expect([s('paris', 'adapte', 6000, 90000), s('limoges', 'vae', 2000, 0), s('limoges', 'vae', 2000, 26740)]).toEqual([[1500, 1500], [0, 300], [300, 300]]);
 });

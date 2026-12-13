@@ -85,7 +85,15 @@
    "conditions": {
     "fr": "Être majeur et habiter Paris (résidence principale), vélo neuf acheté après le 15 octobre 2022, homologué EN 15194 pour un VAE, sans batterie au plomb. Pas d'aide pour un vélo d'occasion. Versement en 4 à 6 mois.",
     "en": "Be an adult living in Paris (main residence), new bike bought after 15 October 2022, EN 15194 approved for an e-bike, no lead battery. No grant for a used bike. Paid within 4 to 6 months."
-   }
+   },
+   "tranches": [
+    {
+     "max": 10000
+    }
+   ],
+   "exempts": [
+    "adapte"
+   ]
   },
   {
    "id": "lyon",
@@ -147,7 +155,42 @@
    "conditions": {
     "fr": "Dès 16 ans, résidence principale dans la Métropole, achat dans un commerce implanté sur le territoire (pas sur internet), VAE ou pliant de 3 200 € TTC au plus, achats de 2026 demandés avant le 31 janvier 2027 sur Toodego, une aide tous les 4 ans.",
     "en": "Aged 16 or over, main residence in the Metropolis, bought from a shop located there (not online), e-bike or folding bike at most €3,200 incl. VAT, 2026 purchases claimed on Toodego by 31 January 2027, one grant every 4 years."
-   }
+   },
+   "tranches": [
+    {
+     "max": 12231
+    },
+    {
+     "max": 26200,
+     "regles": {
+      "vae": {
+       "pct": 50,
+       "plafond": 100,
+       "base": "TTC"
+      },
+      "pliant": {
+       "pct": 50,
+       "plafond": 100,
+       "base": "TTC"
+      },
+      "occasion": {
+       "pct": 50,
+       "plafond": 100,
+       "base": "TTC"
+      },
+      "cargo": {
+       "pct": 50,
+       "plafond": 100,
+       "base": "TTC"
+      },
+      "adapte": {
+       "pct": 50,
+       "plafond": 400,
+       "base": "TTC"
+      }
+     }
+    }
+   ]
   },
   {
    "id": "bordeaux",
@@ -201,7 +244,72 @@
    "conditions": {
     "fr": "Vélo neuf ou d’occasion acheté chez un professionnel depuis moins d’un an, certificat d’homologation ; les dernières aides 2026 sont instruites dans la limite des crédits.",
     "en": "New or used bike bought from a professional less than a year ago, approval certificate; the last 2026 grants are processed while funds last."
-   }
+   },
+   "tranches": [
+    {
+     "max": 7100
+    },
+    {
+     "max": 15400,
+     "regles": {
+      "vae": {
+       "pct": 100,
+       "plafond": 200,
+       "base": "forfait"
+      },
+      "pliant": {
+       "pct": 100,
+       "plafond": 200,
+       "base": "forfait"
+      },
+      "occasion": {
+       "pct": 100,
+       "plafond": 200,
+       "base": "forfait"
+      },
+      "cargo": {
+       "pct": 100,
+       "plafond": 250,
+       "base": "forfait"
+      },
+      "adapte": {
+       "pct": 100,
+       "plafond": 250,
+       "base": "forfait"
+      }
+     }
+    },
+    {
+     "max": 24900,
+     "regles": {
+      "vae": {
+       "pct": 100,
+       "plafond": 100,
+       "base": "forfait"
+      },
+      "pliant": {
+       "pct": 100,
+       "plafond": 100,
+       "base": "forfait"
+      },
+      "occasion": {
+       "pct": 100,
+       "plafond": 100,
+       "base": "forfait"
+      },
+      "cargo": {
+       "pct": 100,
+       "plafond": 100,
+       "base": "forfait"
+      },
+      "adapte": {
+       "pct": 100,
+       "plafond": 100,
+       "base": "forfait"
+      }
+     }
+    }
+   ]
   },
   {
    "id": "toulouse",
@@ -249,7 +357,37 @@
    "conditions": {
     "fr": "Majeur, résidence principale dans la métropole, un vélo par personne, vélo marqué et gardé 3 ans, attestation du vendeur pour l’occasion ; dans la limite des crédits.",
     "en": "Adult, main residence in the metropolis, one bike per person, bike marked and kept 3 years, seller’s certificate for a used bike; while funds last."
-   }
+   },
+   "tranches": [
+    {
+     "max": 18800
+    },
+    {
+     "max": 35052,
+     "regles": {
+      "vae": {
+       "pct": 40,
+       "plafond": 200,
+       "base": "HT"
+      },
+      "occasion": {
+       "pct": 40,
+       "plafond": 200,
+       "base": "HT"
+      },
+      "cargo": {
+       "pct": 40,
+       "plafond": 500,
+       "base": "HT"
+      },
+      "adapte": {
+       "pct": 40,
+       "plafond": 500,
+       "base": "HT"
+      }
+     }
+    }
+   ]
   },
   {
    "id": "marseille",
@@ -332,7 +470,58 @@
    "conditions": {
     "fr": "Majeur domicilié dans la métropole, achat chez un professionnel du cycle depuis moins d’un an, une aide tous les 3 ans ; avance au vélociste partenaire si le quotient ne dépasse pas 500.",
     "en": "Adult living in the metropolis, bought from a bike professional less than a year ago, one grant every 3 years; paid upfront to a partner shop if the quotient is 500 or less."
-   }
+   },
+   "critere": "qf",
+   "tranches": [
+    {
+     "max": 350
+    },
+    {
+     "max": 500,
+     "regles": {
+      "vae": {
+       "pct": 70,
+       "plafond": 500,
+       "base": "TTC"
+      },
+      "occasion": {
+       "pct": 70,
+       "plafond": 500,
+       "base": "TTC"
+      }
+     }
+    },
+    {
+     "max": 750,
+     "regles": {
+      "vae": {
+       "pct": 50,
+       "plafond": 250,
+       "base": "TTC"
+      },
+      "occasion": {
+       "pct": 50,
+       "plafond": 250,
+       "base": "TTC"
+      }
+     }
+    },
+    {
+     "max": 900,
+     "regles": {
+      "vae": {
+       "pct": 30,
+       "plafond": 150,
+       "base": "TTC"
+      },
+      "occasion": {
+       "pct": 30,
+       "plafond": 150,
+       "base": "TTC"
+      }
+     }
+    }
+   ]
   },
   {
    "id": "strasbourg",
@@ -367,7 +556,19 @@
    "conditions": {
     "fr": "Dispositif VAE terminé le 31 décembre 2026. Achat chez un revendeur partenaire « Véloptimiste » de l’Eurométropole, demande dans les 3 mois, pas de revente pendant 3 ans ; pas d’aide pour un VAE d’occasion.",
     "en": "The e-bike scheme ends on 31 December 2026. Bought from a “Véloptimiste” partner shop in the Eurometropolis, apply within 3 months, no resale for 3 years; no grant for a used e-bike."
-   }
+   },
+   "tranches": [
+    {
+     "max": 0
+    },
+    {
+     "max": 26200,
+     "regles": {}
+    }
+   ],
+   "exempts": [
+    "cargo"
+   ]
   },
   {
    "id": "montpellier",
@@ -447,7 +648,42 @@
    "conditions": {
     "fr": "Avoir loué un vélo LOVÉLO au moins un mois AVANT l’achat, vélo de 4 000 € TTC au plus acheté chez un professionnel, pas de revente pendant 5 ans ; « occasion » = reconditionné.",
     "en": "You must have rented a LOVÉLO bike for at least a month BEFORE buying, bike at most €4,000 incl. VAT bought from a professional, no resale for 5 years; “used” means refurbished."
-   }
+   },
+   "tranches": [
+    {
+     "max": 15400
+    },
+    {
+     "max": null,
+     "regles": {
+      "vae": {
+       "pct": 30,
+       "plafond": 300,
+       "base": "TTC"
+      },
+      "pliant": {
+       "pct": 30,
+       "plafond": 300,
+       "base": "TTC"
+      },
+      "occasion": {
+       "pct": 30,
+       "plafond": 300,
+       "base": "TTC"
+      },
+      "cargo": {
+       "pct": 30,
+       "plafond": 600,
+       "base": "TTC"
+      },
+      "adapte": {
+       "pct": 30,
+       "plafond": 800,
+       "base": "TTC"
+      }
+     }
+    }
+   ]
   },
   {
    "id": "toulon",
@@ -495,7 +731,37 @@
    "conditions": {
     "fr": "VAE conforme EN 15194 acheté chez un professionnel, une aide par foyer fiscal pour 8 ans, même en cas de vol, pas de revente avant 5 ans.",
     "en": "EN 15194 compliant e-bike bought from a professional, one grant per tax household every 8 years, even after theft, no resale within 5 years."
-   }
+   },
+   "tranches": [
+    {
+     "max": 18000
+    },
+    {
+     "max": null,
+     "regles": {
+      "vae": {
+       "pct": 100,
+       "plafond": 100,
+       "base": "forfait"
+      },
+      "occasion": {
+       "pct": 100,
+       "plafond": 100,
+       "base": "forfait"
+      },
+      "cargo": {
+       "pct": 100,
+       "plafond": 100,
+       "base": "forfait"
+      },
+      "adapte": {
+       "pct": 100,
+       "plafond": 100,
+       "base": "forfait"
+      }
+     }
+    }
+   ]
   },
   {
    "id": "saintetienne",
@@ -581,7 +847,12 @@
    "conditions": {
     "fr": "VAE neuf acheté chez un professionnel installé en Occitanie, dossier dans les 6 mois, pas de revente dans les 12 mois ; se cumule avec l’aide de Toulouse Métropole.",
     "en": "New e-bike bought from a professional based in Occitanie, apply within 6 months, no resale within 12 months; can be combined with Toulouse Metropolis’s grant."
-   }
+   },
+   "tranches": [
+    {
+     "max": 14089
+    }
+   ]
   },
   {
    "id": "limoges",
@@ -630,7 +901,12 @@
    "conditions": {
     "fr": "Nouvelle règle depuis le 12 octobre 2026 : vélo neuf ou d’occasion, acheté chez un vélociste partenaire. VTT et vélos de course exclus ; les étudiants de la Métropole peuvent demander l’aide.",
     "en": "New rule since 12 October 2026: new or used bike, bought from a partner shop. Mountain and racing bikes excluded; students in the Metropolis may apply."
-   }
+   },
+   "tranches": [
+    {
+     "max": 26740
+    }
+   ]
   },
   {
    "id": "perigueux",
@@ -707,7 +983,42 @@
    "conditions": {
     "fr": "Seulement un cargo, un longtail ou un vélo adapté au handicap : rien pour un vélo de ville. Entretien de conseil en mobilité obligatoire avant l’aide. Règlement de juillet 2024 : confirmez qu’il reste des crédits.",
     "en": "Only a cargo, longtail or disability-adapted bike: nothing for a city bike. A mobility advice interview is compulsory first. Rules dated July 2024: confirm that funds remain."
-   }
+   },
+   "tranches": [
+    {
+     "max": 7100
+    },
+    {
+     "max": 15400,
+     "regles": {
+      "cargo": {
+       "pct": 100,
+       "plafond": 500,
+       "base": "forfait"
+      },
+      "adapte": {
+       "pct": 100,
+       "plafond": 500,
+       "base": "forfait"
+      }
+     }
+    },
+    {
+     "max": 21980,
+     "regles": {
+      "cargo": {
+       "pct": 100,
+       "plafond": 300,
+       "base": "forfait"
+      },
+      "adapte": {
+       "pct": 100,
+       "plafond": 300,
+       "base": "forfait"
+      }
+     }
+    }
+   ]
   },
   {
    "id": "laroche",
@@ -830,7 +1141,12 @@
    "conditions": {
     "fr": "Une aide par foyer, vélo neuf ou d’occasion ; l’occasion s’achète chez un professionnel. Règlement applicable au 1er janvier 2026.",
     "en": "One grant per household, new or used bike; used bikes must come from a professional. Rules in force from 1 January 2026."
-   }
+   },
+   "tranches": [
+    {
+     "max": 15600
+    }
+   ]
   },
   {
    "id": "saintes",

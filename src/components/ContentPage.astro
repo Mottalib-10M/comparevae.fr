@@ -50,14 +50,15 @@ const grille = !duel && !fiche && page.velos?.length ? page.velos : null;
 const duels = (fiche ? duelsDe(fiche.id) : duel ? DUELS.filter((d) => d.id !== page.id && d.velos.some((v) => page.velos!.includes(v))) : outil ? DUELS : grille && page.id !== 'tous-les-velos' ? DUELS.filter((d) => d.velos.every((v) => grille.includes(v))) : []).slice(0, outil ? 12 : 4);
 const voisins = fiche ? proches(fiche, VELOS) : duel ? proches(duel[0], VELOS.filter((v) => v.id !== duel[1].id)) : [];
 ---
-<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={fiche || duel ? [{ label: label(fiche ? 'tous-les-velos' : 'comparatif-velo-electrique', lang), href: route(fiche ? 'tous-les-velos' : 'comparatif-velo-electrique', lang) }, { label: x.nav }] : [{ label: x.nav }]} hero={{ h1: x.h1, intro: (typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '') }}>
-  {page.mini && <div slot="outil" id="outil" data-outil class="carte-outil scroll-mt-24"><MiniSim client:load kind={page.mini} lang={lang} idPrefix="outil" href={miniHref} defaults={page.outil} locked={page.verrou} /></div>}
+<PageLayout dateEnHaut={!!page.outilApres} title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={fiche || duel ? [{ label: label(fiche ? 'tous-les-velos' : 'comparatif-velo-electrique', lang), href: route(fiche ? 'tous-les-velos' : 'comparatif-velo-electrique', lang) }, { label: x.nav }] : [{ label: x.nav }]} hero={{ h1: x.h1, intro: (typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '') }}>
+  {page.mini && !page.outilApres && <div slot="outil" id="outil" data-outil class="carte-outil scroll-mt-24"><MiniSim client:load kind={page.mini} lang={lang} idPrefix="outil" href={miniHref} defaults={page.outil} locked={page.verrou} /></div>}
   {page.lienOutil && <p slot="outil" class="mt-3"><a data-lien-outil class="bouton bouton-clair" href={`${route(page.lienOutil.id, lang)}?${page.lienOutil.q}`}>{page.lienOutil[lang]}</a></p>}
   <article>
     {fiche && <FicheVelo id={fiche.id} lang={lang} />}
     {page.id === 'tous-les-velos' && <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} sentences={1} class="mb-4" />}
     {grille && <GrilleVelos ids={grille} lang={lang} complet={page.id === 'tous-les-velos'} />}
     {page.visible && <div class="prose prose-slate mt-8 max-w-none"><Fragment set:html={page.visible(H)} /></div>}
+    {page.mini && page.outilApres && <div id="outil" data-outil class="carte-outil scroll-mt-24 my-8"><MiniSim client:load kind={page.mini} lang={lang} idPrefix="outil" href={miniHref} defaults={page.outil} locked={page.verrou} /></div>}
     {outil && <div id="outil" data-outil class="cadre-outil scroll-mt-24"><FaireDuel client:load lang={lang} depart={DUELS[0]?.velos ?? [VELOS[0].id, VELOS[1].id]} ecrits={ecrits()} /></div>}
     {duel && <div data-outil>
       <AutreVelo v={duel[0]} sauf={duel[1].id} lang={lang} />

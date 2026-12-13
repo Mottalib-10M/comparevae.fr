@@ -15,6 +15,13 @@ export interface Aide {
   /** Condition de revenu en clair ; null si aucune. */
   revenu: { fr: string; en: string } | null;
   conditions: { fr: string; en: string };
+  /** Tranches de revenu, de la plus aidée à la moins aidée : la première suit `regles`, les suivantes leur propre règle ;
+   *  type absent d'une tranche = montant non précisé par la page ; `max` null = sans plafond de revenu. */
+  tranches?: Array<{ max: number | null; regles?: Partial<Record<TypeVelo, Regle>> }>;
+  /** Le revenu se compte en quotient familial de la CAF, pas en revenu fiscal de référence par part. */
+  critere?: 'qf';
+  /** Types de vélo aidés sans condition de revenu. */
+  exempts?: TypeVelo[];
 }
 export const AIDES = (DATA.aides as unknown as Aide[]).slice().sort((a, b) => a.n - b.n);
 export const aideN = (n: number) => AIDES.find((a) => a.n === n);
@@ -32,14 +39,15 @@ export const VILLES_CHERCHEES = DATA.cherchees as VilleCherchee[];
 /** Recherche par commune du même service public, pour une ville absente des deux listes. */
 export const MES_AIDES = 'https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule';
 export const TVA = DATA.tva as number;
+const applique = (r: Regle, prixTTC: number) => {
+  const plafond = r.paliers?.find(([max]) => prixTTC <= max)?.[1] ?? r.plafond, p = Math.max(0, prixTTC);
+  return r.base === 'forfait' ? Math.min(plafond, p) : Math.min(plafond, (r.base === 'HT' ? p / (1 + TVA) : p) * r.pct / 100);
+};
 /** Montant d'une aide pour un vélo payé `prixTTC` : pourcentage de la base (HT ou TTC) dans la limite du plafond. */
 export function montantAide(a: Aide, type: TypeVelo, prixTTC: number): number | null {
   const r = a.regles[type];
   if (!r || a.statut !== 'en_vigueur' || (r.prixMax && prixTTC > r.prixMax)) return null;
-  const plafond = r.paliers?.find(([max]) => prixTTC <= max)?.[1] ?? r.plafond;
-  if (r.base === 'forfait') return Math.min(plafond, Math.max(0, prixTTC));
-  const base = r.base === 'HT' ? prixTTC / (1 + TVA) : prixTTC;
-  return Math.min(plafond, Math.max(0, base) * r.pct / 100);
+  return applique(r, prixTTC);
 }
 /** Montant pour la tranche de revenus la moins aidée encore éligible (null si l'aide n'a pas de tranches). */
 export function montantAideBas(a: Aide, type: TypeVelo, prixTTC: number): number | null {
@@ -48,6 +56,16 @@ export function montantAideBas(a: Aide, type: TypeVelo, prixTTC: number): number
   if (r.base === 'forfait') return Math.min(r.plancherTranche, Math.max(0, prixTTC));
   const base = r.base === 'HT' ? prixTTC / (1 + TVA) : prixTTC;
   return Math.min(r.plancherTranche, Math.max(0, base) * r.pct / 100);
+}
+/** Aide selon le revenu du lecteur (0 = inconnu) : [au moins, au plus] ; null si le vélo n'est pas aidé. */
+export function aideSelonRevenu(a: Aide, type: TypeVelo, prixTTC: number, revenu: number): [number, number] | null {
+  const m = montantAide(a, type, prixTTC);
+  if (m === null) return null;
+  if (!a.tranches || a.exempts?.includes(type)) return [m, m];
+  const montant = (i: number): [number, number] => { const t = a.tranches![i], r = i ? t.regles?.[type] : a.regles[type]; return r ? [applique(r, prixTTC), applique(r, prixTTC)] : [montantAideBas(a, type, prixTTC) ?? 0, m]; };
+  if (!revenu) { const n = a.tranches.length - 1; return [a.tranches[n].max === null ? montant(n)[0] : 0, m]; }
+  const i = a.tranches.findIndex((t) => t.max === null || revenu <= t.max);
+  return i < 0 ? [0, 0] : montant(i);
 }
 /** Prix après l'aide d'Île-de-France Mobilités, la seule grande aide sans condition de revenu ; null si le vélo n'entre pas
  *  dans ses types (VTT, fatbike, 45 km/h : non vérifié). Montré avec son hypothèse sur les cartes, les fiches et les duels. */

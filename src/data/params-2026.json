@@ -419,7 +419,9 @@
    "taeg": 8,
    "mois": 24,
    "garde": 3,
-   "revente": 0
+   "revente": 0,
+   "rfr": 0,
+   "qf": 0
   }
  }
 }
