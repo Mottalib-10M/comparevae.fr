@@ -413,6 +413,10 @@
    "plie": {
     "fr": "86 × 69,5 × 46 cm",
     "en": "86 × 69.5 × 46 cm"
+   },
+   "avant": {
+    "fr": "Édition limitée à ce prix : vérifiez le stock et les batteries de rechange.",
+    "en": "Limited edition at this price: check stock and spare batteries."
    }
   },
   {
@@ -701,7 +705,11 @@
     "fr": "Pliant à roues de 20 pouces, pour adulte.",
     "en": "Folding bike with 20-inch wheels, for adults."
    },
-   "photoCadreBas": false
+   "photoCadreBas": false,
+   "avant": {
+    "fr": "Mesurez-le plié en magasin avant de compter sur le train.",
+    "en": "Measure it folded in the shop before relying on the train."
+   }
   },
   {
    "id": "vanmoof-s6",
@@ -1143,6 +1151,9 @@
    },
    "note": {
     "fr": "Le Helio F est un vélo électrique pliant à roues de 20 pouces, vendu par Heybike sur sa boutique européenne. Il se plie en X : on déverrouille, on replie, et une fermeture magnétique tient l’ensemble, qui mesure alors 90 × 52 × 66 cm. La marque annonce 18 kg, trois de moins que l’UTO PRO20 et un peu moins qu’un Brompton Electric G Line, pour un prix bien inférieur. L’équipement est correct : huit vitesses Shimano Altus, freins à disque hydrauliques Tektro, capteur de couple et pneus Schwalbe de 2 pouces. La batterie de 360 Wh se retire pour la charge ; les 80 à 120 km annoncés supposent une assistance faible. Ce prix a sa contrepartie : une marque jeune, peu de magasins et une revente incertaine. La photo montre la série décorée par un artiste, au même tarif que l’édition vintage. Plié, il dépasse de deux centimètres la largeur admise en bagage par la SNCF."
+   },
+   "avant": {
+    "fr": "Se vend surtout en ligne : vérifiez où l’essayer et qui le répare."
    }
   },
   {
@@ -1408,7 +1419,8 @@
     "source": "https://commons.wikimedia.org/wiki/File:Velo_24,_Berlin_%28VB243502%29.jpg"
    },
    "photoCadreBas": true,
-   "prixUrl": "https://euwest.ternbicycles.com/fr/products/tern-quick-haul-p9"
+   "prixUrl": "https://euwest.ternbicycles.com/fr/products/tern-quick-haul-p9",
+   "enjambement": 49
   },
   {
    "id": "tern-quick-haul-long",
@@ -1500,7 +1512,8 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Tern_Orox,_Eurobike_2025,_Frankfurt_am_Main_%28P1048254%29.jpg"
    },
-   "prixUrl": "https://euwest.ternbicycles.com/fr/products/tern-orox-s12"
+   "prixUrl": "https://euwest.ternbicycles.com/fr/products/tern-orox-s12",
+   "enjambement": 70
   },
   {
    "id": "kalkhoff-entice-3",
@@ -1716,7 +1729,8 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045112%29.jpg"
    },
-   "photoCadreBas": true
+   "photoCadreBas": true,
+   "enjambement": 62.9
   },
   {
    "id": "rm-delite4",
@@ -1939,7 +1953,8 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Ca_Go,_Cyclingworld_Europe_2025,_Meerbusch_%28P1045092%29.jpg"
-   }
+   },
+   "enjambement": 53
   },
   {
    "id": "ca-go-cs90",
@@ -1981,7 +1996,8 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045257%29.jpg"
-   }
+   },
+   "enjambement": 53
   },
   {
    "id": "ca-go-cs150",
@@ -2022,7 +2038,8 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Ca_Go,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170968%29.jpg"
-   }
+   },
+   "enjambement": 53
   },
   {
    "id": "stevens-e-maverick",
@@ -2243,7 +2260,8 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Eurobike_2025,_Frankfurt_am_Main_%28P1048228%29.jpg"
-   }
+   },
+   "enjambement": 55.4
   },
   {
    "id": "tenways-cargo-one",

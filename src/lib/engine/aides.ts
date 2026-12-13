@@ -20,6 +20,9 @@ export const aide = (id: string) => { const a = AIDES.find((x) => x.id === id); 
 /** Autres territoires : fiche du service public « Mes aides » (France Travail), montrée telle quelle avec sa date, sans calcul. */
 export interface AideFiche { n: number; ville: string; nom: string; max: number; montant: { fr: string; en: string }; maj: string; condition: { fr: string; en: string }; url: string }
 export const AIDES_FICHES = DATA.autres as AideFiche[];
+/** Grandes villes cherchées sans trouver de montant publié pour 2026 : réponse datée plutôt qu'une absence. */
+export interface VilleCherchee { n: number; ville: string; agglo: string; fait: { fr: string; en: string } | null; url: string | null }
+export const VILLES_CHERCHEES = DATA.cherchees as VilleCherchee[];
 /** Recherche par commune du même service public, pour une ville absente des deux listes. */
 export const MES_AIDES = 'https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule';
 export const TVA = DATA.tva as number;

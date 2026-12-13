@@ -1,6 +1,7 @@
 /** Duel de deux vélos : tableau, écarts et verdict tirés des chiffres. La même fonction sert aux duels écrits (build) et à
  *  l'outil « faire son propre duel » (navigateur). Valeur absente = « non publié » et critère non tranché. */
 import { autoVelo, nomVelo, tarif, type Velo } from './engine/velos';
+import { passeTrain } from './engine/regles';
 import { formatMoney, formatNumber } from './format';
 type L = 'fr' | 'en';
 const T = (l: L, fr: string, en: string) => (l === 'en' ? en : fr);
@@ -8,6 +9,8 @@ const eur = (n: number, l: L) => formatMoney(n, 0, l), num = (n: number, l: L, d
 export const kg = (v: Velo, l: L) => (v.poidsKg ? `${num(v.poidsKg, l, v.poidsKg % 1 ? 1 : 0)} kg` : null);
 export const annonce = (v: Velo, l: L) => (v.autonomie ? (v.autonomie[0] === v.autonomie[1] ? `${T(l, 'jusqu’à', 'up to')} ${num(v.autonomie[1], l)} km` : `${num(v.autonomie[0], l)} ${T(l, 'à', 'to')} ${num(v.autonomie[1], l)} km`) : null);
 export const position = (v: Velo, l: L) => ({ pedalier: T(l, 'au pédalier', 'mid-drive'), roue_ar: T(l, 'roue arrière', 'rear hub'), roue_av: T(l, 'roue avant', 'front hub'), moyeu: T(l, 'moyeu de roue', 'wheel hub') })[v.moteur.position];
+/** Le vélo plié entre-t-il dans la limite SNCF du bagage gratuit ? */
+export const trainPlie = (v: Velo, l: L) => (!v.plie ? T(l, 'à mesurer : cotes non publiées', 'measure it: size not published') : passeTrain(v.plie.fr) ? T(l, 'oui', 'yes') : T(l, 'non, trop grand', 'no, too big'));
 export const NP = (l: L) => T(l, 'non publié', 'not published');
 const NPF = (l: L) => T(l, 'non publiée', 'not published');
 
@@ -27,6 +30,8 @@ export function lignes(v: Velo, l: L): Array<[string, string]> {
     [T(l, 'Moteur', 'Motor'), `${v.moteur.nom}, ${position(v, l)}`],
     [T(l, 'Couple du moteur', 'Motor torque'), v.moteur.coupleNm ? `${num(v.moteur.coupleNm, l)} Nm` : NP(l)],
     [T(l, 'Cadre bas', 'Step-through frame'), v.cadreBas ? T(l, 'oui', 'yes') : T(l, 'non', 'no')],
+    ...(v.cadreBas || v.enjambement ? [[T(l, 'Hauteur à enjamber', 'Step-over height'), v.enjambement ? `${num(v.enjambement, l, v.enjambement % 1 ? 1 : 0)} cm` : T(l, 'non relevée, à essayer en magasin', 'not recorded, try it in a shop')] as [string, string]] : []),
+    ...(v.categories.includes('pliant') ? [[T(l, 'Bagage gratuit en TGV INOUI', 'Free luggage on TGV INOUI'), trainPlie(v, l)] as [string, string]] : []),
     ...(v.categories.includes('pliant') ? [[T(l, 'Dimensions plié', 'Folded size'), v.plie ? v.plie[l] : NPF(l)] as [string, string]] : []),
     [T(l, 'Catégorie légale', 'Legal category'), v.vitesseKmh > 25 ? T(l, 'cyclomoteur, 45 km/h', 'moped, 45 km/h') : T(l, 'vélo (VAE), 25 km/h', 'bicycle, 25 km/h')],
   ];
@@ -84,7 +89,7 @@ export function fortsFaibles(v: Velo, tous: Velo[], l: L): { forts: string[]; fa
   const noms: Record<Crit['id'], [string, string, (n: number) => string]> = { prix: [T(l, 'Prix', 'Price'), '', (n) => eur(n, l)], autonomie: [T(l, 'Autonomie estimée', 'Estimated range'), '', (n) => `${num(n, l)} km`], poids: [T(l, 'Poids', 'Weight'), '', (n) => `${num(n, l, n % 1 ? 1 : 0)} kg`], couple: [T(l, 'Couple du moteur', 'Motor torque'), '', (n) => `${num(n, l)} Nm`] };
   for (const c of CRIT) {
     const w = c.v(v); if (w === null) continue;
-    const xs = pairs.map(c.v).filter((x): x is number => x !== null), n = xs.length; if (n < 3) continue;
+    const xs = pairs.map(c.v).filter((x): x is number => x !== null), n = xs.length; if (n < 5) continue; // un rang sur trois vélos ne dit rien
     const rang = 1 + xs.filter((x) => (c.petit ? x < w : x > w)).length, t = `${noms[c.id][0]}${l === 'fr' ? ' :' : ':'} ${noms[c.id][2](w)}, ${T(l, `${rang}${rang === 1 ? 'er' : 'e'} sur ${n}`, `no. ${rang} of ${n}`)}`;
     if (rang <= Math.ceil(n / 3)) forts.push(t); else if (rang > n - Math.ceil(n / 3)) faibles.push(t);
   }

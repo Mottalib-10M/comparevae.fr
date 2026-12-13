@@ -31,6 +31,8 @@ export interface Velo {
   note?: { fr: string; /** Absent : fiche en français seulement. */ en?: string };
   /** Précision affichée sous la photo (version photographiée, format). */
   carte?: { fr: string; en: string };
+  /** Hauteur d'enjambement publiée par la marque, cm (plus petite taille). */
+  enjambement?: number;
   /** La photo montre un cadre bas (page cadre bas : seules ces photos y sont montrées). */
   photoCadreBas?: boolean;
   /** Nom de la version à cadre bas quand il diffère du modèle (VanMoof S6 Open). */
@@ -39,6 +41,8 @@ export interface Velo {
   plie?: { fr: string; en: string };
   /** Ce que vaut le prix affiché pour la version à cadre bas (relevé chez la marque). */
   cadreBasPrix?: { fr: string; en: string };
+  /** « À savoir avant d'acheter », une phrase (fiche). */
+  avant?: { fr: string; en?: string };
   photo: Photo;
 }
 export const VELOS = (DATA.velos as unknown as Velo[]).slice().sort((a, b) => a.n - b.n);

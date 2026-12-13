@@ -64,6 +64,8 @@ export interface PageDef {
   lienOutil?: { id: string; q: string; fr: string; en: string };
   /** Vélos montrés en photo en tête de page (fiche : le vélo ; marque, catégorie : la gamme). */
   velos?: string[];
+  /** Réponse courte montrée sous les cartes, hors du texte replié. */
+  visible?: (h: Helpers) => string;
   /** Duel : noms courts des deux vélos, pour les cartes et les liens. */
   noms?: [string, string];
   related: string[];

@@ -162,6 +162,7 @@ main td[data-long] { text-align: left; }
   .velo-prix small { font-size: .8125rem; font-weight: 600; color: var(--color-navy-700); }
   .velo-chiffres { display: flex; flex-wrap: wrap; align-content: start; gap: 0 .75rem; margin-block: .15rem .7rem; font-size: .9375rem; color: var(--color-navy-800); font-variant-numeric: tabular-nums; }
   .velo-chiffres > span { white-space: nowrap; }
+  .velo-bas { display: none; } [data-bas-actif] .velo-bas, .velo-note { display: block; margin-bottom: .6rem; font-size: .8125rem; line-height: 1.35; color: var(--color-navy-700); }
   .velo-plus { border-top: 1px solid var(--color-navy-200); padding-block: .5rem .6rem; font-size: .875rem; }
   .velo-plus summary { cursor: pointer; font-weight: 600; color: var(--color-bleu); }
   .velo-plus dl { margin: .5rem 0; } .velo-plus dl > div { border-bottom: 1px solid var(--color-navy-100); padding-block: .25rem; }

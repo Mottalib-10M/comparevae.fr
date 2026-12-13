@@ -3,7 +3,7 @@
  *  technique, les versions et les résultats déjà calculés. Aucun simulateur : le duel à deux vélos a sa propre page. */
 import { velo, VELOS, luSur, R, autonomie, autoVelo, avecWh, prixParWh, coutRecharge, type Velo, type VeloWh } from '../lib/engine';
 import { formatMoney, formatNumber, displayDate } from '../lib/format';
-import { fortsFaibles, kg, lignes, type as typeVelo } from '../lib/duel';
+import { fortsFaibles, trainPlie, kg, lignes, type as typeVelo } from '../lib/duel';
 import { route } from '../i18n/routes';
 import { LANG_TAGS } from '../data/site-config';
 interface Props { id: string; lang: 'fr' | 'en' }
@@ -24,7 +24,7 @@ const calculs: Array<[string, string]> = w === null ? [] : [
   [T('Trajet de 12 km aller : une charge tient', '12 km each way: one charge lasts'), `${n(recharges(12))} ${T(recharges(12) > 1 ? 'jours' : 'jour', recharges(12) > 1 ? 'days' : 'day')}`],
   [T('Électricité d’une recharge complète', 'Electricity for a full charge'), eur(coutRecharge(w.wh), 2)],
   [T('Prix au wattheure de batterie', 'Price per watt-hour of battery'), eur(prixParWh(w), 2)],
-  [T('Son rang, du wattheure le moins cher au plus cher', 'Its rank, cheapest watt-hour first'), T(`${rang}${rang === 1 ? 'er' : 'e'} sur ${avecWh(VELOS).length}`, `no. ${rang} of ${avecWh(VELOS).length}`)],
+  [T('Son rang, du wattheure le moins cher au plus cher', 'Its rank, cheapest watt-hour first'), T(`${rang}${rang === 1 ? 'er' : 'e'} sur les ${avecWh(VELOS).length} à batterie publiée`, `no. ${rang} of ${avecWh(VELOS).length} with a published battery`)],
 ];
 ---
 <section aria-label={T('En bref', 'At a glance')} data-outil class="fiche">
@@ -41,7 +41,8 @@ const calculs: Array<[string, string]> = w === null ? [] : [
     </dl>
     {ff.forts.length > 0 && <><h2 class="forts">{T('Points forts', 'Strengths')}</h2><ul class="forts">{ff.forts.map((x) => <li>{x}</li>)}</ul></>}
     {ff.faibles.length > 0 && <><h2 class="faibles">{T('Points faibles', 'Weaknesses')}</h2><ul class="faibles">{ff.faibles.map((x) => <li>{x}</li>)}</ul></>}
-    <p class="text-sm text-navy-700">{ff.forts.length + ff.faibles.length > 0 ? T(`Rang parmi les ${ff.n} vélos « ${usage} » du catalogue, sur les chiffres publiés.`, `Rank among the ${ff.n} “${usage}” bikes in the catalogue, on published figures.`) : T(`Ni devant ni derrière les ${ff.n} vélos « ${usage} » du catalogue sur les chiffres publiés.`, `Neither ahead of nor behind the ${ff.n} “${usage}” bikes in the catalogue on published figures.`)}</p>
+    {v.avant?.[lang] && <p class="verdict">{T('À savoir : ', 'Good to know: ')}{v.avant[lang]}{v.categories[0] === 'pliant' ? T(` Train, bagage gratuit en TGV INOUI : ${trainPlie(v, 'fr')}.`, ` Train, free luggage on TGV INOUI: ${trainPlie(v, 'en')}.`) : ''}</p>}
+    {ff.n >= 5 && <p class="text-sm text-navy-700">{ff.forts.length + ff.faibles.length > 0 ? T(`Rang parmi les ${ff.n} vélos « ${usage} » du catalogue, sur les chiffres publiés.`, `Rank among the ${ff.n} “${usage}” bikes in the catalogue, on published figures.`) : T(`Ni devant ni derrière les ${ff.n} vélos « ${usage} » du catalogue sur les chiffres publiés.`, `Neither ahead of nor behind the ${ff.n} “${usage}” bikes in the catalogue on published figures.`)}</p>}
     <a data-lien-outil class="bouton" href={`${route('comparatif-velo-electrique', lang)}?a=${v.id}`}>{T('Le comparer à un autre vélo', 'Compare it with another bike')}</a>
   </div>
 </section>

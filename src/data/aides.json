@@ -776,5 +776,73 @@
    },
    "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/agglomeration-de-saumur-val-de-loire/aide-a-l-achat-d-un-velo-a-assistance-electrique-agglomeration-saumur-val-de-loire"
   }
+ ],
+ "_cherchees": "Grandes villes cherchées le 2026-12-13 : aucune page officielle de 2026 donnant un montant n'a été trouvée. `fait` : ce qui a été lu sur un site officiel.",
+ "cherchees": [
+  {
+   "n": 201,
+   "ville": "Dijon",
+   "agglo": "Dijon Métropole",
+   "fait": {
+    "fr": "Pour essayer avant d’acheter, Divia (le réseau de transport de Dijon) loue un vélo électrique 30 € pour un mois, au plein tarif.",
+    "en": "To try before buying, Divia (Dijon’s transport network) rents out an e-bike for €30 for a month at full price."
+   },
+   "url": "https://www.divia.fr/velo/nouveaux-diviavelo"
+  },
+  {
+   "n": 202,
+   "ville": "Lille",
+   "agglo": "Métropole Européenne de Lille",
+   "fait": null,
+   "url": null
+  },
+  {
+   "n": 203,
+   "ville": "Nice",
+   "agglo": "Métropole Nice Côte d’Azur",
+   "fait": {
+    "fr": "La Métropole cite une « subvention pour l’achat d’un deux roues électrique » dans son guide du cycliste, sans montant ni date que nous ayons pu lire.",
+    "en": "The Métropole mentions a grant for electric two-wheelers in its cycling guide, with no amount or date we could read."
+   },
+   "url": "https://www.nicecotedazur.org/deplacement/le-vélo/guide-pratique-du-cycliste"
+  },
+  {
+   "n": 204,
+   "ville": "Rennes",
+   "agglo": "Rennes Métropole",
+   "fait": null,
+   "url": null
+  },
+  {
+   "n": 205,
+   "ville": "Clermont-Ferrand",
+   "agglo": "Clermont Auvergne Métropole",
+   "fait": null,
+   "url": null
+  },
+  {
+   "n": 206,
+   "ville": "Nancy",
+   "agglo": "Métropole du Grand Nancy",
+   "fait": null,
+   "url": null
+  },
+  {
+   "n": 207,
+   "ville": "Metz",
+   "agglo": "Eurométropole de Metz",
+   "fait": null,
+   "url": null
+  },
+  {
+   "n": 208,
+   "ville": "Besançon",
+   "agglo": "Grand Besançon Métropole",
+   "fait": {
+    "fr": "Une aide a existé, prolongée en 2024 ; nous n’avons pas trouvé de texte pour 2026.",
+    "en": "A grant existed and was extended in 2024; we found no text for 2026."
+   },
+   "url": null
+  }
  ]
 }
