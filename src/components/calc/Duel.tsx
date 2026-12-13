@@ -12,7 +12,7 @@ export function Face({ a, b, l }: { a: Velo; b: Velo; l: L }) {
       <img src={v.photo.fichier} width={v.photo.largeur} height={v.photo.hauteur} alt={v.photo.alt[l]} decoding="async" />
       <figcaption>
         <a href={lienVelo(v, l)} className="face-nom">{nomVelo(v)}</a>
-        <span className="velo-prix">{formatMoney(v.prix, 0, l)}</span>
+        <span className="velo-prix">{formatMoney(v.prix, 0, l)}{v.tarif ? <small> {T(l, 'offre', 'offer')}</small> : null}</span>
         <span className="velo-chiffres"><span>{est === null ? T(l, 'autonomie n.c.', 'range n/a') : `≈ ${formatNumber(est, 0, l)} km`}</span><span>{kg(v, l) ?? T(l, 'poids n.c.', 'weight n/a')}</span></span>
         <span className="credit">{T(l, 'Photo : ', 'Photo: ')}<a href={v.photo.source} target="_blank" rel="nofollow noopener">{v.photo.auteur}</a>, <a href={v.photo.licenceUrl} target="_blank" rel="nofollow noopener">{v.photo.licence}</a></span>
       </figcaption>

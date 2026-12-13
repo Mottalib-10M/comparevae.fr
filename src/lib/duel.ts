@@ -1,6 +1,6 @@
 /** Duel de deux vélos : tableau, écarts et verdict tirés des chiffres. La même fonction sert aux duels écrits (build) et à
  *  l'outil « faire son propre duel » (navigateur). Valeur absente = « non publié » et critère non tranché. */
-import { autoVelo, nomVelo, type Velo } from './engine/velos';
+import { autoVelo, nomVelo, tarif, type Velo } from './engine/velos';
 import { formatMoney, formatNumber } from './format';
 type L = 'fr' | 'en';
 const T = (l: L, fr: string, en: string) => (l === 'en' ? en : fr);
@@ -18,7 +18,7 @@ export const type = (v: Velo, l: L) => TYPES[v.categories[0]][l === 'en' ? 1 : 0
 export function lignes(v: Velo, l: L): Array<[string, string]> {
   const est = autoVelo(v), eco = autoVelo(v, 1), fort = autoVelo(v, 3);
   return [
-    [T(l, 'Prix public', 'List price'), v.prixMax && v.prixMax > v.prix ? `${eur(v.prix, l)} ${T(l, 'à', 'to')} ${eur(v.prixMax, l)}` : eur(v.prix, l)],
+    [v.vendeur ? T(l, 'Prix chez un revendeur', 'Dealer price') : T(l, 'Prix public', 'List price'), v.tarif ? `${eur(v.tarif, l)} ; ${T(l, 'en offre à', 'on offer at')} ${eur(v.prix, l)}` : v.prixMax && v.prixMax > v.prix ? `${eur(v.prix, l)} ${T(l, 'à', 'to')} ${eur(v.prixMax, l)}` : eur(v.prix, l)],
     [T(l, 'Batterie', 'Battery'), v.wh === null ? NPF(l) : v.whMax && v.whMax > v.wh ? `${num(v.wh, l)} ${T(l, 'à', 'to')} ${num(v.whMax, l)} Wh` : `${num(v.wh, l)} Wh`],
     [T(l, 'Autonomie estimée, mode mixte', 'Estimated range, mixed mode'), est === null ? T(l, 'non calculée', 'not worked out') : `${num(est, l)} km`],
     [T(l, 'Du mode fort au mode éco', 'From high to eco mode'), eco === null || fort === null ? T(l, 'non calculée', 'not worked out') : `${num(fort, l)} ${T(l, 'à', 'to')} ${num(eco, l)} km`],
@@ -39,10 +39,10 @@ export function tableau(a: Velo, b: Velo, l: L): Array<[string, string, string]>
 
 type Crit = { id: 'prix' | 'autonomie' | 'poids' | 'couple'; v: (x: Velo) => number | null; petit: boolean; /** Écart relatif sous lequel on ne tranche pas. */ min: number };
 const CRIT: Crit[] = [
-  { id: 'prix', v: (x) => x.prix, petit: true, min: 0.01 },
-  { id: 'autonomie', v: (x) => autoVelo(x), petit: false, min: 0.03 },
-  { id: 'poids', v: (x) => x.poidsKg, petit: true, min: 0.02 },
-  { id: 'couple', v: (x) => x.moteur.coupleNm, petit: false, min: 0.03 },
+  { id: 'prix', v: tarif, petit: true, min: 0.03 },
+  { id: 'autonomie', v: (x) => autoVelo(x), petit: false, min: 0.15 },
+  { id: 'poids', v: (x) => x.poidsKg, petit: true, min: 0.05 },
+  { id: 'couple', v: (x) => x.moteur.coupleNm, petit: false, min: 0.15 },
 ];
 export interface Point { id: Crit['id']; titre: string; gagnant: Velo | null; detail: string }
 /** Les quatre critères du duel : qui est devant et de combien ; `gagnant` null = à égalité ou valeur non publiée. */
@@ -52,9 +52,9 @@ export function points(a: Velo, b: Velo, l: L): Point[] {
   return CRIT.map((c) => {
     const x = c.v(a), y = c.v(b), titre = titres[c.id];
     if (x === null || y === null) return { id: c.id, titre, gagnant: null, detail: T(l, `non publié pour ${x === null ? nomVelo(a) : nomVelo(b)}`, `not published for ${x === null ? nomVelo(a) : nomVelo(b)}`) };
-    if (Math.abs(x - y) / Math.max(x, y) < c.min) return { id: c.id, titre, gagnant: null, detail: T(l, `à égalité, ${f[c.id](x)}`, `level, ${f[c.id](x)}`) };
+    if (Math.abs(x - y) / Math.max(x, y) < c.min) return { id: c.id, titre, gagnant: null, detail: T(l, f[c.id](x) === f[c.id](y) ? `à égalité, ${f[c.id](x)}` : `presque pareil, ${f[c.id](x)} et ${f[c.id](y)}`, f[c.id](x) === f[c.id](y) ? `level, ${f[c.id](x)}` : `nearly the same, ${f[c.id](x)} and ${f[c.id](y)}`) };
     const g = (x < y) === c.petit ? a : b, [w, p] = g === a ? [x, y] : [y, x];
-    return { id: c.id, titre, gagnant: g, detail: T(l, `${f[c.id](w)} contre ${f[c.id](p)}`, `${f[c.id](w)} against ${f[c.id](p)}`) };
+    return { id: c.id, titre, gagnant: g, detail: T(l, `${f[c.id](w)} contre ${f[c.id](p)}`, `${f[c.id](w)} against ${f[c.id](p)}`) + (c.id === 'prix' && (a.tarif || b.tarif) ? T(l, ', au tarif normal', ', at normal list price') : '') };
   });
 }
 /** Verdict en une phrase : le nombre de critères gagnés, jamais une note. */
@@ -62,17 +62,20 @@ export function verdict(a: Velo, b: Velo, l: L): string {
   const ps = points(a, b, l), de = (v: Velo) => ps.filter((p) => p.gagnant === v);
   const liste = (v: Velo) => de(v).map((p) => p.titre.toLowerCase()).join(', ');
   const [x, y] = de(a).length >= de(b).length ? [a, b] : [b, a];
-  if (!de(x).length) return T(l, 'Aucun des quatre critères ne les départage : choisissez à l’essai.', 'None of the four points separates them: decide on a test ride.');
+  if (!de(x).length) return T(l, 'Presque pareils sur les quatre critères : choisissez à l’essai.', 'None of the four points separates them: decide on a test ride.');
   if (!de(y).length) return T(l, `${nomVelo(x)} passe devant partout où les chiffres tranchent : ${liste(x)}.`, `${nomVelo(x)} leads wherever the figures decide: ${liste(x)}.`);
   return T(l, `${nomVelo(x)} : ${liste(x)}. ${nomVelo(y)} : ${liste(y)}.`, `${nomVelo(x)}: ${liste(x)}. ${nomVelo(y)}: ${liste(y)}.`);
 }
+/** Un conseil demande un écart net (CRIT.min) et un niveau qui le rend vrai : 23 kg ne se montent pas à l'étage, 60 km ne
+ *  dispensent pas de recharger souvent, 45 Nm ne suffisent pas en côte chargé. */
+const NIVEAU: Record<Crit['id'], (x: number) => boolean> = { prix: () => true, autonomie: (x) => x >= 80, poids: (x) => x <= 20, couple: (x) => x >= 65 };
 const POUR: Record<Crit['id'], [string, string]> = { prix: ['le prix d’achat passe en premier', 'the purchase price comes first'], autonomie: ['vous voulez recharger moins souvent', 'you want to charge less often'], poids: ['vous devez le porter ou le monter chez vous', 'you have to lift or carry it'], couple: ['il y a des côtes ou une charge sur votre trajet', 'there are hills or a load on your route'] };
 /** « Pour qui » : chaque vélo avec les besoins que servent ses points forts. */
 export function pourQui(a: Velo, b: Velo, l: L): Array<[Velo, string]> {
   const ps = points(a, b, l), i = l === 'en' ? 1 : 0;
   return [a, b].map((v) => {
-    const r = ps.filter((p) => p.gagnant === v).map((p) => POUR[p.id][i]);
-    return [v, r.length ? `${T(l, 'si', 'if')} ${r.length > 1 ? `${r.slice(0, -1).join(', ')} ${T(l, 'et', 'and')} ${r[r.length - 1]}` : r[0]}` : T(l, 'aucun de ces quatre chiffres n’est en sa faveur ; restent l’essai, le service et l’équipement', 'none of these four figures favours it; a test ride, service and equipment remain')];
+    const r = ps.filter((p) => p.gagnant === v && NIVEAU[p.id](CRIT.find((c) => c.id === p.id)!.v(v)!)).map((p) => POUR[p.id][i]);
+    return [v, r.length ? `${T(l, 'si', 'if')} ${r.length > 1 ? `${r.slice(0, -1).join(', ')} ${T(l, 'et', 'and')} ${r[r.length - 1]}` : r[0]}` : T(l, 'aucun de ces quatre chiffres ne suffit à le conseiller ; l’essai, le service et l’équipement décident', 'none of these four figures is enough to recommend it; a test ride, service and equipment decide')];
   });
 }
 /** Points forts et faibles d'un vélo : sa place parmi les vélos qui partagent son premier usage (premier et dernier tiers). */

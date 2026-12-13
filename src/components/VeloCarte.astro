@@ -19,11 +19,11 @@ const data = { 'data-prix': v.prix, 'data-auto': est === null ? 0 : Math.round(e
   <img class="velo-photo" src={petit} srcset={`${petit} 480w, ${v.photo.fichier} ${v.photo.largeur}w`} sizes="(max-width: 900px) 46vw, 270px" width="480" height={h} alt={v.photo.alt[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   <span class="velo-marque">{v.marque} · {typeVelo(v, lang)}</span>
   <H class="velo-nom">{v.modele}</H>
-  <span class="velo-prix">{formatMoney(v.prix, 0, lang)}</span>
+  <span class="velo-prix">{formatMoney(v.prix, 0, lang)}{v.tarif && <small> {T('offre', 'offer')}</small>}</span>
   <span class="velo-chiffres"><span>{est === null ? T('autonomie n.c.', 'range n/a') : `≈ ${formatNumber(est, 0, lang)} km`}</span><span>{kg(v, lang) ?? T('poids n.c.', 'weight n/a')}</span></span>
   {deplie && (
     <details class="velo-plus">
-      <summary>{T('Toute la fiche', 'Full details')}<span class="sr-only"> : {nomVelo(v)}</span></summary>
+      <summary aria-label={T(`Toute la fiche : ${nomVelo(v)}`, `Full details: ${nomVelo(v)}`)}>{T('Toute la fiche', 'Full details')}</summary>
       <dl>{lignes(v, lang).map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
       <p><a href={`${route('comparatif-velo-electrique', lang)}?a=${v.id}`}>{T('Le comparer à un autre vélo', 'Compare it with another bike')}</a></p>
       <p>{T('Lu sur', 'Read on')} <a href={v.url} rel="nofollow noopener" target="_blank">{luSur(v, lang)}</a>, {displayDate(v.lu, LANG_TAGS[lang])}{v.prixUrl && <> ; {T('prix : ', 'price: ')}<a href={v.prixUrl} rel="nofollow noopener" target="_blank">{T('boutique européenne de la marque', 'the brand’s European shop')}</a></>}. {v.carte?.[lang]} {T('Photo : ', 'Photo: ')}<a href={v.photo.source} rel="nofollow noopener" target="_blank">{v.photo.auteur}</a>, <a href={v.photo.licenceUrl} rel="nofollow noopener" target="_blank">{v.photo.licence}</a>.</p>

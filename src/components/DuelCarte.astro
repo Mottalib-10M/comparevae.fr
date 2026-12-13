@@ -13,5 +13,5 @@ const href = lang === 'fr' ? route(d.id, 'fr') : `${route('comparatif-velo-elect
 <a href={href} class="velo">
   <span class="duo">{vs.map((v) => <img src={v.photo.fichier.replace('/photos/', '/photos/petit/')} width="480" height={Math.round(480 * v.photo.hauteur / v.photo.largeur)} alt={v.photo.alt[lang]} loading="lazy" decoding="async" />)}</span>
   <h3 class="velo-nom">{d.noms[0]} {lang === 'fr' ? 'ou' : 'or'} {d.noms[1]}</h3>
-  <span class="velo-chiffres">{vs.map((v) => <span>{formatMoney(v.prix, 0, lang)}</span>)}</span>
+  <span class="velo-chiffres">{vs.map((v) => <span>{formatMoney(v.prix, 0, lang)}{v.tarif && (lang === 'fr' ? ' (offre)' : ' (offer)')}</span>)}</span>
 </a>

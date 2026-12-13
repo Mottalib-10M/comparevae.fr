@@ -14,6 +14,8 @@ export interface Velo {
   /** Cadre ouvert (enjambement bas) disponible. */
   cadreBas: boolean;
   prix: number; prixMax?: number | null;
+  /** Tarif normal (barré) quand `prix` est une offre : c'est lui qui sert aux écarts de prix. */
+  tarif?: number;
   moteur: { nom: string; position: 'pedalier' | 'roue_ar' | 'roue_av' | 'moyeu'; coupleNm: number | null };
   /** Capacité de la batterie de la version au prix affiché ; null = non publiée par la marque (autonomie non estimée). */
   wh: number | null; whMax?: number | null;
@@ -71,8 +73,9 @@ export type Mode = 1 | 2 | 3;
 export const whKm = (mode: number) => { const c = consoReference(); return mode === 1 ? c.eco : mode === 3 ? c.fort : c.mixte; };
 /** Autonomie estimée (km) d'une batterie de `wh`, à `sante` % de sa capacité d'origine, selon le mode. */
 export const autonomie = (wh: number, mode: number, sante = 100) => (Math.max(0, wh) * Math.min(100, Math.max(0, sante)) / 100) / whKm(mode);
+export const tarif = (v: Velo) => v.tarif ?? v.prix;
 /** Prix au Wh de batterie (repère de valeur, pas de qualité). */
-export const prixParWh = (v: Velo & { wh: number }) => v.prix / v.wh;
+export const prixParWh = (v: Velo & { wh: number }) => tarif(v) / v.wh;
 export type VeloWh = Velo & { wh: number };
 /** Vélos dont la marque publie la batterie : seuls eux ont une autonomie estimée et un prix au Wh. */
 export const avecWh = (vs: Velo[]) => vs.filter((v): v is VeloWh => v.wh !== null);

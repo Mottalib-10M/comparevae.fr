@@ -148,7 +148,7 @@ main td[data-long] { text-align: left; }
   .bande { background: var(--color-accent-50); border-radius: .5rem; padding: 1.25rem 1rem; }
   .chiffre { background: #fff; border-top: 4px solid var(--color-accent-500); border-radius: .375rem; padding: .75rem 1rem; }
   .chiffre dt { font-size: .9375rem; color: var(--color-navy-800); }
-  .chiffre dd { margin: .15rem 0 0; font-size: 2rem; line-height: 1.15; font-weight: 700; color: var(--color-accent-600); font-variant-numeric: tabular-nums; }
+  .chiffre dd { white-space: nowrap; margin: .15rem 0 0; font-size: 2rem; line-height: 1.15; font-weight: 700; color: var(--color-accent-600); font-variant-numeric: tabular-nums; }
   /* Cartes du catalogue : 4 colonnes, 2 sous 900 px, jamais de défilement horizontal. */
   .velos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
   .velo { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--color-navy-200); border-bottom: 4px solid var(--color-bleu); border-radius: .5rem; background: #fff; overflow: hidden; color: var(--color-navy-900); text-decoration: none; scroll-margin-top: 6rem; }
@@ -159,6 +159,7 @@ main td[data-long] { text-align: left; }
   .velo-marque { margin-top: .6rem; font-size: .8125rem; color: var(--color-navy-700); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .velo-nom { font-size: 1.0625rem; line-height: 1.25; font-weight: 650; color: var(--color-navy-900); }
   .velo-prix { margin-top: .25rem; font-size: 1.375rem; line-height: 1.2; font-weight: 700; color: var(--color-accent-600); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .velo-prix small { font-size: .8125rem; font-weight: 600; color: var(--color-navy-700); }
   .velo-chiffres { display: flex; flex-wrap: wrap; align-content: start; gap: 0 .75rem; margin-block: .15rem .7rem; font-size: .9375rem; color: var(--color-navy-800); font-variant-numeric: tabular-nums; }
   .velo-chiffres > span { white-space: nowrap; }
   .velo-plus { border-top: 1px solid var(--color-navy-200); padding-block: .5rem .6rem; font-size: .875rem; }
@@ -183,6 +184,7 @@ main td[data-long] { text-align: left; }
   .filtres { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .75rem; padding: 1rem; border-radius: .5rem; background: var(--color-accent-50); }
   .filtres label { display: block; font-size: .875rem; font-weight: 600; color: var(--color-navy-900); }
   .filtres :is(input, select) { display: block; width: 100%; min-height: 2.75rem; margin-top: .25rem; padding: .4rem .6rem; border: 1px solid var(--color-navy-400); border-radius: .375rem; background-color: #fff; font-size: 1rem; font-weight: 400; color: var(--color-navy-900); }
+  .filtres select.champ-liste { appearance: none; padding-right: 2rem; text-overflow: ellipsis; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23334155' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right .75rem center / .75rem; }
   .filtres .large { grid-column: 1 / -1; } .volet { display: none; } .filtres.deux { grid-template-columns: 1fr 1fr; }
   .bouton { display: inline-block; margin-top: .75rem; padding: .65rem 1.1rem; border-radius: .375rem; background: var(--color-bleu); color: #fff; font-weight: 600; text-decoration: none; } .bouton:hover { background: var(--color-bleu-fonce); }
   .bouton-clair { margin-top: 0; background: #fff; color: var(--color-accent-700); } .bouton-clair:hover { background: var(--color-accent-100); }
@@ -200,12 +202,12 @@ main td[data-long] { text-align: left; }
   .fiche { display: grid; gap: 1.5rem; } .fiche figure { margin: 0; } .fiche figure img { width: 100%; height: auto; border-radius: .5rem; }
   .fiche-prix strong { font-size: 2.25rem; line-height: 1.1; color: var(--color-accent-600); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .trois { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-block: .75rem; } .trois > div { border-top: 4px solid var(--color-bleu); background: var(--color-navy-50); padding: .5rem .6rem; } .trois dt { font-size: .8125rem; line-height: 1.3; color: var(--color-navy-700); } .trois dd { margin: 0; font-size: 1.125rem; font-weight: 700; white-space: nowrap; color: var(--color-navy-900); }
-  h2.forts, h2.faibles { margin-top: .75rem; font-size: 1.0625rem; font-weight: 650; color: var(--color-bleu); } h2.faibles { color: var(--color-accent-600); }
+  h2.forts, h2.faibles { margin-top: 1.625rem; font-size: 1.0625rem; font-weight: 650; color: var(--color-bleu); } h2.faibles { color: var(--color-accent-600); }
   ul.forts, ul.faibles { margin-bottom: .5rem; } ul.forts li::before { content: "+ "; font-weight: 700; color: var(--color-bleu); } ul.faibles li::before { content: "– "; font-weight: 700; color: var(--color-accent-600); }
   main table.lignes { display: table; width: 100%; margin-top: .75rem; } .lignes :is(th, td) { padding-block: .45rem; border-bottom: 1px solid var(--color-navy-200); vertical-align: top; } .lignes th { padding-right: 1rem; text-align: left; font-weight: 400; color: var(--color-navy-700); } .lignes td { text-align: right; font-weight: 600; color: var(--color-navy-900); }
   @media (min-width: 768px) { .fiche { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
   @media (max-width: 899px) { .velos, .points { grid-template-columns: repeat(2, minmax(0, 1fr)); } .velos { gap: .75rem; } }
-  @media (max-width: 639px) { .velo > :not(img, .duo) { margin-inline: .5rem; } .velo-nom { font-size: .9375rem; } .velo-prix { font-size: 1.125rem; } .velo-chiffres { font-size: .8125rem; gap: 0 .5rem; } .velo-marque { font-size: .75rem; } .filtres { grid-template-columns: 1fr 1fr; padding: .75rem; } .face { gap: .6rem; } .face-nom { font-size: 1rem; } .duel-table { font-size: .8125rem; } .duel-table :is(th, td) { padding: .4rem .3rem; } .plus-tard { display: none; } .duo { grid-template-columns: 1fr; } .volet { display: flex; grid-column: 1 / -1; justify-content: space-between; min-height: 2.75rem; align-items: center; padding: .4rem .75rem; border: 1px solid var(--color-bleu); border-radius: .375rem; background: #fff; color: var(--color-bleu-fonce); font-weight: 600; } .volet::after { content: "+"; } .volet[aria-expanded="true"]::after { content: "–"; } .filtres:has(.volet[aria-expanded="false"]) > label:not(.large) { display: none; } }
+  @media (max-width: 639px) { .velo > :not(img, .duo) { margin-inline: .5rem; } .velo-nom { font-size: .9375rem; } .velo-prix { font-size: 1.125rem; } .velo-chiffres { font-size: .8125rem; gap: 0 .5rem; } .velo-marque { font-size: .75rem; } .filtres { grid-template-columns: 1fr 1fr; padding: .75rem; } .face { gap: .6rem; } .face-nom { font-size: 1rem; } .duel-table { font-size: .8125rem; } .duel-table :is(th, td) { padding: .4rem .3rem; } .filtres.deux { grid-template-columns: 1fr; } .chiffre dd { font-size: 1.5rem; } .duo { grid-template-columns: 1fr; } .volet { display: flex; grid-column: 1 / -1; justify-content: space-between; min-height: 2.75rem; align-items: center; padding: .4rem .75rem; border: 1px solid var(--color-bleu); border-radius: .375rem; background: #fff; color: var(--color-bleu-fonce); font-weight: 600; } .volet::after { content: "+"; } .volet[aria-expanded="true"]::after { content: "–"; } .filtres:has(.volet[aria-expanded="false"]) > label:not(.large) { display: none; } }
   .carte-lien:hover { background: var(--color-accent-100); }
   main .prose a, main p a.underline { text-decoration-color: var(--color-bleu); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .prose h2 { border-top: 0; padding-top: 0; }

@@ -25,18 +25,18 @@ const filtre = vs.length > 4;
       <button type="button" class="volet" aria-expanded="false">{T('Filtrer et trier', 'Filter and sort')}</button>
       {budgets.length > 0 && <label>{T('Budget', 'Budget')}<select data-f="budget" class="champ-liste"><option value="">{T('Tous les prix', 'Any price')}</option>{budgets.map((g) => <option value={g}>{T('jusqu’à', 'up to')} {formatMoney(g, 0, lang)}</option>)}</select></label>}
       {complet && <label>{T('Type', 'Type')}<select data-f="type" class="champ-liste"><option value="">{T('Tous les types', 'All types')}</option>{types.map((t) => <option value={t}>{TYPES[t][fr ? 0 : 1]}</option>)}</select></label>}
-      {marques.length > 2 && <label>{T('Marque', 'Brand')}<select data-f="marque" class="champ-liste"><option value="">{T('Toutes', 'All')}</option>{marques.map((m) => <option value={m}>{MARQUES[m].nom}</option>)}</select></label>}
+      {marques.length > 2 && <label>{T('Marque', 'Brand')}<select data-f="marque" class="champ-liste"><option value="">{T('Toutes', 'All')}</option>{marques.map((m) => <option value={m}>{MARQUES[m].nom.split(' (')[0]}</option>)}</select></label>}
       {autos.length > 0 && <label>{T('Autonomie estimée', 'Estimated range')}<select data-f="auto" class="champ-liste"><option value="">{T('Peu importe', 'Any')}</option>{autos.map((g) => <option value={g}>{g} km {T('et plus', 'or more')}</option>)}</select></label>}
       {bas && <label>{T('Cadre', 'Frame')}<select data-f="bas" class="champ-liste"><option value="">{T('Tous les cadres', 'All frames')}</option><option value="1">{T('Cadre bas', 'Step-through')}</option></select></label>}
       <label>{T('Trier par', 'Sort by')}<select data-f="tri" class="champ-liste">
-        {complet && <option value="rang" selected={tri === 'rang'}>{T('Les plus recherchés', 'Most searched')}</option>}
+        {complet && <option value="rang" selected={tri === 'rang'}>{T('Recherches', 'Searches')}</option>}
         <option value="prix" selected={tri === 'prix'}>{T('Prix croissant', 'Lowest price')}</option>
         <option value="auto" selected={tri === 'auto'}>{T('Autonomie', 'Range')}</option>
-        <option value="poids" selected={tri === 'poids'}>{T('Poids, plus léger', 'Weight, lightest')}</option>
+        <option value="poids" selected={tri === 'poids'}>{T('Poids', 'Weight')}</option>
       </select></label>
     </form>
   )}
-  <div data-resultat aria-live="polite">
+  <div data-resultat={filtre || undefined} aria-live="polite">
     {filtre && <p class="mt-4 text-sm font-semibold text-navy-900"><span data-nombre>{vs.length}</span> {T('vélos', 'bikes')}</p>}
     <p data-vide hidden class="mt-3 text-navy-900">{T('Aucun vélo ne répond à tous ces choix. Montez le budget ou retirez un filtre.', 'No bike meets all these choices. Raise the budget or remove a filter.')}</p>
     <div class="velos mt-3" data-cartes>{vs.map((v, i) => <VeloCarte v={v} lang={lang} panneau={complet} eager={i < 4} titre="h2" />)}</div>

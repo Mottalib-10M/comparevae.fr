@@ -33,7 +33,7 @@ const calculs: Array<[string, string]> = w === null ? [] : [
     <figcaption>{v.carte && <span class="block text-sm font-medium text-navy-900">{v.carte[lang]}</span>}{T('Photo : ', 'Photo: ')}<a href={v.photo.source} rel="nofollow noopener" target="_blank">{v.photo.auteur}</a>, <a href={v.photo.licenceUrl} rel="nofollow noopener" target="_blank">{v.photo.licence}</a>{T(', redimensionnée.', ', resized.')}</figcaption>
   </figure>
   <div data-resultat>
-    <p class="fiche-prix"><strong>{eur(v.prix)}</strong> <span>{T('prix public', 'list price')}{v.prixMax && v.prixMax > v.prix ? T(`, jusqu’à ${eur(v.prixMax)} selon la version`, `, up to ${eur(v.prixMax)} depending on version`) : ''}</span></p>
+    <p class="fiche-prix"><strong>{eur(v.prix)}</strong> <span>{v.tarif ? T(`en offre, tarif normal ${eur(v.tarif)}`, `on offer, normal price ${eur(v.tarif)}`) : v.vendeur ? T(`chez ${v.vendeur}, revendeur`, `at ${v.vendeur}, a dealer`) : T('prix public', 'list price')}{v.prixMax && v.prixMax > v.prix ? T(`, jusqu’à ${eur(v.prixMax)} selon la version`, `, up to ${eur(v.prixMax)} depending on version`) : ''}</span></p>
     <dl class="trois">
       <div><dt>{T('Autonomie estimée', 'Estimated range')}</dt><dd>{est === null ? T('n.c.', 'n/a') : `≈ ${n(est)} km`}</dd></div>
       <div><dt>{T('Poids', 'Weight')}</dt><dd>{kg(v, lang) ?? T('n.c.', 'n/a')}</dd></div>

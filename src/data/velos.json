@@ -818,7 +818,8 @@
     "fr": "Cadre carbone, 19 kg, vendu en ligne.",
     "en": "Carbon frame, 19 kg, sold online."
    },
-   "photoCadreBas": false
+   "photoCadreBas": false,
+   "tarif": 2899
   },
   {
    "id": "canyon-pathlite-on",
