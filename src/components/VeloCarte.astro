@@ -1,6 +1,7 @@
 ---
 /** Grande carte photo d'un vélo : marque, nom, prix, autonomie estimée, poids. Trois chiffres au plus.
- *  Vélo sans page (`chemin` null) dans le catalogue (`panneau`) : la fiche complète s'ouvre dans la carte. */
+ *  Vélo sans page (`chemin` null) dans le catalogue (`panneau`) : un clic sur la carte ouvre sa fiche complète dans une
+ *  fenêtre (GrilleVelos). Le <details> ne sert que sans JavaScript. */
 import { autoVelo, lienVelo, nomVelo, luSur, parRecherche, VELOS, type Velo } from '../lib/engine';
 import { kg, lignes, type as typeVelo } from '../lib/duel';
 import { formatMoney, formatNumber, displayDate } from '../lib/format';
@@ -11,9 +12,10 @@ const { v, lang, panneau = false, eager = false, titre: H = 'h3' } = Astro.props
 const fr = lang === 'fr', T = (a: string, b: string) => (fr ? a : b);
 const est = autoVelo(v);
 const petit = v.photo.fichier.replace('/photos/', '/photos/petit/'), h = Math.round(480 * v.photo.hauteur / v.photo.largeur);
+const voir = T('Voir la fiche', 'See the full sheet');
 const deplie = panneau && !v.chemin?.[lang];
 const Cadre = deplie ? 'article' : 'a';
-const data = { 'data-prix': v.prix, 'data-auto': est === null ? 0 : Math.round(est), 'data-poids': v.poidsKg ?? 999, 'data-types': v.categories.join(' '), 'data-marque': v.marqueId, 'data-bas': v.cadreBas ? 1 : 0, 'data-vu': v.photoCadreBas ? 1 : 0, 'data-rang': parRecherche(VELOS).indexOf(v), 'data-nom': `${v.marque} ${v.modele}`.toLowerCase() };
+const data = { 'data-prix': v.prix, 'data-auto': est === null ? 0 : Math.round(est), 'data-poids': v.poidsKg ?? 999, 'data-types': v.categories.join(' '), 'data-marque': v.marqueId, 'data-bas': v.cadreBas ? 1 : 0, 'data-vu': v.photoCadreBas ? 1 : 0, 'data-rang': parRecherche(VELOS).indexOf(v), 'data-nom': nomVelo(v) };
 ---
 <Cadre id={panneau ? v.id : undefined} {...(deplie ? {} : { href: lienVelo(v, lang) })} class="velo" {...data}>
   <img class="velo-photo" src={petit} srcset={`${petit} 480w, ${v.photo.fichier} ${v.photo.largeur}w`} sizes="(max-width: 900px) 46vw, 270px" width="480" height={h} alt={v.photo.alt[lang]} loading={eager ? 'eager' : 'lazy'} decoding="async" />
@@ -23,12 +25,19 @@ const data = { 'data-prix': v.prix, 'data-auto': est === null ? 0 : Math.round(e
   <span class="velo-chiffres"><span>{est === null ? T('autonomie non publiée', 'range not published') : `≈ ${formatNumber(est, 0, lang)} km`}</span><span>{kg(v, lang) ?? T('poids non publié', 'weight not published')}</span></span>
   {v.cadreBas && !v.photoCadreBas && <span class="velo-bas">{T(`Existe en cadre bas${v.cadreBasNom ? ` (${v.cadreBasNom})` : ''} ; la photo montre l’autre version.`, `Comes in a step-through version${v.cadreBasNom ? ` (${v.cadreBasNom})` : ''}; the photo shows the other one.`)}</span>}
   {v.categories[0] === 'pliant' && <span class="velo-note">{v.plie ? T(`Plié : ${v.plie.fr}`, `Folded: ${v.plie.en}`) : T('Plié : cotes non publiées', 'Folded size not published')}</span>}
+  {!deplie && <span class="velo-voir">{voir}</span>}
   {deplie && (
     <details class="velo-plus">
-      <summary aria-label={T(`Toute la fiche : ${nomVelo(v)}`, `Full details: ${nomVelo(v)}`)}>{T('Toute la fiche', 'Full details')}</summary>
-      <dl>{lignes(v, lang).map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
-      <p><a href={`${route('comparatif-velo-electrique', lang)}?a=${v.id}`}>{T('Le comparer à un autre vélo', 'Compare it with another bike')}</a></p>
-      <p>{T('Lu sur', 'Read on')} <a href={v.url} rel="nofollow noopener" target="_blank">{luSur(v, lang)}</a>, {displayDate(v.lu, LANG_TAGS[lang])}{v.prixUrl && <> ; {T('prix : ', 'price: ')}<a href={v.prixUrl} rel="nofollow noopener" target="_blank">{T('boutique européenne de la marque', 'the brand’s European shop')}</a></>}. {v.carte?.[lang]} {T('Photo : ', 'Photo: ')}<a href={v.photo.source} rel="nofollow noopener" target="_blank">{v.photo.auteur}</a>, <a href={v.photo.licenceUrl} rel="nofollow noopener" target="_blank">{v.photo.licence}</a>.</p>
+      <summary class="velo-voir" aria-label={T(`Voir la fiche : ${nomVelo(v)}`, `See the full sheet: ${nomVelo(v)}`)}>{voir}</summary>
+      <div data-fiche>
+        {v.carte && <p>{v.carte[lang]}</p>}
+        <dl>{lignes(v, lang).map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}
+          <div><dt>Source</dt><dd><a href={v.url} rel="nofollow noopener" target="_blank">{luSur(v, lang)}</a>, {displayDate(v.lu, LANG_TAGS[lang])}</dd></div>
+          {v.prixUrl && <div><dt>{T('Prix lu sur', 'Price read on')}</dt><dd><a href={v.prixUrl} rel="nofollow noopener" target="_blank">{T('la boutique européenne de la marque', 'the brand’s European shop')}</a></dd></div>}
+          <div><dt>Photo</dt><dd><a href={v.photo.source} rel="nofollow noopener" target="_blank">{v.photo.auteur}</a>, <a href={v.photo.licenceUrl} rel="nofollow noopener" target="_blank">{v.photo.licence}</a></dd></div>
+        </dl>
+        <a class="bouton" href={`${route('comparatif-velo-electrique', lang)}?a=${v.id}`}>{T('Le comparer à un autre vélo', 'Compare it with another bike')}</a>
+      </div>
     </details>
   )}
 </Cadre>

@@ -7,7 +7,7 @@ export interface Photo { fichier: string; largeur: number; hauteur: number; alt:
 export interface Velo {
   id: string; n: number;
   /** Chemin de la fiche dans chaque langue (vérifié au build contre les routes) ; null = pas de page : le vélo vit dans le
-   *  catalogue (/fr/tous-les-velos/#id, panneau dépliable). `en: null` : fiche en français seulement. */
+   *  catalogue (/fr/tous-les-velos/#id, fenêtre ouverte par la carte). `en: null` : fiche en français seulement. */
   chemin: { fr: string; en: string | null } | null;
   marque: string; marqueId: string; modele: string; millesime: string | null;
   categories: Categorie[];

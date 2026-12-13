@@ -163,11 +163,17 @@ main td[data-long] { text-align: left; }
   .velo-chiffres { display: flex; flex-wrap: wrap; align-content: start; gap: 0 .75rem; margin-block: .15rem .7rem; font-size: .9375rem; color: var(--color-navy-800); font-variant-numeric: tabular-nums; }
   .velo-chiffres > span { white-space: nowrap; }
   .velo-bas { display: none; } [data-bas-actif] .velo-bas, .velo-note { display: block; margin-bottom: .6rem; font-size: .8125rem; line-height: 1.35; color: var(--color-navy-700); }
-  .velo-plus { border-top: 1px solid var(--color-navy-200); padding-block: .5rem .6rem; font-size: .875rem; }
-  .velo-plus summary { cursor: pointer; font-weight: 600; color: var(--color-bleu); }
-  .velo-plus dl { margin: .5rem 0; } .velo-plus dl > div { border-bottom: 1px solid var(--color-navy-100); padding-block: .25rem; }
-  .velo-plus dt { font-size: .8125rem; color: var(--color-navy-700); } .velo-plus dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
-  .velo-plus p { margin-top: .5rem; } .velo-plus a { text-decoration: underline; overflow-wrap: anywhere; }
+  .velo { position: relative; } .velo-voir { margin-top: auto; padding-bottom: .6rem; font-size: .875rem; font-weight: 600; color: var(--color-bleu); } .velo-plus { margin-top: auto; }
+  .velo-plus summary { cursor: pointer; list-style: none; } .velo-plus summary::-webkit-details-marker { display: none; }
+  .velo-plus:not([open]) summary::after { content: ""; position: absolute; inset: 0; } /* toute la carte est cliquable */
+  .velo:has(.velo-plus):hover { border-color: var(--color-accent-500); }
+  [data-fiche] { font-size: .9375rem; } [data-fiche] dl { margin-block: .75rem 0; } [data-fiche] dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; border-top: 1px solid var(--color-navy-200); padding-block: .45rem; }
+  [data-fiche] dt { color: var(--color-navy-700); } [data-fiche] dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; } [data-fiche] dd a { text-decoration: underline; }
+  .velo-fenetre { width: min(720px, calc(100vw - 1.5rem)); max-height: calc(100dvh - 1.5rem); margin: auto; padding: 0; border: 0; border-top: 6px solid var(--color-bleu); border-radius: .5rem; overflow-y: auto; background: #fff; color: var(--color-navy-900); }
+  .velo-fenetre::backdrop { background: rgb(2 6 23 / .7); } .velo-fenetre [data-contenu] { padding: 0 1.25rem 1.25rem; }
+  .velo-fenetre img { width: calc(100% + 2.5rem); max-width: none; height: auto; aspect-ratio: 4 / 3; max-height: 55dvh; object-fit: contain; margin: 0 -1.25rem 1rem; background: var(--color-navy-50); }
+  .velo-fenetre h2 { font-size: 1.5rem; line-height: 1.2; } .velo-fenetre .velo-prix { display: block; font-size: 1.75rem; } .velo-fenetre .velo-chiffres { font-size: 1.0625rem; } .velo-fenetre .bouton { display: block; text-align: center; }
+  .velo-fenetre [data-fermer] { position: sticky; top: .6rem; float: right; z-index: 1; width: 2.75rem; height: 2.75rem; margin: .6rem .6rem -3.35rem 0; border-radius: 99rem; background: var(--color-bleu); color: #fff; font-size: 1.6rem; line-height: 1; }
   .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--color-accent-500); }
   .duo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--color-navy-50); }
   .duo + .velo-nom { margin-top: .6rem; }

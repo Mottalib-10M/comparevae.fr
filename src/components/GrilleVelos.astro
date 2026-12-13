@@ -41,13 +41,28 @@ const filtre = vs.length > 4;
     <p data-vide hidden class="mt-3 text-navy-900">{T('Aucun vélo ne répond à tous ces choix. Montez le budget ou retirez un filtre.', 'No bike meets all these choices. Raise the budget or remove a filter.')}</p>
     <div class="velos mt-3" data-cartes>{vs.map((v, i) => <VeloCarte v={v} lang={lang} panneau={complet} eager={i < 4} titre="h2" />)}</div>
   </div>
+  {complet && <dialog data-fenetre class="velo-fenetre" aria-labelledby="fenetre-nom"><button type="button" data-fermer aria-label={T('Fermer', 'Close')}>×</button><div data-contenu></div></dialog>}
   <p class="mt-3 text-sm text-navy-700">{T('Prix public lu chez chaque marque ; autonomie estimée en mode mixte, avec la même règle pour tous.', 'List price read on each brand’s site; range estimated in mixed mode with one rule for all.')}</p>
 </div>
 <script>
   const simple = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   document.querySelectorAll<HTMLElement>('[data-grille]').forEach((g) => {
     const f = g.querySelector('form'), boite = g.querySelector<HTMLElement>('[data-cartes]')!;
-    const ouvrir = () => { const c = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = c && c.closest('[data-grille]') === g ? c.querySelector('details') : null; if (d) { d.open = true; c && c.scrollIntoView({ block: 'center' }); } };
+    // Vélo sans page : sa fiche s'ouvre dans une fenêtre, au clic sur la carte ou par un lien #id.
+    const fenetre = g.querySelector<HTMLDialogElement>('[data-fenetre]');
+    const montrer = (c: HTMLElement) => {
+      const fiche = c.querySelector('[data-fiche]');
+      if (!fenetre || !fiche) return;
+      const photo = c.querySelector('img')!.cloneNode() as HTMLImageElement; photo.sizes = '(max-width: 760px) 100vw, 720px'; photo.loading = 'eager'; photo.className = '';
+      const nom = document.createElement('h2'); nom.id = 'fenetre-nom'; nom.textContent = c.dataset.nom!;
+      fenetre.querySelector('[data-contenu]')!.replaceChildren(photo, nom, ...['.velo-prix', '.velo-chiffres'].map((s) => c.querySelector(s)!.cloneNode(true)), fiche.cloneNode(true));
+      fenetre.showModal(); fenetre.scrollTop = 0;
+    };
+    boite.addEventListener('click', (e) => { const s = (e.target as HTMLElement).closest('summary'); if (s && fenetre) { e.preventDefault(); montrer(s.closest<HTMLElement>('.velo')!); } });
+    fenetre?.addEventListener('click', (e) => { if (e.target === fenetre || (e.target as HTMLElement).closest('[data-fermer]')) fenetre.close(); });
+    // L'ancre est retirée à la fermeture : le même lien rouvre la fenêtre.
+    fenetre?.addEventListener('close', () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); });
+    const ouvrir = () => { const c = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (c && boite.contains(c)) { c.scrollIntoView({ block: 'center' }); montrer(c); } };
     ouvrir(); addEventListener('hashchange', ouvrir);
     if (!f) return;
     const ch = (k: string) => f.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-f="${k}"]`), val = (k: string) => ch(k)?.value ?? '';
