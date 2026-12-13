@@ -22,6 +22,7 @@ const filtre = vs.length > 4;
   {filtre && (
     <form class="filtres" aria-label={T('Filtrer et trier les vélos', 'Filter and sort the bikes')}>
       {complet && <label class="large">{T('Chercher un modèle', 'Search a model')}<input type="search" data-f="q" placeholder={T('Moustache, cargo, S6…', 'Moustache, cargo, S6…')} autocomplete="off" /></label>}
+      <button type="button" class="volet" aria-expanded="false">{T('Filtrer et trier', 'Filter and sort')}</button>
       {budgets.length > 0 && <label>{T('Budget', 'Budget')}<select data-f="budget" class="champ-liste"><option value="">{T('Tous les prix', 'Any price')}</option>{budgets.map((g) => <option value={g}>{T('jusqu’à', 'up to')} {formatMoney(g, 0, lang)}</option>)}</select></label>}
       {complet && <label>{T('Type', 'Type')}<select data-f="type" class="champ-liste"><option value="">{T('Tous les types', 'All types')}</option>{types.map((t) => <option value={t}>{TYPES[t][fr ? 0 : 1]}</option>)}</select></label>}
       {marques.length > 2 && <label>{T('Marque', 'Brand')}<select data-f="marque" class="champ-liste"><option value="">{T('Toutes', 'All')}</option>{marques.map((m) => <option value={m}>{MARQUES[m].nom}</option>)}</select></label>}
@@ -66,6 +67,8 @@ const filtre = vs.length > 4;
     };
     const q = new URLSearchParams(location.search); let lu = false;
     ['q', 'budget', 'type', 'marque', 'auto', 'bas', 'tri'].forEach((k) => { const v = q.get(k), c = ch(k); if (v && c) { c.value = v; if (c.value !== v) c.value = ''; lu = true; } });
+    const volet = f.querySelector<HTMLButtonElement>('.volet');
+    volet?.addEventListener('click', () => volet.setAttribute('aria-expanded', String(volet.getAttribute('aria-expanded') !== 'true')));
     f.addEventListener('submit', (e) => e.preventDefault());
     f.addEventListener('input', faire);
     if (lu) faire();

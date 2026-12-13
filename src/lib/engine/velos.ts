@@ -22,6 +22,10 @@ export interface Velo {
   poidsKg: number | null;
   vitesseKmh: number; puissanceW: number;
   url: string; lu: string;
+  /** Prix lu ailleurs que sur `url` (boutique de la marque). */
+  prixUrl?: string;
+  /** Revendeur français où prix et fiche ont été lus, quand la marque n'affiche pas de prix lisible ; sinon la marque. */
+  vendeur?: string;
   note?: { fr: string; en: string };
   /** Précision affichée sous la photo (version photographiée, format). */
   carte?: { fr: string; en: string };
@@ -37,6 +41,8 @@ export interface Velo {
 }
 export const VELOS = (DATA.velos as unknown as Velo[]).slice().sort((a, b) => a.n - b.n);
 export const MARQUES = DATA.marques as unknown as Record<string, { nom: string; url: string; /** Recherches Google par mois, tranche basse (Keyword Planner, France, 12/12/2026) ; absent = non mesuré. */ recherches?: number }>;
+/** Où le prix et la fiche ont été lus : « le site de Tern » ou « le site du revendeur My-Vélo ». */
+export const luSur = (v: Velo, l: 'fr' | 'en') => (v.vendeur ? (l === 'fr' ? `le site du revendeur ${v.vendeur}` : `the website of the dealer ${v.vendeur}`) : l === 'fr' ? `le site de ${MARQUES[v.marqueId].nom}` : `the website of ${MARQUES[v.marqueId].nom}`);
 export const nomVelo = (v: Velo) => `${v.marque} ${v.modele}`;
 /** Adresse d'un vélo : sa fiche dans la langue, sinon sa carte dans le catalogue. */
 export const CATALOGUE = { fr: '/fr/tous-les-velos/', en: '/en/all-e-bikes-france/' } as const;
@@ -51,12 +57,12 @@ export const parMarque = (m: string) => VELOS.filter((v) => v.marqueId === m);
 const mediane = (xs: number[]) => { const s = xs.slice().sort((a, b) => a - b); const m = Math.floor(s.length / 2); return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : NaN; };
 /**
  * Consommation de référence du site, en Wh/km, tirée des annonces des marques elles-mêmes : pour chaque vélo qui publie
- * une autonomie, capacité ÷ autonomie la plus longue (assistance la plus faible) et capacité ÷ autonomie la plus courte
+ * une autonomie en fourchette, capacité ÷ autonomie la plus longue (assistance la plus faible) et capacité ÷ autonomie la plus courte
  * (assistance la plus forte). On garde la médiane de chaque colonne, sur tous les vélos ; « mixte » est leur moyenne.
  * Ainsi tous les vélos sont mesurés avec la même règle, quelle que soit la façon dont leur marque compte.
  */
 export function consoReference() {
-  const avec = VELOS.filter((v): v is Velo & { wh: number } => !!v.wh && !!v.autonomie && v.autonomie[0] > 0 && v.autonomie[1] > 0);
+  const avec = VELOS.filter((v): v is Velo & { wh: number } => !!v.wh && !!v.autonomie && v.autonomie[0] > 0 && v.autonomie[1] > v.autonomie[0]);
   const eco = mediane(avec.map((v) => v.wh / v.autonomie![1]));
   const fort = mediane(avec.map((v) => v.wh / v.autonomie![0]));
   return { eco, mixte: (eco + fort) / 2, fort, n: avec.length };

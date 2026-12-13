@@ -1,6 +1,7 @@
 import { defineGuide } from '../lib/guide-types';
+import { ids } from './_cat';
 export default defineGuide({
-  id: 'speed-bike', group: 'regles', order: 3, mini: 'statut', tool: 'mini', outil: { kmh: 45 },
+  id: 'speed-bike', group: 'regles', order: 3, velos: ids('speed'), mini: 'statut', tool: 'mini', outil: { kmh: 45 },
   related: ['debridage-velo-electrique', 'assurance-velo-electrique', 'fatbike-electrique'],
   sources: ['sp_immat', 'paris_speedbike', 'sp_assurance', 'dgccrf_debridage'],
   fr: {

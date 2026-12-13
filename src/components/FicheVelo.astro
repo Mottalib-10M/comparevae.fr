@@ -1,7 +1,7 @@
 ---
 /** Fiche d'un vélo : grande photo et résumé côte à côte (prix, trois chiffres, points forts et faibles), puis la fiche
  *  technique, les versions et les résultats déjà calculés. Aucun simulateur : le duel à deux vélos a sa propre page. */
-import { velo, VELOS, MARQUES, R, autonomie, autoVelo, prixParWh, coutRecharge, type Velo, type VeloWh } from '../lib/engine';
+import { velo, VELOS, luSur, R, autonomie, autoVelo, prixParWh, coutRecharge, type Velo, type VeloWh } from '../lib/engine';
 import { formatMoney, formatNumber, displayDate } from '../lib/format';
 import { fortsFaibles, kg, lignes, type as typeVelo } from '../lib/duel';
 import { route } from '../i18n/routes';
@@ -47,7 +47,7 @@ const calculs: Array<[string, string]> = w === null ? [] : [
   <section aria-labelledby="t-fiche">
     <h2 id="t-fiche" class="titre-section text-xl font-bold text-navy-900">{T('Fiche technique', 'Spec sheet')}</h2>
     <dl class="lignes">{lignes(v, lang).map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
-    <p class="mt-2 text-sm text-navy-700">{T('Lu sur', 'Read on')} <a href={v.url} rel="nofollow noopener" target="_blank" class="underline">{T('le site de', 'the website of')} {MARQUES[v.marqueId].nom}</a> {T('le', 'on')} <time datetime={v.lu}>{displayDate(v.lu, LANG_TAGS[lang])}</time>{v.millesime ? T(`, millésime ${v.millesime}`, `, ${v.millesime} model year`) : ''}.</p>
+    <p class="mt-2 text-sm text-navy-700">{T('Lu sur', 'Read on')} <a href={v.url} rel="nofollow noopener" target="_blank" class="underline">{luSur(v, lang)}</a> {T('le', 'on')} <time datetime={v.lu}>{displayDate(v.lu, LANG_TAGS[lang])}</time>{v.millesime ? T(`, millésime ${v.millesime}`, `, ${v.millesime} model year`) : ''}.</p>
   </section>
   <section aria-labelledby="t-calculs">
     <h2 id="t-calculs" class="titre-section text-xl font-bold text-navy-900">{T('À l’usage : déjà calculé', 'In use: already worked out')}</h2>

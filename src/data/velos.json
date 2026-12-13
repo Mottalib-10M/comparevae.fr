@@ -49,6 +49,93 @@
   "canyon": {
    "nom": "Canyon",
    "url": "https://www.canyon.com/fr-fr"
+  },
+  "trek": {
+   "nom": "Trek",
+   "url": "https://www.trekbikes.com/fr/fr_FR/",
+   "recherches": 1000
+  },
+  "cowboy": {
+   "nom": "Cowboy",
+   "url": "https://fr.cowboy.com",
+   "recherches": 100
+  },
+  "riese-mueller": {
+   "nom": "Riese & Müller",
+   "url": "https://www.r-m.de/fr/",
+   "recherches": 100
+  },
+  "urban-arrow": {
+   "nom": "Urban Arrow",
+   "url": "https://urbanarrow.com/fr"
+  },
+  "kalkhoff": {
+   "nom": "Kalkhoff",
+   "url": "https://www.kalkhoff-bikes.com/fr_fr/"
+  },
+  "stromer": {
+   "nom": "Stromer",
+   "url": "https://www.stromerbike.com/fr"
+  },
+  "chike": {
+   "nom": "Chike",
+   "url": "https://chike.de/fr/"
+  },
+  "ca-go": {
+   "nom": "Ca Go",
+   "url": "https://www.cagobike.com/fr"
+  },
+  "stevens": {
+   "nom": "Stevens",
+   "url": "https://www.stevensbikes.de/fr/fr/"
+  },
+  "winora": {
+   "nom": "Winora",
+   "url": "https://www.winora.com/fr-fr"
+  },
+  "heybike": {
+   "nom": "Heybike",
+   "url": "https://eu.heybike.com/fr"
+  },
+  "tenways": {
+   "nom": "Tenways",
+   "url": "https://www.tenways.com/fr"
+  },
+  "lovens": {
+   "nom": "Lovens",
+   "url": "https://lovensbikes.com/fr/"
+  },
+  "vello": {
+   "nom": "Vello",
+   "url": "https://vello.bike/fr"
+  },
+  "ampler": {
+   "nom": "Ampler",
+   "url": "https://amplerbikes.com"
+  },
+  "super": {
+   "nom": "Super Bicycles",
+   "url": "https://super-bicycles.com/de-eu"
+  },
+  "victoria": {
+   "nom": "Victoria",
+   "url": "https://www.victoria-bikes.com/fr/"
+  },
+  "brekr": {
+   "nom": "Brekr",
+   "url": "https://www.brekr.com/fr/"
+  },
+  "kobra": {
+   "nom": "Kobra",
+   "url": "https://kobrabikes.fr"
+  },
+  "orbea": {
+   "nom": "Orbea",
+   "url": "https://www.orbea.com/fr-fr/"
+  },
+  "scott": {
+   "nom": "Scott",
+   "url": "https://www.scott-sports.com/fr/fr/"
   }
  },
  "velos": [
@@ -789,6 +876,1844 @@
    "cadreBasPrix": {
     "fr": "version cadre bas, prix de la fiche",
     "en": "step-through version, price shown"
+   }
+  },
+  {
+   "id": "trek-verve-plus",
+   "n": 14,
+   "chemin": null,
+   "marque": "Trek",
+   "marqueId": "trek",
+   "modele": "Verve+ 3 Lowstep",
+   "millesime": "3e génération",
+   "categories": [
+    "ville",
+    "trekking"
+   ],
+   "cadreBas": true,
+   "prix": 3459,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Performance Line",
+    "position": "pedalier",
+    "coupleNm": 75
+   },
+   "wh": 545,
+   "whMax": 800,
+   "autonomie": null,
+   "poidsKg": 26.59,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.materiel-velo.com/1881864-velo-urbain-electrique-trek-verve-3-lowstep-3e-gen-545wh.html",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/trek-verve-plus.webp",
+    "largeur": 1000,
+    "hauteur": 800,
+    "alt": {
+     "fr": "Trek Verve+ noir à cadre bas, sacoches à l’arrière, sur une pelouse",
+     "en": "Black step-through Trek Verve+ with rear panniers on a lawn"
+    },
+    "auteur": "Jarle Hammen Knudsen (dubidubno)",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Trek_Verve_e-bike.jpg"
+   },
+   "photoCadreBas": true,
+   "vendeur": "Matériel-vélo"
+  },
+  {
+   "id": "cowboy-cross",
+   "n": 15,
+   "chemin": null,
+   "marque": "Cowboy",
+   "marqueId": "cowboy",
+   "modele": "Cross",
+   "millesime": null,
+   "categories": [
+    "ville",
+    "trekking"
+   ],
+   "cadreBas": true,
+   "prix": 3999,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Moteur Cowboy dans le moyeu arrière",
+    "position": "roue_ar",
+    "coupleNm": 45
+   },
+   "wh": 540,
+   "whMax": null,
+   "autonomie": [
+    60,
+    120
+   ],
+   "poidsKg": 27.9,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://fr.cowboy.com/products/e-bike-cowboy-cross",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/cowboy-cross.webp",
+    "largeur": 1000,
+    "hauteur": 1333,
+    "alt": {
+     "fr": "Cowboy Cross vu de face, fourche et tige de selle suspendues",
+     "en": "Cowboy Cross seen from the front, suspended fork and seatpost"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cowbow,_Cycling_World_Europe_2025,_Meerbusch_%28P1045216%29.jpg"
+   },
+   "cadreBasNom": "Cross ST",
+   "cadreBasPrix": {
+    "fr": "Cross ST, même prix",
+    "en": "Cross ST, same price"
+   }
+  },
+  {
+   "id": "urban-arrow-family",
+   "n": 16,
+   "chemin": null,
+   "marque": "Urban Arrow",
+   "marqueId": "urban-arrow",
+   "modele": "Family",
+   "millesime": null,
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": true,
+   "prix": 4999,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Active Line",
+    "position": "pedalier",
+    "coupleNm": 50
+   },
+   "wh": null,
+   "whMax": null,
+   "autonomie": [
+    50,
+    50
+   ],
+   "poidsKg": 50,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://urbanarrow.com/fr/velos-family/family",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/urban-arrow-family.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Biporteur Urban Arrow Family, caisse brune et siège bébé, sur un stand",
+     "en": "Urban Arrow Family front-box bike with brown box and baby seat on a stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Urban_Arrow,_Cyclingworld_Europe_2025,_Meerbusch_%28P1045016%29.jpg"
+   },
+   "photoCadreBas": true
+  },
+  {
+   "id": "tenways-cgo600-pro",
+   "n": 17,
+   "chemin": null,
+   "marque": "Tenways",
+   "marqueId": "tenways",
+   "modele": "CGO600 Pro",
+   "millesime": null,
+   "categories": [
+    "ville"
+   ],
+   "cadreBas": false,
+   "prix": 1799,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Mivice M070, moyeu arrière",
+    "position": "roue_ar",
+    "coupleNm": 40
+   },
+   "wh": 360,
+   "whMax": null,
+   "autonomie": [
+    100,
+    100
+   ],
+   "poidsKg": 16,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.tenways.com/fr/products/cgo600-pro",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/tenways-cgo600-pro.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Tenways CGO600 Pro vert clair, cadre droit, devant un immeuble",
+     "en": "Pale green Tenways CGO600 Pro with a straight frame in front of a building"
+    },
+    "auteur": "Ytteroy",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Tenways_CGO600_Pro_Avocado_Green.jpg"
+   }
+  },
+  {
+   "id": "heybike-helio-f",
+   "n": 18,
+   "chemin": null,
+   "marque": "Heybike",
+   "marqueId": "heybike",
+   "modele": "Helio F",
+   "millesime": null,
+   "categories": [
+    "pliant",
+    "ville"
+   ],
+   "cadreBas": false,
+   "prix": 1399,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Moteur dans le moyeu arrière, 250 W",
+    "position": "roue_ar",
+    "coupleNm": null
+   },
+   "wh": 360,
+   "whMax": null,
+   "autonomie": [
+    80,
+    120
+   ],
+   "poidsKg": 18,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://eu.heybike.com/fr/products/helio-f-vintage-edition",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/heybike-helio-f.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Heybike Helio F pliant, décor multicolore, déplié sur un salon",
+     "en": "Heybike Helio F folding bike with a multicolour finish, unfolded at a show"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Heybike_Helio_F_x_malarko,_Eurobike_2025,_Frankfurt_am_Main_%28P1048238%29.jpg"
+   },
+   "carte": {
+    "fr": "Photo : série décorée par un artiste, même vélo et même prix que l’édition vintage.",
+    "en": "Photo: artist edition, same bike and price as the vintage edition."
+   },
+   "plie": {
+    "fr": "90 × 52 × 66 cm",
+    "en": "90 × 52 × 66 cm"
+   }
+  },
+  {
+   "id": "orbea-diem",
+   "n": 19,
+   "chemin": null,
+   "marque": "Orbea",
+   "marqueId": "orbea",
+   "modele": "Diem 30",
+   "millesime": "2027",
+   "categories": [
+    "ville",
+    "trekking"
+   ],
+   "cadreBas": false,
+   "prix": 3499,
+   "prixMax": 5599,
+   "moteur": {
+    "nom": "Shimano EP6",
+    "position": "pedalier",
+    "coupleNm": 85
+   },
+   "wh": 540,
+   "whMax": null,
+   "autonomie": null,
+   "poidsKg": null,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://my-velo.fr/velos-a-assistance-electrique/32037-velo-electrique-orbea-diem-30-2027.html",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/orbea-diem.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Orbea Diem blanc cassé, sacoche à l’arrière, devant un fourgon Orbea",
+     "en": "Off-white Orbea Diem with a rear pannier in front of an Orbea van"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Orbea,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170850%29.jpg"
+   },
+   "vendeur": "My-Vélo"
+  },
+  {
+   "id": "specialized-turbo-vado-3",
+   "n": 20,
+   "chemin": null,
+   "marque": "Specialized",
+   "marqueId": "specialized",
+   "modele": "Turbo Vado 3 4.0",
+   "millesime": null,
+   "categories": [
+    "ville",
+    "trekking"
+   ],
+   "cadreBas": true,
+   "prix": 4199,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Specialized 3.1",
+    "position": "pedalier",
+    "coupleNm": 105
+   },
+   "wh": 840,
+   "whMax": null,
+   "autonomie": [
+    150,
+    150
+   ],
+   "poidsKg": 28.55,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.specialized.com/fr/fr/turbo-vado-3-40/p/4222130",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/specialized-turbo-vado-3.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Specialized Turbo Vado 3 gris à cadre bas, devant une image de parc",
+     "en": "Grey step-through Specialized Turbo Vado 3 in front of a park picture"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045275%29.jpg"
+   },
+   "photoCadreBas": true
+  },
+  {
+   "id": "specialized-turbo-tero-x",
+   "n": 21,
+   "chemin": null,
+   "marque": "Specialized",
+   "marqueId": "specialized",
+   "modele": "Turbo Tero X 5.0",
+   "millesime": null,
+   "categories": [
+    "trekking",
+    "vtt"
+   ],
+   "cadreBas": false,
+   "prix": 5199,
+   "prixMax": 6199,
+   "moteur": {
+    "nom": "Specialized 2.0",
+    "position": "pedalier",
+    "coupleNm": 70
+   },
+   "wh": 710,
+   "whMax": null,
+   "autonomie": null,
+   "poidsKg": 27.15,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.specialized.com/fr/fr/turbo-tero-x-50/p/4221945",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/specialized-turbo-tero-x.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Specialized Turbo Tero X tout suspendu, sacoche arrière, devant un mur végétal",
+     "en": "Full-suspension Specialized Turbo Tero X with a rear pannier in front of a green wall"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Specialized,_VELO_2025,_Berlin_%28P1047022%29.jpg"
+   }
+  },
+  {
+   "id": "specialized-porto",
+   "n": 22,
+   "chemin": null,
+   "marque": "Specialized",
+   "marqueId": "specialized",
+   "modele": "Turbo Porto",
+   "millesime": null,
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": true,
+   "prix": 4999,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Specialized 2.2 Cargo",
+    "position": "pedalier",
+    "coupleNm": 90
+   },
+   "wh": 710,
+   "whMax": null,
+   "autonomie": null,
+   "poidsKg": 39.6,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.specialized.com/fr/fr/turbo-porto/p/4206097",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/specialized-porto.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Longtail Specialized Turbo Porto gris, caisse de fleurs sur le porte-bagages",
+     "en": "Grey Specialized Turbo Porto longtail with a flower crate on the rack"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045274%29.jpg"
+   },
+   "photoCadreBas": true
+  },
+  {
+   "id": "cube-trike-family",
+   "n": 23,
+   "chemin": null,
+   "marque": "Cube",
+   "marqueId": "cube",
+   "modele": "Trike Family Hybrid 750",
+   "millesime": null,
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": true,
+   "prix": 7199,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Cargo Line",
+    "position": "pedalier",
+    "coupleNm": 85
+   },
+   "wh": 750,
+   "whMax": null,
+   "autonomie": null,
+   "poidsKg": 75,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.cube.eu/fr-fr/cube-trike-family-hybrid-750-swampgrey-n-reflex/789520",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/cube-trike-family.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Triporteur Cube Trike Family Hybrid, cabine pour enfants à l’arrière",
+     "en": "Cube Trike Family Hybrid three-wheeler with a child cabin at the back"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cube,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170875%29.jpg"
+   },
+   "photoCadreBas": true,
+   "carte": {
+    "fr": "Trois roues, enfants à l’arrière sous une capote.",
+    "en": "Three wheels, children at the back under a hood."
+   }
+  },
+  {
+   "id": "tern-quick-haul",
+   "n": 24,
+   "chemin": null,
+   "marque": "Tern",
+   "marqueId": "tern",
+   "modele": "Quick Haul P9",
+   "millesime": null,
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": true,
+   "prix": 3499,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Performance Line",
+    "position": "pedalier",
+    "coupleNm": 65
+   },
+   "wh": 400,
+   "whMax": null,
+   "autonomie": [
+    53,
+    105
+   ],
+   "poidsKg": 22.9,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.ternbicycles.com/fr/bikes/471/quick-haul-p9",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/tern-quick-haul.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Tern Quick Haul rouge, petites roues et panier arrière, sur un stand",
+     "en": "Red Tern Quick Haul with small wheels and a rear basket on a stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Velo_24,_Berlin_%28VB243502%29.jpg"
+   },
+   "photoCadreBas": true,
+   "prixUrl": "https://euwest.ternbicycles.com/fr/products/tern-quick-haul-p9"
+  },
+  {
+   "id": "tern-quick-haul-long",
+   "n": 25,
+   "chemin": null,
+   "marque": "Tern",
+   "marqueId": "tern",
+   "modele": "Quick Haul Long D9",
+   "millesime": null,
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": true,
+   "prix": 4100,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Cargo Line",
+    "position": "pedalier",
+    "coupleNm": 85
+   },
+   "wh": 400,
+   "whMax": null,
+   "autonomie": [
+    42,
+    85
+   ],
+   "poidsKg": 29.3,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.ternbicycles.com/fr/bikes/471/quick-haul-long-d9",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/tern-quick-haul-long.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Longtail Tern Quick Haul Long gris clair, siège et sacoches à l’arrière",
+     "en": "Light grey Tern Quick Haul Long longtail with rear seat and panniers"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Tern,_Cycling_World_Europe_2025,_Meerbusch_%28File1313-2%29.jpg"
+   },
+   "photoCadreBas": true,
+   "prixUrl": "https://euwest.ternbicycles.com/fr/products/tern-quick-haul-long-d9"
+  },
+  {
+   "id": "tern-orox",
+   "n": 26,
+   "chemin": null,
+   "marque": "Tern",
+   "marqueId": "tern",
+   "modele": "Orox S12",
+   "millesime": null,
+   "categories": [
+    "cargo",
+    "trekking"
+   ],
+   "cadreBas": false,
+   "prix": 6800,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Performance Line CX",
+    "position": "pedalier",
+    "coupleNm": 85
+   },
+   "wh": 800,
+   "whMax": null,
+   "autonomie": [
+    93,
+    161
+   ],
+   "poidsKg": 37.1,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.ternbicycles.com/fr/bikes/471/orox-s12-275",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/tern-orox.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Tern Orox à gros pneus, chargé de sacoches de voyage",
+     "en": "Fat-tyred Tern Orox loaded with touring bags"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Tern_Orox,_Eurobike_2025,_Frankfurt_am_Main_%28P1048254%29.jpg"
+   },
+   "prixUrl": "https://euwest.ternbicycles.com/fr/products/tern-orox-s12"
+  },
+  {
+   "id": "kalkhoff-entice-3",
+   "n": 27,
+   "chemin": null,
+   "marque": "Kalkhoff",
+   "marqueId": "kalkhoff",
+   "modele": "Entice 3 Season",
+   "millesime": null,
+   "categories": [
+    "trekking"
+   ],
+   "cadreBas": true,
+   "prix": 2999,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Performance Line CX",
+    "position": "pedalier",
+    "coupleNm": 120
+   },
+   "wh": 540,
+   "whMax": null,
+   "autonomie": null,
+   "poidsKg": 27.2,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.kalkhoff-bikes.com/fr_fr/entice-3-season",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/kalkhoff-entice-3.webp",
+    "largeur": 1000,
+    "hauteur": 667,
+    "alt": {
+     "fr": "Kalkhoff Entice 3 bleu sur un chemin de dunes",
+     "en": "Blue Kalkhoff Entice 3 on a path through dunes"
+    },
+    "auteur": "Lucia2025",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Kalkhoff_E-Bike_Entice_3.jpg"
+   }
+  },
+  {
+   "id": "kalkhoff-image-3",
+   "n": 28,
+   "chemin": null,
+   "marque": "Kalkhoff",
+   "marqueId": "kalkhoff",
+   "modele": "Image 3 Advance",
+   "millesime": null,
+   "categories": [
+    "ville",
+    "trekking"
+   ],
+   "cadreBas": true,
+   "prix": 2999,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Performance Line",
+    "position": "pedalier",
+    "coupleNm": 75
+   },
+   "wh": 540,
+   "whMax": null,
+   "autonomie": null,
+   "poidsKg": 28.8,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.kalkhoff-bikes.com/fr_fr/image-3-advance",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/kalkhoff-image-3.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Kalkhoff Image 3 Advance beige à cadre bas, sur un stand",
+     "en": "Beige step-through Kalkhoff Image 3 Advance on a stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045081%29.jpg"
+   },
+   "photoCadreBas": true
+  },
+  {
+   "id": "stromer-st5",
+   "n": 29,
+   "chemin": null,
+   "marque": "Stromer",
+   "marqueId": "stromer",
+   "modele": "ST5",
+   "millesime": null,
+   "categories": [
+    "speed"
+   ],
+   "cadreBas": false,
+   "prix": 11990,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Stromer SYNO Sport, moyeu arrière",
+    "position": "roue_ar",
+    "coupleNm": 48
+   },
+   "wh": 983,
+   "whMax": null,
+   "autonomie": [
+    180,
+    180
+   ],
+   "poidsKg": null,
+   "vitesseKmh": 45,
+   "puissanceW": 850,
+   "url": "https://www.stromerbike.com/fr/bikes/st5",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/stromer-st5.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Stromer ST5 gris, speedbike à 45 km/h, sur un salon",
+     "en": "Grey Stromer ST5, a 45 km/h speed pedelec, at a show"
+    },
+    "auteur": "Pokemonprime",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Stromer_ST5,_Electrify_Expo_Orlando.jpg"
+   }
+  },
+  {
+   "id": "rm-charger4",
+   "n": 30,
+   "chemin": null,
+   "marque": "Riese & Müller",
+   "marqueId": "riese-mueller",
+   "modele": "Charger4 GT",
+   "millesime": null,
+   "categories": [
+    "trekking",
+    "ville"
+   ],
+   "cadreBas": false,
+   "prix": 4349,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Performance Line CX",
+    "position": "pedalier",
+    "coupleNm": null
+   },
+   "wh": 625,
+   "whMax": null,
+   "autonomie": null,
+   "poidsKg": 28.6,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.r-m.de/fr/bikes/charger4/",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/rm-charger4.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Riese & Müller Charger4 GT bleu, porte-bagages avant et arrière",
+     "en": "Blue Riese & Müller Charger4 GT with front and rear racks"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Riese_%26_Mueller,_Cycling_World_Europe_2025,_Meerbusch_%28P1045291%29.jpg"
+   },
+   "carte": {
+    "fr": "Fin de série : la marque n’annonce plus que des stocks restants.",
+    "en": "End of line: the brand says only remaining stock is left."
+   }
+  },
+  {
+   "id": "rm-culture-mixte",
+   "n": 31,
+   "chemin": null,
+   "marque": "Riese & Müller",
+   "marqueId": "riese-mueller",
+   "modele": "Culture Mixte",
+   "millesime": null,
+   "categories": [
+    "ville"
+   ],
+   "cadreBas": true,
+   "prix": 4339,
+   "prixMax": 4539,
+   "moteur": {
+    "nom": "Bosch Performance Line SX",
+    "position": "pedalier",
+    "coupleNm": null
+   },
+   "wh": 400,
+   "whMax": null,
+   "autonomie": null,
+   "poidsKg": 21.8,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.r-m.de/fr/bikes/culture-mixte/",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/rm-culture-mixte.webp",
+    "largeur": 1000,
+    "hauteur": 671,
+    "alt": {
+     "fr": "Riese & Müller Culture Mixte rose à cadre ouvert",
+     "en": "Pink Riese & Müller Culture Mixte with an open frame"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045112%29.jpg"
+   },
+   "photoCadreBas": true
+  },
+  {
+   "id": "rm-delite4",
+   "n": 32,
+   "chemin": null,
+   "marque": "Riese & Müller",
+   "marqueId": "riese-mueller",
+   "modele": "Delite4 GT",
+   "millesime": null,
+   "categories": [
+    "trekking"
+   ],
+   "cadreBas": false,
+   "prix": 5829,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Performance Line CX",
+    "position": "pedalier",
+    "coupleNm": null
+   },
+   "wh": 750,
+   "whMax": null,
+   "autonomie": null,
+   "poidsKg": 30,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.r-m.de/fr/bikes/delite4/",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/rm-delite4.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Riese & Müller Delite4 GT vert, tout suspendu, sur un stand",
+     "en": "Green full-suspension Riese & Müller Delite4 GT on a stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Riese_und_Mueller,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170805%29.jpg"
+   },
+   "carte": {
+    "fr": "Fin de série : la marque n’annonce plus que des stocks restants.",
+    "en": "End of line: the brand says only remaining stock is left."
+   }
+  },
+  {
+   "id": "rm-delite5",
+   "n": 33,
+   "chemin": null,
+   "marque": "Riese & Müller",
+   "marqueId": "riese-mueller",
+   "modele": "Delite5",
+   "millesime": null,
+   "categories": [
+    "trekking"
+   ],
+   "cadreBas": false,
+   "prix": 7469,
+   "prixMax": 9679,
+   "moteur": {
+    "nom": "Bosch Performance Line CX",
+    "position": "pedalier",
+    "coupleNm": null
+   },
+   "wh": 800,
+   "whMax": null,
+   "autonomie": null,
+   "poidsKg": 31.6,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.r-m.de/fr/bikes/delite5/",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/rm-delite5.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Riese & Müller Delite5 doré, tout suspendu, batterie dans le cadre",
+     "en": "Gold full-suspension Riese & Müller Delite5 with the battery in the frame"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Riese_%26_Mueller,_Cycling_World_Europe_2025,_Meerbusch_%28P1045292%29.jpg"
+   },
+   "carte": {
+    "fr": "Photo : version à boîte Pinion.",
+    "en": "Photo: version with the Pinion gearbox."
+   }
+  },
+  {
+   "id": "chike-e-kids",
+   "n": 34,
+   "chemin": null,
+   "marque": "Chike",
+   "marqueId": "chike",
+   "modele": "E-Kids SE",
+   "millesime": null,
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": true,
+   "prix": 6999,
+   "prixMax": 7999,
+   "moteur": {
+    "nom": "Shimano E6100 Cargo",
+    "position": "pedalier",
+    "coupleNm": null
+   },
+   "wh": 418,
+   "whMax": 630,
+   "autonomie": null,
+   "poidsKg": 38,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://chike.de/fr/e-kids/",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/chike-e-kids.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Triporteur Chike E-Kids, cabine pour deux enfants à l’avant",
+     "en": "Chike E-Kids three-wheeler with a cabin for two children at the front"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Chike,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170906%29.jpg"
+   },
+   "photoCadreBas": true,
+   "carte": {
+    "fr": "Trois roues, qui s’inclinent dans les virages.",
+    "en": "Three wheels that lean into corners."
+   }
+  },
+  {
+   "id": "chike-e-cargo",
+   "n": 35,
+   "chemin": null,
+   "marque": "Chike",
+   "marqueId": "chike",
+   "modele": "E-Cargo SE",
+   "millesime": null,
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": true,
+   "prix": 6199,
+   "prixMax": 7199,
+   "moteur": {
+    "nom": "Shimano E6100 Cargo",
+    "position": "pedalier",
+    "coupleNm": null
+   },
+   "wh": 418,
+   "whMax": 630,
+   "autonomie": null,
+   "poidsKg": 38,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://chike.de/fr/e-cargo/",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/chike-e-cargo.webp",
+    "largeur": 1000,
+    "hauteur": 667,
+    "alt": {
+     "fr": "Triporteur Chike E-Cargo avec une tente de transport à l’avant",
+     "en": "Chike E-Cargo three-wheeler with a transport tent at the front"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Chike,_Velo_24,_Berlin_%28VB243534%29.jpg"
+   },
+   "photoCadreBas": true,
+   "carte": {
+    "fr": "Photo : avec la tente de transport, en option.",
+    "en": "Photo: with the optional transport tent."
+   }
+  },
+  {
+   "id": "ca-go-cs70",
+   "n": 36,
+   "chemin": null,
+   "marque": "Ca Go",
+   "marqueId": "ca-go",
+   "modele": "CS70",
+   "millesime": "Edition 5",
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": false,
+   "prix": 3990,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Performance Line SX",
+    "position": "pedalier",
+    "coupleNm": null
+   },
+   "wh": 400,
+   "whMax": 725,
+   "autonomie": null,
+   "poidsKg": null,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.cagobike.com/fr/model-overview/cs70_coastalblue",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/ca-go-cs70.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Ca Go CS70 bleu, sacoches à l’arrière et sac entre les roues",
+     "en": "Blue Ca Go CS70 with rear panniers and a bag between the wheels"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Ca_Go,_Cyclingworld_Europe_2025,_Meerbusch_%28P1045092%29.jpg"
+   }
+  },
+  {
+   "id": "ca-go-cs90",
+   "n": 37,
+   "chemin": null,
+   "marque": "Ca Go",
+   "marqueId": "ca-go",
+   "modele": "CS90 Allroad",
+   "millesime": "Edition 5",
+   "categories": [
+    "cargo",
+    "trekking"
+   ],
+   "cadreBas": false,
+   "prix": 4990,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Cargo Line",
+    "position": "pedalier",
+    "coupleNm": null
+   },
+   "wh": 545,
+   "whMax": 725,
+   "autonomie": null,
+   "poidsKg": null,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.cagobike.com/fr/model-overview/cs90allroad_ivygreen",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/ca-go-cs90.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Ca Go CS90 Allroad vert, glacière orange au centre du cadre",
+     "en": "Green Ca Go CS90 Allroad with an orange cool box in the frame"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045257%29.jpg"
+   }
+  },
+  {
+   "id": "ca-go-cs150",
+   "n": 38,
+   "chemin": null,
+   "marque": "Ca Go",
+   "marqueId": "ca-go",
+   "modele": "CS150",
+   "millesime": "Edition 5",
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": false,
+   "prix": 4890,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Cargo Line",
+    "position": "pedalier",
+    "coupleNm": null
+   },
+   "wh": 545,
+   "whMax": 725,
+   "autonomie": null,
+   "poidsKg": null,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.cagobike.com/fr/model-overview/cs150_activemintblue",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/ca-go-cs150.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Ca Go CS150 bleu, siège enfant à l’arrière et caisse au centre",
+     "en": "Blue Ca Go CS150 with a rear child seat and a crate in the middle"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Ca_Go,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170968%29.jpg"
+   }
+  },
+  {
+   "id": "stevens-e-maverick",
+   "n": 39,
+   "chemin": null,
+   "marque": "Stevens",
+   "marqueId": "stevens",
+   "modele": "E-Maverick AM 7.4.3",
+   "millesime": null,
+   "categories": [
+    "vtt"
+   ],
+   "cadreBas": false,
+   "prix": 6499,
+   "prixMax": 9499,
+   "moteur": {
+    "nom": "TQ HPR60",
+    "position": "pedalier",
+    "coupleNm": 60
+   },
+   "wh": 360,
+   "whMax": null,
+   "autonomie": null,
+   "poidsKg": 18.2,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.stevensbikes.de/fr/fr/e-fully-light-assist/e-maverick-am-7.4.3",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/stevens-e-maverick.webp",
+    "largeur": 1000,
+    "hauteur": 668,
+    "alt": {
+     "fr": "VTT tout suspendu Stevens E-Maverick AM brun, sur un stand",
+     "en": "Brown Stevens E-Maverick AM full-suspension mountain bike on a stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Stevens,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170852%29.jpg"
+   },
+   "carte": {
+    "fr": "Photo : version 9.4.3, même cadre.",
+    "en": "Photo: 9.4.3 version, same frame."
+   }
+  },
+  {
+   "id": "winora-yakun",
+   "n": 40,
+   "chemin": null,
+   "marque": "Winora",
+   "marqueId": "winora",
+   "modele": "Yakun R5 Pro ABS",
+   "millesime": null,
+   "categories": [
+    "trekking",
+    "ville"
+   ],
+   "cadreBas": true,
+   "prix": 5299,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Performance Line CX",
+    "position": "pedalier",
+    "coupleNm": 85
+   },
+   "wh": 800,
+   "whMax": null,
+   "autonomie": null,
+   "poidsKg": null,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.winora.com/fr-fr/products/yakun-r5-pro-abs-wiit1",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/winora-yakun.webp",
+    "largeur": 1000,
+    "hauteur": 667,
+    "alt": {
+     "fr": "Winora Yakun gris clair à fourche suspendue, en vitrine",
+     "en": "Light grey Winora Yakun with a suspension fork in a display case"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Winora,_Cyclingworld_Europe_2024,_Meerbusch_%28P1180009%29.jpg"
+   }
+  },
+  {
+   "id": "tenways-cgo009",
+   "n": 41,
+   "chemin": null,
+   "marque": "Tenways",
+   "marqueId": "tenways",
+   "modele": "CGO009",
+   "millesime": null,
+   "categories": [
+    "ville"
+   ],
+   "cadreBas": false,
+   "prix": 1899,
+   "prixMax": 2199,
+   "moteur": {
+    "nom": "Tenways C9, moyeu arrière",
+    "position": "roue_ar",
+    "coupleNm": 45
+   },
+   "wh": 374.4,
+   "whMax": null,
+   "autonomie": [
+    85,
+    85
+   ],
+   "poidsKg": 21,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.tenways.com/fr/products/cgo009",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/tenways-cgo009.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Tenways CGO009 blanc à cadre droit, sur un stand sombre",
+     "en": "White Tenways CGO009 with a straight frame on a dark stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Eurobike_2025,_Frankfurt_am_Main_%28P1048225%29.jpg"
+   }
+  },
+  {
+   "id": "tenways-ago-t",
+   "n": 42,
+   "chemin": null,
+   "marque": "Tenways",
+   "marqueId": "tenways",
+   "modele": "AGO T",
+   "millesime": null,
+   "categories": [
+    "ville",
+    "trekking"
+   ],
+   "cadreBas": true,
+   "prix": 2699,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bafang M420",
+    "position": "pedalier",
+    "coupleNm": 80
+   },
+   "wh": 504,
+   "whMax": null,
+   "autonomie": [
+    100,
+    100
+   ],
+   "poidsKg": 30,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.tenways.com/fr/products/ago-t",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/tenways-ago-t.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Tenways AGO T vert foncé à cadre bas, sur un stand",
+     "en": "Dark green step-through Tenways AGO T on a stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045222%29.jpg"
+   },
+   "photoCadreBas": true
+  },
+  {
+   "id": "tenways-ago-air",
+   "n": 43,
+   "chemin": null,
+   "marque": "Tenways",
+   "marqueId": "tenways",
+   "modele": "AGO Air",
+   "millesime": null,
+   "categories": [
+    "ville"
+   ],
+   "cadreBas": false,
+   "prix": 2199,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Moteur central Tenways",
+    "position": "pedalier",
+    "coupleNm": 80
+   },
+   "wh": 561.6,
+   "whMax": null,
+   "autonomie": [
+    100,
+    100
+   ],
+   "poidsKg": 23.5,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.tenways.com/fr/products/ago-air",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/tenways-ago-air.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Tenways AGO Air rouge foncé, porte-bagages arrière, sur un salon",
+     "en": "Dark red Tenways AGO Air with a rear rack at a show"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Eurobike_2025,_Frankfurt_am_Main_%28P1048228%29.jpg"
+   }
+  },
+  {
+   "id": "tenways-cargo-one",
+   "n": 44,
+   "chemin": null,
+   "marque": "Tenways",
+   "marqueId": "tenways",
+   "modele": "Cargo One",
+   "millesime": null,
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": true,
+   "prix": 4999,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bafang M600 Cargo",
+    "position": "pedalier",
+    "coupleNm": 100
+   },
+   "wh": 960,
+   "whMax": null,
+   "autonomie": [
+    60,
+    90
+   ],
+   "poidsKg": 56,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.tenways.com/fr/products/cargo-one",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/tenways-cargo-one.webp",
+    "largeur": 1000,
+    "hauteur": 667,
+    "alt": {
+     "fr": "Biporteur Tenways Cargo One noir, grande caisse avant",
+     "en": "Black Tenways Cargo One with a large front box"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Tenways,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170781%29.jpg"
+   },
+   "photoCadreBas": true
+  },
+  {
+   "id": "o2feel-equo-7",
+   "n": 45,
+   "chemin": null,
+   "marque": "O2feel",
+   "marqueId": "o2feel",
+   "modele": "Equo 7",
+   "millesime": null,
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": true,
+   "prix": 4799,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Shimano EP6 Cargo",
+    "position": "pedalier",
+    "coupleNm": null
+   },
+   "wh": 540,
+   "whMax": 835,
+   "autonomie": null,
+   "poidsKg": null,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.o2feel.com/equo-7/",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/o2feel-equo-7.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Longtail O2feel Equo 7 blanc avec cabine pour enfants à l’arrière",
+     "en": "White O2feel Equo 7 longtail with a child cabin at the back"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045012%29.jpg"
+   },
+   "photoCadreBas": true,
+   "carte": {
+    "fr": "Photo : avec la cabine pour enfants, en option.",
+    "en": "Photo: with the optional child cabin."
+   }
+  },
+  {
+   "id": "o2feel-ipop-4",
+   "n": 46,
+   "chemin": null,
+   "marque": "O2feel",
+   "marqueId": "o2feel",
+   "modele": "iPop 4",
+   "millesime": null,
+   "categories": [
+    "ville"
+   ],
+   "cadreBas": true,
+   "prix": 2799,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Shimano E6100",
+    "position": "pedalier",
+    "coupleNm": null
+   },
+   "wh": 400,
+   "whMax": 720,
+   "autonomie": [
+    90,
+    90
+   ],
+   "poidsKg": null,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.o2feel.com/ipop-4/",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/o2feel-ipop-4.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "O2feel iPop 4 jaune à pneus blancs, style cruiser de plage",
+     "en": "Yellow O2feel iPop 4 beach cruiser with white tyres"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045060%29.jpg"
+   },
+   "photoCadreBas": true
+  },
+  {
+   "id": "lovens-explorer",
+   "n": 47,
+   "chemin": null,
+   "marque": "Lovens",
+   "marqueId": "lovens",
+   "modele": "Explorer S50",
+   "millesime": null,
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": true,
+   "prix": 5499,
+   "prixMax": 6249,
+   "moteur": {
+    "nom": "Bosch Active Line Plus",
+    "position": "pedalier",
+    "coupleNm": 50
+   },
+   "wh": 400,
+   "whMax": 725,
+   "autonomie": [
+    90,
+    90
+   ],
+   "poidsKg": 54,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://lovensbikes.com/fr/lovens-explorer/",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/lovens-explorer.webp",
+    "largeur": 1000,
+    "hauteur": 667,
+    "alt": {
+     "fr": "Biporteur Lovens Explorer gris, un second avec capote derrière",
+     "en": "Grey Lovens Explorer front-box bike, a second one with a hood behind"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Lovens,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170849%29.jpg"
+   },
+   "photoCadreBas": true
+  },
+  {
+   "id": "vello-sub",
+   "n": 48,
+   "chemin": null,
+   "marque": "Vello",
+   "marqueId": "vello",
+   "modele": "SUB",
+   "millesime": null,
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": false,
+   "prix": 5698,
+   "prixMax": 5998,
+   "moteur": {
+    "nom": "Bosch Cargo Line",
+    "position": "pedalier",
+    "coupleNm": 120
+   },
+   "wh": 400,
+   "whMax": 800,
+   "autonomie": null,
+   "poidsKg": 28.9,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://vello.bike/fr/products/sub",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/vello-sub.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Longtail compact Vello SUB à petites roues, panier arrière",
+     "en": "Compact Vello SUB longtail with small wheels and a rear basket"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Eurobike_2025,_Frankfurt_am_Main_%28P1048361%29.jpg"
+   }
+  },
+  {
+   "id": "ampler-nova-pro",
+   "n": 49,
+   "chemin": null,
+   "marque": "Ampler",
+   "marqueId": "ampler",
+   "modele": "Nova Pro",
+   "millesime": null,
+   "categories": [
+    "ville",
+    "trekking"
+   ],
+   "cadreBas": false,
+   "prix": 3490,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Moteur Ampler dans le moyeu arrière",
+    "position": "roue_ar",
+    "coupleNm": 45
+   },
+   "wh": 336,
+   "whMax": null,
+   "autonomie": [
+    50,
+    100
+   ],
+   "poidsKg": 17.7,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://amplerbikes.com/pages/nova-pro",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/ampler-nova-pro.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Ampler Nova Pro rouge à cadre abaissé, sur un stand",
+     "en": "Red Ampler Nova Pro with a lowered top tube on a stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045046%29.jpg"
+   }
+  },
+  {
+   "id": "super-mighty",
+   "n": 50,
+   "chemin": null,
+   "marque": "Super Bicycles",
+   "marqueId": "super",
+   "modele": "Super Mighty",
+   "millesime": null,
+   "categories": [
+    "cargo"
+   ],
+   "cadreBas": false,
+   "prix": 2990,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bafang G021, moyeu arrière",
+    "position": "roue_ar",
+    "coupleNm": 55
+   },
+   "wh": 522,
+   "whMax": null,
+   "autonomie": [
+    70,
+    70
+   ],
+   "poidsKg": 29,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://super-bicycles.com/de-eu/products/super-mighty",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/super-mighty.webp",
+    "largeur": 1000,
+    "hauteur": 568,
+    "alt": {
+     "fr": "Petit cargo Super Mighty jaune à plateau avant bas",
+     "en": "Small yellow Super Mighty cargo bike with a low front platform"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Super_Mighty,_VELO_2025,_Berlin_%2801047000%29.jpg"
+   }
+  },
+  {
+   "id": "victoria-avyon-6",
+   "n": 51,
+   "chemin": null,
+   "marque": "Victoria",
+   "marqueId": "victoria",
+   "modele": "Avyon 6",
+   "millesime": "2026",
+   "categories": [
+    "trekking"
+   ],
+   "cadreBas": true,
+   "prix": 4299,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Performance Line PX",
+    "position": "pedalier",
+    "coupleNm": null
+   },
+   "wh": 800,
+   "whMax": null,
+   "autonomie": null,
+   "poidsKg": 28.7,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.victoria-bikes.com/fr/e-bikes-plus/e-bikes/allroad/avyon/02921076-victoria-avyon-6-diamant-2026/?number=02921076",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/victoria-avyon-6.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Victoria Avyon 6 noir sur un stand en extérieur",
+     "en": "Black Victoria Avyon 6 on an outdoor stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Victoria,_VELO_2025,_Berlin_%28P1047028%29.jpg"
+   },
+   "cadreBasPrix": {
+    "fr": "version Wave, même prix",
+    "en": "Wave version, same price"
+   }
+  },
+  {
+   "id": "brekr-f250",
+   "n": 52,
+   "chemin": null,
+   "marque": "Brekr",
+   "marqueId": "brekr",
+   "modele": "F250",
+   "millesime": null,
+   "categories": [
+    "fatbike"
+   ],
+   "cadreBas": false,
+   "prix": 2395,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bafang, moyeu arrière",
+    "position": "roue_ar",
+    "coupleNm": 55
+   },
+   "wh": 540,
+   "whMax": 720,
+   "autonomie": [
+    35,
+    60
+   ],
+   "poidsKg": 36,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.brekr.com/fr/modelf/",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/brekr-f250.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Brekr F250 vert et noir, selle longue et pneus larges",
+     "en": "Green and black Brekr F250 with a long saddle and wide tyres"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Brekr,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170885%29.jpg"
+   },
+   "carte": {
+    "fr": "Aussi appelé Model F. Selle pour deux, pneus de 4 pouces.",
+    "en": "Also called Model F. Two-person saddle, 4-inch tyres."
+   }
+  },
+  {
+   "id": "kobra-v1-2",
+   "n": 53,
+   "chemin": null,
+   "marque": "Kobra",
+   "marqueId": "kobra",
+   "modele": "V1.2",
+   "millesime": null,
+   "categories": [
+    "fatbike"
+   ],
+   "cadreBas": false,
+   "prix": 2399,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Moteur 250 W",
+    "position": "roue_ar",
+    "coupleNm": 85
+   },
+   "wh": 768,
+   "whMax": null,
+   "autonomie": [
+    80,
+    120
+   ],
+   "poidsKg": null,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://kobrabikes.fr/products/kobra-v1-2-fatbike",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/kobra-v1-2.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Fatbike Kobra V1.2 blanc, selle longue et jantes à bâtons",
+     "en": "White Kobra V1.2 fat bike with a long saddle and spoked mag wheels"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Cycling_World_Europe_2025,_Meerbusch_%28P1045152%29.jpg"
+   },
+   "carte": {
+    "fr": "Selle pour deux, pneus de 4 pouces.",
+    "en": "Two-person saddle, 4-inch tyres."
+   }
+  },
+  {
+   "id": "scott-sub",
+   "n": 54,
+   "chemin": null,
+   "marque": "Scott",
+   "marqueId": "scott",
+   "modele": "Sub 10 Belt",
+   "millesime": null,
+   "categories": [
+    "ville",
+    "trekking"
+   ],
+   "cadreBas": true,
+   "prix": 4999,
+   "prixMax": null,
+   "moteur": {
+    "nom": "Bosch Performance Line CX",
+    "position": "pedalier",
+    "coupleNm": null
+   },
+   "wh": 800,
+   "whMax": null,
+   "autonomie": null,
+   "poidsKg": null,
+   "vitesseKmh": 25,
+   "puissanceW": 250,
+   "url": "https://www.scott-sports.com/fr/fr/product/scott-sub-10-belt-bike",
+   "lu": "2026-12-13",
+   "photo": {
+    "fichier": "/photos/scott-sub.webp",
+    "largeur": 1000,
+    "hauteur": 750,
+    "alt": {
+     "fr": "Scott Sub eRIDE noir à courroie, cadre droit, sur un stand",
+     "en": "Black belt-drive Scott Sub eRIDE with a straight frame on a stand"
+    },
+    "auteur": "Matti Blume",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
+    "source": "https://commons.wikimedia.org/wiki/File:Scott,_Cycling_World_Europe_2025,_Meerbusch_%28P1045288%29.jpg"
+   },
+   "carte": {
+    "fr": "Photo : version 20 Belt, de la même gamme Sub eRIDE.",
+    "en": "Photo: 20 Belt version, from the same Sub eRIDE range."
+   },
+   "cadreBasPrix": {
+    "fr": "version Wave, même prix",
+    "en": "Wave version, same price"
    }
   }
  ]

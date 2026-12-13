@@ -1,7 +1,7 @@
 ---
 /** Grande carte photo d'un vélo : marque, nom, prix, autonomie estimée, poids. Trois chiffres au plus.
  *  Vélo sans page (`chemin` null) dans le catalogue (`panneau`) : la fiche complète s'ouvre dans la carte. */
-import { autoVelo, lienVelo, nomVelo, MARQUES, parRecherche, VELOS, type Velo } from '../lib/engine';
+import { autoVelo, lienVelo, nomVelo, luSur, parRecherche, VELOS, type Velo } from '../lib/engine';
 import { kg, lignes, type as typeVelo } from '../lib/duel';
 import { formatMoney, formatNumber, displayDate } from '../lib/format';
 import { route, type Locale } from '../i18n/routes';
@@ -26,7 +26,7 @@ const data = { 'data-prix': v.prix, 'data-auto': est === null ? 0 : Math.round(e
       <summary>{T('Toute la fiche', 'Full details')}<span class="sr-only"> : {nomVelo(v)}</span></summary>
       <dl>{lignes(v, lang).map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
       <p><a href={`${route('comparatif-velo-electrique', lang)}?a=${v.id}`}>{T('Le comparer à un autre vélo', 'Compare it with another bike')}</a></p>
-      <p>{T('Lu sur', 'Read on')} <a href={v.url} rel="nofollow noopener" target="_blank">{T('le site de', 'the website of')} {MARQUES[v.marqueId].nom}</a>, {displayDate(v.lu, LANG_TAGS[lang])}. {T('Photo : ', 'Photo: ')}<a href={v.photo.source} rel="nofollow noopener" target="_blank">{v.photo.auteur}</a>, <a href={v.photo.licenceUrl} rel="nofollow noopener" target="_blank">{v.photo.licence}</a>.</p>
+      <p>{T('Lu sur', 'Read on')} <a href={v.url} rel="nofollow noopener" target="_blank">{luSur(v, lang)}</a>, {displayDate(v.lu, LANG_TAGS[lang])}{v.prixUrl && <> ; {T('prix : ', 'price: ')}<a href={v.prixUrl} rel="nofollow noopener" target="_blank">{T('boutique européenne de la marque', 'the brand’s European shop')}</a></>}. {v.carte?.[lang]} {T('Photo : ', 'Photo: ')}<a href={v.photo.source} rel="nofollow noopener" target="_blank">{v.photo.auteur}</a>, <a href={v.photo.licenceUrl} rel="nofollow noopener" target="_blank">{v.photo.licence}</a>.</p>
     </details>
   )}
 </Cadre>

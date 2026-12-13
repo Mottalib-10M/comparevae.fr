@@ -29,7 +29,7 @@ export function Tableau({ a, b, l }: { a: Velo; b: Velo; l: L }) {
         <thead><tr><td></td><th scope="col">{nomVelo(a)}</th><th scope="col">{nomVelo(b)}</th></tr></thead>
         <tbody>{tableau(a, b, l).map(([k, x, y]) => <tr key={k}><th scope="row">{k}</th><td>{x}</td><td>{y}</td></tr>)}</tbody>
       </table>
-      <p className="mt-2 text-sm text-navy-700">{T(l, 'Sources : ', 'Sources: ')}{[a, b].map((v, i) => <span key={v.id}>{i ? ' ; ' : ''}<a className="underline" href={v.url} target="_blank" rel="nofollow noopener">{MARQUES[v.marqueId].nom}, {v.modele}</a> ({T(l, 'lu le', 'read on')} {displayDate(v.lu, l === 'en' ? 'en-GB' : 'fr-FR')})</span>)}. {T(l, 'Autonomie estimée : même règle pour les deux.', 'Estimated range: one rule for both.')}</p>
+      <p className="mt-2 text-sm text-navy-700">{T(l, 'Sources : ', 'Sources: ')}{[a, b].map((v, i) => <span key={v.id}>{i ? ' ; ' : ''}<a className="underline" href={v.url} target="_blank" rel="nofollow noopener">{v.vendeur ?? MARQUES[v.marqueId].nom}, {v.modele}</a> ({T(l, 'lu le', 'read on')} {displayDate(v.lu, l === 'en' ? 'en-GB' : 'fr-FR')})</span>)}. {T(l, 'Autonomie estimée : même règle pour les deux.', 'Estimated range: one rule for both.')}</p>
     </div>
   );
 }
