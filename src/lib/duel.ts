@@ -59,7 +59,7 @@ const CRIT: Crit[] = [
 export interface Point { id: Crit['id']; titre: string; gagnant: Velo | null; detail: string }
 /** Les quatre critères du duel : qui est devant le suivant et de combien ; `gagnant` null = écart trop faible ou valeur non publiée. */
 export function points(vs: Velo[], l: L): Point[] {
-  const titres = { prix: T(l, 'Moins cher', 'Cheaper'), autonomie: T(l, 'Va plus loin', 'Goes further'), poids: T(l, 'Plus léger', 'Lighter'), couple: T(l, 'Plus fort en côte', 'Stronger uphill') };
+  const titres = { prix: vs.some((v) => v.tarif) ? T(l, 'Moins cher hors promotion', 'Cheaper without the offer') : T(l, 'Moins cher', 'Cheaper'), autonomie: T(l, 'Va plus loin', 'Goes further'), poids: T(l, 'Plus léger', 'Lighter'), couple: T(l, 'Plus fort en côte', 'Stronger uphill') };
   const f = { prix: (n: number) => eur(n, l), autonomie: (n: number) => `${num(n, l)} km`, poids: (n: number) => `${num(n, l, 1)} kg`, couple: (n: number) => `${num(n, l)} Nm` };
   return CRIT.map((c) => {
     const titre = titres[c.id], muet = vs.find((v) => c.v(v) === null);
