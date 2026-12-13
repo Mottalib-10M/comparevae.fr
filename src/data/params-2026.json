@@ -229,6 +229,163 @@
    },
    "published": "2026-12-12",
    "retrieved": "2026-12-12"
+  },
+  "decathlon_location": {
+   "url": "https://www.decathlon.fr/location_velo_electrique_lp-XLPOAR",
+   "label": {
+    "fr": "Decathlon : location de vélo électrique par abonnement",
+    "en": "Decathlon: e-bike rental by subscription"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "veligo": {
+   "url": "https://www.veligo-location.fr/",
+   "label": {
+    "fr": "Véligo Location (Île-de-France Mobilités) : tarifs des locations longue durée",
+    "en": "Véligo Location (Île-de-France Mobilités): long-term rental prices"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "cleanrider_location": {
+   "url": "https://www.cleanrider.com/actus/location-velo-electrique-decathlon-notre-selection-des-meilleures-offres/",
+   "label": {
+    "fr": "Cleanrider : loyers relevés chez Decathlon modèle par modèle",
+    "en": "Cleanrider: Decathlon rents listed model by model"
+   },
+   "retrieved": "2026-12-13",
+   "published": "2024-10-31"
+  },
+  "bdf_usure": {
+   "url": "https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q4",
+   "label": {
+    "fr": "Banque de France : taux d'usure du quatrième trimestre 2026",
+    "en": "Banque de France: maximum legal lending rates, fourth quarter of 2026"
+   },
+   "retrieved": "2026-12-13",
+   "published": "2026-11-09"
+  },
+  "sp_credit": {
+   "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18451",
+   "label": {
+    "fr": "Service-Public : crédit à la consommation, les règles depuis le 20 novembre 2026",
+    "en": "Service-Public: consumer credit rules since 20 November 2026"
+   },
+   "retrieved": "2026-12-13",
+   "published": "2026-11-17"
+  },
+  "boss_velo": {
+   "url": "https://boss.gouv.fr/portail/accueil/avantages-en-nature-et-frais-pro/avantages-en-nature.html",
+   "label": {
+    "fr": "Bulletin officiel de la Sécurité sociale : vélo mis à disposition par l'employeur",
+    "en": "Official Social Security bulletin: bike provided by the employer"
+   },
+   "retrieved": "2026-12-13",
+   "published": "2026-12-01"
+  },
+  "ent_fmd": {
+   "url": "https://entreprendre.service-public.gouv.fr/vosdroits/F33808",
+   "label": {
+    "fr": "Entreprendre Service-Public : forfait mobilités durables, vélos achetés ou loués",
+    "en": "Entreprendre Service-Public: sustainable mobility allowance, bikes bought or rented"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "decathlon_gamme": {
+   "url": "https://www.decathlon.fr/tous-les-sports/velo-cyclisme/velos-electriques",
+   "label": {
+    "fr": "Decathlon : les vélos électriques et leurs prix",
+    "en": "Decathlon: e-bikes and prices"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "moustache_gamme": {
+   "url": "https://moustachebikes.com/fr-FR/velos-electriques",
+   "label": {
+    "fr": "Moustache Bikes : la gamme et les prix publics",
+    "en": "Moustache Bikes: range and list prices"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "o2feel_gamme": {
+   "url": "https://www.o2feel.com/velos-electriques-urban/",
+   "label": {
+    "fr": "O2feel : la gamme urbaine et ses prix de départ",
+    "en": "O2feel: city range and starting prices"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "tern_gamme": {
+   "url": "https://www.ternbicycles.com/fr/bikes/471/quick-haul-long-d9",
+   "label": {
+    "fr": "Tern : fiche du Quick Haul Long D9, charges et normes",
+    "en": "Tern: Quick Haul Long D9 sheet, loads and standards"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "aide_limoges": {
+   "url": "https://www.limoges-metropole.fr/services/mobilites/velos",
+   "label": {
+    "fr": "Limoges Métropole : l'aide à l'achat de vélo depuis octobre 2026",
+    "en": "Limoges Metropolis: bike purchase grant since October 2026"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "aide_perigueux": {
+   "url": "https://www.grandperigueux.fr/grandperigueux_reglement_attestation_cheque_velo_2026",
+   "label": {
+    "fr": "Grand Périgueux : règlement du chèque vélo 2026",
+    "en": "Greater Périgueux: 2026 bike voucher rules"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "aide_nancy": {
+   "url": "https://mhdd.grandnancy.eu/fileadmin/MHDD/PDF/DCTE_ZFEm/Reglement_d_attribution_des_aides_aux_particuliers.pdf",
+   "label": {
+    "fr": "Métropole du Grand Nancy : règlement des aides aux particuliers",
+    "en": "Greater Nancy: grant rules for individuals"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "aide_laroche": {
+   "url": "https://larochesuryon.fr/app/uploads/2026/03/reglement_aide_acquisition_velo_2026.pdf",
+   "label": {
+    "fr": "La Roche-sur-Yon Agglomération : règlement 2026 de l'aide au vélo",
+    "en": "La Roche-sur-Yon: 2026 bike grant rules"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "aide_ca2bm": {
+   "url": "https://www.ca2bm.fr/wp-content/uploads/2026-63a-62-TRANSITION-ECO-Reglement-Attribution-aide-Velo-a-Assistance-Electrique-VAE-1.pdf",
+   "label": {
+    "fr": "CA2BM : règlement de l'aide au vélo électrique",
+    "en": "CA2BM: e-bike grant rules"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "aide_pornic": {
+   "url": "https://www.pornicagglo.fr/wp-content/uploads/2025/10/Reglement-attribution-subvention-aide-a-lachat-de-velo-2026.pdf",
+   "label": {
+    "fr": "Pornic agglo Pays de Retz : règlement 2026 de l'aide au vélo",
+    "en": "Pornic agglo: 2026 bike grant rules"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "aide_saintes": {
+   "url": "https://agglo-saintes.fr/wp-content/uploads/2025/11/reglement_attribution_sub_finalisee.pdf",
+   "label": {
+    "fr": "Saintes Grandes Rives l'Agglo : règlement de l'aide au vélo",
+    "en": "Saintes: bike grant rules"
+   },
+   "retrieved": "2026-12-13"
+  },
+  "pch_velo": {
+   "url": "https://www.monparcourshandicap.gouv.fr/actualite/velo-adapte-au-handicap-quel-materiel-choisir-et-comment-le-financer",
+   "label": {
+    "fr": "Mon Parcours Handicap : vélo adapté, quel financement",
+    "en": "Mon Parcours Handicap: funding an adapted bike"
+   },
+   "published": "2026-07-02",
+   "retrieved": "2026-12-13"
   }
  },
  "exemple": {
@@ -257,7 +414,12 @@
    "conso": 6,
    "conso_kwh": 17,
    "sortie": 25,
-   "sorties": 2
+   "sorties": 2,
+   "loyer": 119,
+   "taeg": 8,
+   "mois": 24,
+   "garde": 3,
+   "revente": 0
   }
  }
 }

@@ -33,6 +33,17 @@
     "plafond_annuel": 600,
     "_source": "sp_fmd (Service-Public A14046, vérifié le 28 octobre 2026)"
   },
+  "financement": {
+    "loyer_decathlon_des": 45,
+    "frais_dossier_decathlon": 15,
+    "engagement_decathlon_mois": [3, 12],
+    "loyer_veligo": 44,
+    "loyer_exemple": { "velo": "btwin-ld-e", "mois3": 139, "mois12": 119 },
+    "usure": [[3000, 23.6], [6000, 15.76], [100000, 8.56]],
+    "retractation_jours": 14,
+    "reforme_credit": "2026-11-20",
+    "_source": "decathlon_location, veligo (lus le 2026-12-13) ; cleanrider_location (loyers du LD 920 E, 31/10/2024) ; bdf_usure (T4 2026) ; sp_credit (mis à jour le 17/11/2026)"
+  },
   "bareme_km": {
     "_source": "bercy_bareme (economie.gouv.fr, barème kilométrique non revalorisé en 2026, lu le 2026-12-12) ; d = distance annuelle en km ; [a, b, c] : jusqu'à 5 000 km d × a ; de 5 001 à 20 000 km d × b + c ; au-delà d × d3",
     "thermique": {

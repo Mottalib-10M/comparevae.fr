@@ -60,3 +60,25 @@ export function bilanTrajet(t: Trajet): BilanTrajet {
 
 /** Cotes pliées (« 86 × 69,5 × 46 cm ») comparées, triées, à la limite SNCF du vélo plié porté en bagage. */
 export const passeTrain = (txt: string) => { const c = (txt.match(/[\d,]+/g) ?? []).map((n) => parseFloat(n.replace(',', '.'))).sort((a, b) => a - b); const lim = [...R.train_plie.dims_cm].sort((a, b) => a - b); return c.length === 3 && c.every((n, i) => n <= lim[i]); };
+
+export interface Financement { prix: number; aide: number; garde: number; loyer: number; frais: number; taeg: number; mois: number; entretien: number; fmd: number; revente: number }
+export interface BilanFinancement { comptant: number; credit: number; location: number; mensualite: number; interets: number; fmd: number; moisBascule: number | null; plafondTaux: number; tauxIllegal: boolean }
+/**
+ * Coût total d'un vélo gardé `garde` années : payé comptant, payé à crédit (mensualités constantes, taux mensuel
+ * équivalent au TAEG), ou loué (loyer tout compris, aucune revente). Aide et revente ne comptent qu'à l'achat ; le forfait
+ * mobilités durables est déduit des trois, dans la limite légale. `moisBascule` : premier mois où le loyer cumulé dépasse
+ * l'achat comptant et son entretien.
+ */
+export function financer(f: Financement): BilanFinancement {
+  const p = (x: number) => Math.max(0, x), prix = p(f.prix), n = Math.max(1, Math.round(f.mois)), duree = Math.max(1, f.garde);
+  const i = Math.pow(1 + p(f.taeg) / 100, 1 / 12) - 1;
+  const mensualite = i > 0 ? prix * i / (1 - Math.pow(1 + i, -n)) : prix / n;
+  const interets = mensualite * n - prix;
+  const fmd = Math.min(p(f.fmd), R.fmd.plafond_annuel) * duree;
+  const achat = p(prix - p(f.aide) - p(f.revente)), entretien = p(f.entretien);
+  const comptant = p(achat + entretien * duree - fmd), location = p(p(f.loyer) * 12 * duree + p(f.frais) - fmd);
+  const parMois = p(f.loyer) - entretien / 12;
+  const moisBascule = parMois > 0 ? Math.max(1, Math.floor((achat - p(f.frais)) / parMois) + 1) : null;
+  const plafondTaux = R.financement.usure.find(([max]) => prix <= max)?.[1] ?? R.financement.usure[2][1];
+  return { comptant, credit: p(achat + interets + entretien * duree - fmd), location, mensualite, interets, fmd, moisBascule, plafondTaux, tauxIllegal: f.taeg > plafondTaux };
+}

@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { PAGES } from '../src/lib/guides';
 import { points, pourQui } from '../src/lib/duel';
 import { velo } from '../src/lib/engine';
 const conseil = (a: string, b: string) => pourQui([velo(a), velo(b)], 'fr').map(([, t]) => t);
@@ -18,4 +19,7 @@ it('à trois vélos, le premier doit devancer nettement le deuxième', () => {
   const p = points([velo('tenways-cgo600-pro'), velo('tenways-ago-t'), velo('tenways-cargo-one')], 'fr');
   expect(p.find((x) => x.id === 'autonomie')!.gagnant?.id).toBe('tenways-cargo-one');
   expect(p.find((x) => x.id === 'poids')!.detail).toContain(' et ');
+});
+it('duels écrits : chaque vélo a une raison, et « s’il » est élidé', () => {
+  for (const p of PAGES.filter((x) => x.group === 'duel')) for (const [v, t] of pourQui(p.velos!.map(velo), 'fr', p.raisons)) { expect(t, `${p.id} ${v.id}`).not.toContain('aucun de ces'); expect(t).not.toContain('si il'); }
 });

@@ -7,7 +7,7 @@ const ligne = (km: number) => bilanTrajet({ km, jours: EX.jours, semaines: EX.se
 const garde = () => bilanTrajet({ km: EX.km, jours: EX.jours, semaines: EX.semaines, prix: EX.prix, aide: 0, fmd: 0, cv: EX.cv, electrique: false, ans: EX.ans, entretien: EX.entretien, wh: EX.wh, whKm: whKm(2), garde: { conso100: EX.conso, prixUnite: R.carburant.sp95_e10 } });
 export default defineGuide({
   id: 'velo-electrique-ou-voiture', group: 'regles', order: 2, mini: 'trajet', tool: 'mini',
-  related: ['prime-velo-electrique', 'velo-electrique-ville', 'batterie-velo-electrique'],
+  related: ['prime-velo-electrique', 'leasing-velo-electrique', 'batterie-velo-electrique'],
   sources: ['bercy_bareme', 'sp_fmd', 'edf_bleu', 'dgec_carburants'],
   fr: {
     slug: 'velo-electrique-ou-voiture', nav: 'Vélo ou voiture : le coût', card: 'Votre trajet domicile-travail chiffré : barème kilométrique, électricité, forfait.',

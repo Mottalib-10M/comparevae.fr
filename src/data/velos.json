@@ -144,7 +144,7 @@
    "n": 1,
    "chemin": {
     "fr": "/fr/moustache-game-160/",
-    "en": "/en/moustache-game-160/"
+    "en": null
    },
    "marque": "Moustache",
    "marqueId": "moustache",
@@ -196,7 +196,7 @@
    "n": 2,
    "chemin": {
     "fr": "/fr/specialized-turbo-levo-4/",
-    "en": "/en/specialized-turbo-levo-4/"
+    "en": null
    },
    "marque": "Specialized",
    "marqueId": "specialized",
@@ -245,7 +245,7 @@
    "n": 3,
    "chemin": {
     "fr": "/fr/cube-ams-hybrid-one44/",
-    "en": "/en/cube-ams-hybrid-one44/"
+    "en": null
    },
    "marque": "Cube",
    "marqueId": "cube",
@@ -294,7 +294,7 @@
    "n": 4,
    "chemin": {
     "fr": "/fr/specialized-turbo-tero/",
-    "en": "/en/specialized-turbo-tero/"
+    "en": null
    },
    "marque": "Specialized",
    "marqueId": "specialized",
@@ -355,7 +355,7 @@
    "n": 5,
    "chemin": {
     "fr": "/fr/uto-pro20/",
-    "en": "/en/uto-pro20-folding-e-bike/"
+    "en": null
    },
    "marque": "UTO",
    "marqueId": "uto",
@@ -424,7 +424,7 @@
    "n": 6,
    "chemin": {
     "fr": "/fr/tern-gsd/",
-    "en": "/en/tern-gsd-cargo-bike/"
+    "en": null
    },
    "marque": "Tern",
    "marqueId": "tern",
@@ -476,7 +476,7 @@
    "n": 7,
    "chemin": {
     "fr": "/fr/btwin-ld-920-e-940-e/",
-    "en": "/en/btwin-ld-920-e-940-e-city-e-bike/"
+    "en": null
    },
    "marque": "Btwin",
    "marqueId": "btwin",
@@ -539,7 +539,7 @@
    "n": 8,
    "chemin": {
     "fr": "/fr/btwin-f900e/",
-    "en": "/en/btwin-f900e-cargo-bike/"
+    "en": null
    },
    "marque": "Btwin",
    "marqueId": "btwin",
@@ -599,7 +599,7 @@
    "n": 9,
    "chemin": {
     "fr": "/fr/o2feel-equo-5/",
-    "en": "/en/o2feel-equo-5-longtail/"
+    "en": null
    },
    "marque": "O2feel",
    "marqueId": "o2feel",
@@ -656,7 +656,7 @@
    "n": 10,
    "chemin": {
     "fr": "/fr/brompton-electric-g-line/",
-    "en": "/en/brompton-electric-g-line-folding/"
+    "en": null
    },
    "marque": "Brompton",
    "marqueId": "brompton",
@@ -717,7 +717,7 @@
    "n": 11,
    "chemin": {
     "fr": "/fr/vanmoof-s6/",
-    "en": "/en/vanmoof-s6-city-e-bike/"
+    "en": null
    },
    "marque": "VanMoof",
    "marqueId": "vanmoof",
@@ -778,7 +778,7 @@
    "n": 12,
    "chemin": {
     "fr": "/fr/engwe-mapfour-n1-pro/",
-    "en": "/en/engwe-mapfour-n1-pro-city-e-bike/"
+    "en": null
    },
    "marque": "Engwe",
    "marqueId": "engwe",
@@ -835,7 +835,7 @@
    "n": 13,
    "chemin": {
     "fr": "/fr/canyon-pathlite-on-7/",
-    "en": "/en/canyon-pathlite-on-7-step-through/"
+    "en": null
    },
    "marque": "Canyon",
    "marqueId": "canyon",

@@ -77,12 +77,14 @@ export function verdict(vs: Velo[], l: L): string {
  *  dispensent pas de recharger souvent, 45 Nm ne suffisent pas en côte chargé. */
 const NIVEAU: Record<Crit['id'], (x: number) => boolean> = { prix: () => true, autonomie: (x) => x >= 80, poids: (x) => x <= 20, couple: (x) => x >= 65 };
 const POUR: Record<Crit['id'], [string, string]> = { prix: ['le prix d’achat passe en premier', 'the purchase price comes first'], autonomie: ['vous voulez recharger moins souvent', 'you want to charge less often'], poids: ['vous devez le porter ou le monter chez vous', 'you have to lift or carry it'], couple: ['il y a des côtes ou une charge sur votre trajet', 'there are hills or a load on your route'] };
-/** « Pour qui » : chaque vélo avec les besoins que servent ses points forts. */
-export function pourQui(vs: Velo[], l: L): Array<[Velo, string]> {
+/** « Pour qui » : chaque vélo avec les besoins que servent ses points forts ; `raisons` (duels écrits) : ce qui le départage
+ *  hors de ces quatre chiffres, montré seulement quand aucun n'est nettement en sa faveur. */
+export function pourQui(vs: Velo[], l: L, raisons: Array<string | null> = []): Array<[Velo, string]> {
   const ps = points(vs, l), i = l === 'en' ? 1 : 0;
-  return vs.map((v) => {
+  return vs.map((v, n) => {
     const r = ps.filter((p) => p.gagnant === v && NIVEAU[p.id](CRIT.find((c) => c.id === p.id)!.v(v)!)).map((p) => POUR[p.id][i]);
-    return [v, r.length ? `${T(l, 'si', 'if')} ${r.length > 1 ? `${r.slice(0, -1).join(', ')} ${T(l, 'et', 'and')} ${r[r.length - 1]}` : r[0]}` : T(l, 'aucun de ces quatre chiffres ne suffit à le conseiller ; l’essai, le service et l’équipement décident', 'none of these four figures is enough to recommend it; a test ride, service and equipment decide')];
+    if (!r.length && raisons[n]) return [v, raisons[n]!];
+    return [v, r.length ? `${T(l, 'si', 'if')} ${r.length > 1 ? `${r.slice(0, -1).join(', ')} ${T(l, 'et', 'and')} ${r[r.length - 1]}` : r[0]}`.replace(/\bsi il /, 's’il ') : T(l, 'aucun de ces quatre chiffres ne suffit à le conseiller ; l’essai, le service et l’équipement décident', 'none of these four figures is enough to recommend it; a test ride, service and equipment decide')];
   });
 }
 /** Points forts et faibles d'un vélo : sa place parmi les vélos qui partagent son premier usage (premier et dernier tiers). */

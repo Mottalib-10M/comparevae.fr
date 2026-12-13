@@ -24,26 +24,6 @@
      "a": "Moustache est une marque française installée dans les Vosges, où elle conçoit et assemble ses vélos. Les composants, dont le moteur Bosch et la transmission, viennent de fournisseurs étrangers, comme pour toutes les marques de VTT électriques. Le lieu d’assemblage ne change rien à la catégorie légale : le Game reste un VAE."
     }
    ]
-  },
-  "en": {
-   "title": "Moustache Game 160 in France: Price, Battery and Range",
-   "description": "Moustache Game 160: the brand’s French list price, 120 Nm Bosch CX motor, 600 or 750 Wh battery, weight and recalculated range against other electric MTBs.",
-   "h1": "Moustache Game 160: the electric mountain bike sheet",
-   "intro": "The Moustache Game 160 is the full-suspension e-MTB from the brand based in the Vosges: long-travel fork and shock, Bosch CX motor.",
-   "faqs": [
-    {
-     "q": "How much does a Moustache Game 160 cost?",
-     "a": "The entry Game 160.7 is listed at €5,529 with the 600 Wh battery on Moustache’s French site, read on 12 December 2026, and €5,779 with 750 Wh. The Game range goes up to €9,299 for the best-equipped launch edition. The shorter-travel Game 150 starts lower."
-    },
-    {
-     "q": "What range does a Moustache Game have?",
-     "a": "Moustache quotes 97 km for the Game 160.7 with 600 Wh and 117 km with 750 Wh, a maximum figure with no conditions given. Our common rule, applied to every bike on the site, gives a more cautious mixed-use estimate. In the mountains on high assistance, expect clearly less."
-    },
-    {
-     "q": "Is the Moustache Game made in France?",
-     "a": "Moustache is a French brand based in the Vosges, where it designs and assembles its bikes. Components, including the Bosch motor and the drivetrain, come from foreign suppliers, as for every e-MTB brand. Where it is assembled does not change its legal category: the Game remains a legal e-bike."
-    }
-   ]
   }
  },
  "specialized-turbo-levo": {
@@ -69,26 +49,6 @@
     {
      "q": "Peut-on ajouter une batterie au Turbo Levo 4 ?",
      "a": "Oui. Specialized vend une batterie d’appoint de 280 Wh, ce qui porte la capacité à 1 120 Wh ; elle est affichée à 699 € comme accessoire sur le site de la marque. Elle ajoute du poids et se justifie surtout pour les longues sorties en montagne en assistance forte."
-    }
-   ]
-  },
-  "en": {
-   "title": "Specialized Turbo Levo 4 in France: Price, Battery, Range",
-   "description": "Specialized Turbo Levo 4 in France: list price, 105 Nm motor, 840 Wh battery, weight, range recalculated in kilometres and comparison with other e-MTBs.",
-   "h1": "Specialized Turbo Levo 4: the electric mountain bike sheet",
-   "intro": "The Turbo Levo 4 carries an 840 Wh battery. Specialized quotes its range in hours; here it is in kilometres.",
-   "faqs": [
-    {
-     "q": "What does the Specialized Turbo Levo 4 cost in France?",
-     "a": "The Turbo Levo 4 Alloy, the entry aluminium version, shows a list price of €5,499, discounted to €4,699 on Specialized’s French site on the day we read it, 12 December 2026. The Levo 4 range goes up to €14,499 for the carbon S-Works Levo 4 X, the best-equipped model."
-    },
-    {
-     "q": "Why does Specialized not give the Levo’s range in kilometres?",
-     "a": "The brand thinks in ride time, about five hours with the range extender, because on a mountain bike climbing and terrain matter more than distance. To compare with other bikes, we apply our common rule to the 840 Wh battery: it is an estimate, to be adjusted to your terrain."
-    },
-    {
-     "q": "Can I add a battery to the Turbo Levo 4?",
-     "a": "Yes. Specialized sells a 280 Wh range extender, bringing capacity to 1,120 Wh; it is listed at €699 as an accessory on the brand’s site. It adds weight and mainly makes sense for long mountain rides on high assistance. Check that it is compatible with your frame size first."
     }
    ]
   }
@@ -118,26 +78,6 @@
      "a": "Non : d’après Cube, la batterie de 400 Wh est fixée dans le cadre, ce qui allège la structure. On recharge donc le vélo entier, près d’une prise. Pour les longues sorties, la marque propose une batterie d’appoint de 250 Wh qui porte la capacité à 650 Wh."
     }
    ]
-  },
-  "en": {
-   "title": "Cube AMS Hybrid ONE44 in France: Price, Weight and Range",
-   "description": "Cube AMS Hybrid ONE44: a light 18.1 kg e-MTB, 60 Nm Bosch SX motor, 400 Wh battery, the brand’s French list price and range recalculated with our rule.",
-   "h1": "Cube AMS Hybrid ONE44: the light e-MTB sheet",
-   "intro": "The Cube AMS Hybrid ONE44 is a light e-MTB: 18.1 kg claimed, in return for a smaller battery.",
-   "faqs": [
-    {
-     "q": "How much does the Cube AMS Hybrid ONE44 weigh?",
-     "a": "Cube claims 18.1 kg for the C:62 Pro 400X version, without saying which frame size was weighed. That is about 8 kg less than the Specialized Turbo Levo 4 with its 840 Wh battery. You feel the difference most when carrying the bike and when riding without assistance."
-    },
-    {
-     "q": "What is a light electric mountain bike?",
-     "a": "An e-MTB that keeps a smaller motor and battery to gain weight and agility: here a 60 Nm Bosch SX and 400 Wh, against 85 to 120 Nm and 600 to 840 Wh for a classic e-MTB. It helps less strongly and for less time, but rides more like an unpowered bike."
-    },
-    {
-     "q": "Can the Cube AMS Hybrid ONE44 battery be removed?",
-     "a": "No: according to Cube, the 400 Wh battery is fixed in the frame, which keeps the structure light. So you charge the whole bike near a socket. For long rides the brand offers a 250 Wh range extender that brings capacity to 650 Wh."
-    }
-   ]
   }
  },
  "specialized-turbo-tero": {
@@ -163,26 +103,6 @@
     {
      "q": "Quelle différence entre Turbo Tero et Turbo Tero X ?",
      "a": "Le Tero X ajoute une suspension arrière et vise les chemins plus cassants, pour 5 199 € au départ et 27,15 kg en taille M. Le Tero 4.0 EQ, semi-rigide, est mieux équipé pour la ville avec garde-boue, porte-bagages et éclairage, et coûte moins cher. Les deux gardent une batterie de 710 Wh."
-    }
-   ]
-  },
-  "en": {
-   "title": "Specialized Turbo Tero in France: Price, Range and Specs",
-   "description": "Specialized Turbo Tero 4.0 EQ: all-round e-bike equipped for town, 710 Wh battery, straight or step-through frame, French list price and recalculated range.",
-   "h1": "Specialized Turbo Tero: the all-round e-bike sheet",
-   "intro": "The Specialized Turbo Tero in France, here the 4.0 EQ, suits commuting and trails alike.",
-   "faqs": [
-    {
-     "q": "What is the price of the Specialized Turbo Tero 4.0 EQ?",
-     "a": "The Turbo Tero 4.0 EQ is listed at €3,499 on Specialized’s French site, read on 12 December 2026, with a straight or a step-through frame. Less equipped 4.0 versions were discounted to €2,999 that day, and the Tero range goes up to the Tero X 6.0 at €6,199."
-    },
-    {
-     "q": "Does the Turbo Tero come with a step-through frame?",
-     "a": "Yes. Specialized offers the Tero 4.0 EQ and Tero 5.0 EQ in a Step-Through version, with a low frame, at the same price as the straight frame. The full-suspension Tero X only comes with a straight frame. A low frame makes mounting easier with a child seat or panniers."
-    },
-    {
-     "q": "What is the difference between the Turbo Tero and the Tero X?",
-     "a": "The Tero X adds rear suspension and targets rougher trails, from €5,199 and 27.15 kg in size M. The hardtail Tero 4.0 EQ is better equipped for town with mudguards, a rack and lights, and costs less. Both keep a 710 Wh battery."
     }
    ]
   }
@@ -212,26 +132,6 @@
      "a": "UTO annonce « jusqu’à 70 km », une valeur maximale sans conditions détaillées. Avec notre règle commune, sa batterie de 352,8 Wh donne une estimation plus prudente en usage mixte, qui reste suffisante pour plusieurs trajets entre la gare et le bureau avant une recharge."
     }
    ]
-  },
-  "en": {
-   "title": "UTO PRO20 (ex-Eovolt) Folding E-Bike in France: Price 2026",
-   "description": "UTO PRO20, the former Eovolt Afternoon Pro: a 21 kg French folding e-bike, 352.8 Wh battery, 40 Nm motor, the brand’s list price and recalculated range.",
-   "h1": "UTO PRO20 (ex-Eovolt Afternoon Pro): the folding bike sheet",
-   "intro": "The UTO PRO20 is the folding e-bike Eovolt sold as the Afternoon Pro.",
-   "faqs": [
-    {
-     "q": "Are Eovolt and UTO the same brand?",
-     "a": "Yes. The eovolt.com website now redirects to utobikes.com, where the former Afternoon Pro is sold as the UTO PRO20. The published specs, 20-inch wheels, a Bafang hub motor and a 352.8 Wh battery, remain those of an urban folder. The photo on this sheet shows the bike under its old name."
-    },
-    {
-     "q": "How much does the UTO PRO20 folding bike weigh?",
-     "a": "The brand quotes 21 kg including the battery in its spec table, and 20.6 kg at the top of the page. That is heavy for a folder you carry often, but usual for an electric one, since battery and motor weigh several kilos. Try carrying it up stairs before you buy."
-    },
-    {
-     "q": "What range does the UTO PRO20 have?",
-     "a": "UTO quotes “up to 70 km”, a maximum with no riding conditions given. With our common rule, applied to every bike on this site, its 352.8 Wh battery gives a more cautious estimate in mixed use, still enough for several station-to-office rides between two charges."
-    }
-   ]
   }
  },
  "tern-gsd": {
@@ -257,26 +157,6 @@
     {
      "q": "Le Tern GSD a-t-il un ABS ?",
      "a": "Oui pour la version S10 : Tern l’équipe d’un ABS Bosch, encore rare sur un vélo, qui évite le blocage de la roue avant au freinage sur sol glissant. La version d’entrée P10 n’en a pas d’après la marque. Avec un vélo chargé d’enfants, c’est un équipement qui pèse dans le choix."
-    }
-   ]
-  },
-  "en": {
-   "title": "Tern GSD in France: Electric Cargo Bike, Price and Range",
-   "description": "Tern GSD S10: an electric longtail cargo bike for two children, Bosch Cargo Line motor, 545 Wh battery that can be doubled, ABS, list price and range in France.",
-   "h1": "Tern GSD: the longtail cargo bike sheet",
-   "intro": "The Tern GSD carries two children behind the saddle in the length of an ordinary bike.",
-   "faqs": [
-    {
-     "q": "What is the price of the Tern GSD in France?",
-     "a": "Tern’s French page shows €6,850 for the GSD S10, a price the brand’s shop confirms in euros including VAT, discounted there to €5,999 on 12 December 2026. The less equipped P10 is €5,800 and the P00 €6,950. Several local authorities fund a cargo bike more than an ordinary e-bike."
-    },
-    {
-     "q": "How many children can a Tern GSD carry?",
-     "a": "The GSD is designed to carry two children at the back, on seats or a bench sold as accessories, or heavy panniers. Tern quotes a high total permitted weight for the third generation. Check on the brand’s sheet the maximum rear load and the recommended age for the seat you choose."
-    },
-    {
-     "q": "Does the Tern GSD have ABS?",
-     "a": "Yes on the S10 version: Tern fits Bosch ABS, still rare on a bicycle, which stops the front wheel locking when braking on slippery ground. The entry P10 has none according to the brand. On a bike carrying children, that weighs in the choice."
     }
    ]
   }
@@ -306,26 +186,6 @@
      "a": "Au rez-de-chaussée : local à vélos, garage, cour. Avec 66 kg et la longueur d’un biporteur, il ne monte pas dans un escalier ni dans un ascenseur ordinaire. C’est le premier point à vérifier avant l’achat, avant même le budget, car un cargo qu’on ne peut pas ranger finit dehors."
     }
    ]
-  },
-  "en": {
-   "title": "Btwin F900E: Decathlon Front-Box Cargo E-Bike in France",
-   "description": "Btwin F900E, Decathlon’s electric front-box cargo bike in France for two children: 90 Nm Brose motor, 630 Wh battery, 66 kg, list price and recalculated range.",
-   "h1": "Btwin F900E: the front-box cargo bike sheet",
-   "intro": "The F900E is Decathlon’s front-box cargo bike, with a box at the front for two children.",
-   "faqs": [
-    {
-     "q": "What does the Btwin F900E family cost?",
-     "a": "Decathlon listed the family version, with canopy, at €4,999.99 on its French page on 12 December 2026. The Box version, without a canopy, was €4,299.99. Several local authorities pay a higher grant for a cargo bike than for a regular bike: see the tool on the grants page."
-    },
-    {
-     "q": "How many children can ride in the F900E?",
-     "a": "The front box has a bench and belts for two children in the family version. The maximum total weight and minimum age are given by Decathlon on the product page and in the manual: read them before the first ride, and bring a helmet, compulsory in France for child passengers under 12."
-    },
-    {
-     "q": "Where do you park a 66 kg cargo bike?",
-     "a": "On the ground floor: bike room, garage, courtyard. At 66 kg and the length of a front-box bike, it will not go up stairs or into an ordinary lift. That is the first thing to check before buying, even before the budget, because a cargo bike you cannot store ends up outside."
-    }
-   ]
   }
  },
  "o2feel-equo": {
@@ -353,26 +213,6 @@
      "a": "O2feel annonce « jusqu’à 230 km » sans dire avec quelle batterie ni dans quelles conditions ; c’est très au-dessus de ce que donnent les autres marques pour la même capacité. Nous appliquons à l’Equo notre règle commune, la même pour tous les vélos, ce qui donne une estimation plus prudente et comparable."
     }
    ]
-  },
-  "en": {
-   "title": "O2feel Equo 5: French Longtail Cargo E-Bike, Price 2026",
-   "description": "O2feel Equo 5 Adventure, the French brand’s electric longtail cargo bike: Shimano EP6 Cargo motor, 540 or 835 Wh battery, list price and range in France.",
-   "h1": "O2feel Equo 5 Adventure: the longtail cargo bike sheet",
-   "intro": "The Equo 5 Adventure is O2feel’s longtail cargo bike: children ride on the back.",
-   "faqs": [
-    {
-     "q": "What does the O2feel Equo 5 Adventure cost?",
-     "a": "O2feel listed it at €4,399 on its page on 12 December 2026. The battery comes in two sizes, 540 and 835 Wh; the listed price is for the starting configuration. A local cargo bike grant can lower the cost: the tool on the grants page works out the amount."
-    },
-    {
-     "q": "How much does the O2feel Equo weigh?",
-     "a": "O2feel does not publish the weight of the Equo 5 Adventure on its page, nor the torque of its Shimano EP6 Cargo motor. We leave those fields empty rather than copy a retailer’s figure. Ask in the shop, especially if the bike will be stored upstairs or lifted over a step."
-    },
-    {
-     "q": "Why not use the quoted 230 km?",
-     "a": "O2feel quotes “up to 230 km” without saying with which battery or in what conditions; that is far above what other brands give for the same capacity. We apply our common rule to the Equo, the same for every bike, which gives a more cautious and comparable estimate."
-    }
-   ]
   }
  },
  "brompton-g-line": {
@@ -398,26 +238,6 @@
     {
      "q": "Où se recharge la batterie du G Line ?",
      "a": "La batterie de 345 Wh se loge dans un sac fixé à l’avant du cadre : on la détache et on la recharge au bureau ou à la maison, sans monter le vélo. Brompton annonce jusqu’à 90 km ; notre règle commune donne une estimation plus prudente en usage mixte."
-    }
-   ]
-  },
-  "en": {
-   "title": "Brompton Electric G Line: Folding E-Bike in France, Price",
-   "description": "Brompton Electric G Line, the folding e-bike with 20-inch wheels in France: 19.5 kg, 345 Wh battery, up to 90 km quoted, the brand’s list price and real range.",
-   "h1": "Brompton Electric G Line: the big-wheel folding bike sheet",
-   "intro": "The G Line is Brompton’s electric folder with 20-inch wheels, steadier than the classic model.",
-   "faqs": [
-    {
-     "q": "What does the Brompton Electric G Line cost?",
-     "a": "Brompton’s French page listed €4,299 for the four-speed G Line City+ on 12 December 2026, the only configuration whose price we could read. Better-equipped versions cost more. At that price, it is one of the most expensive folding e-bikes on the market."
-    },
-    {
-     "q": "How does the G Line differ from a classic Brompton?",
-     "a": "The G Line has 20-inch wheels instead of 16, wide tyres and disc brakes: it rides better on cobbles and tracks. In return, it is less compact when folded. The classic electric Brompton remains the choice for the metro and small cupboards."
-    },
-    {
-     "q": "Where is the G Line’s battery charged?",
-     "a": "The 345 Wh battery sits in a bag clipped to the front of the frame: you detach it and charge it at the office or at home, without carrying the bike. Brompton quotes up to 90 km; our common rule gives a more cautious mixed-use estimate."
     }
    ]
   }
@@ -451,26 +271,6 @@
      "a": "Le S6 a un cadre droit, le S6 Open un cadre bas qui se monte sans lever la jambe. Le prix, le moteur et la batterie sont les mêmes d’après la marque. Prenez l’Open si vous portez un siège enfant à l’arrière ou roulez en manteau long ; le S6 convient mieux aux grands gabarits, à essayer."
     }
    ]
-  },
-  "en": {
-   "title": "VanMoof S6 in France: Connected City E-Bike, Price 2026",
-   "description": "VanMoof S6 in France: connected city e-bike with a 68 Nm front motor, 487 Wh battery, 23.5 kg and built-in lock, the brand’s list price and recalculated range.",
-   "h1": "VanMoof S6: the connected city bike sheet",
-   "intro": "The VanMoof S6 builds a lock, alarm and tracking into a clean frame.",
-   "faqs": [
-    {
-     "q": "What does the VanMoof S6 cost?",
-     "a": "VanMoof listed it at €3,298 on its French site on 12 December 2026, with a banner announcing a €200 rise to come. The step-through S6 Open costs the same. Check the price on the day before buying; it has already changed several times."
-    },
-    {
-     "q": "Does VanMoof still exist after its bankruptcy?",
-     "a": "Yes. The Dutch brand went bankrupt in 2023 and was taken over; it now sells the S6 and provides service through its own workshops and approved repairers. For such an integrated bike, find out where the nearest workshop is before buying."
-    },
-    {
-     "q": "Should a VanMoof S6 be insured?",
-     "a": "Insurance is not compulsory for a pedal-assist e-bike, according to Service-Public, but a bike over €3,000 is a theft target. The built-in alarm and tracking help to find it; theft insurance is still worth comparing with the brand’s own cover."
-    }
-   ]
   }
  },
  "engwe-mapfour-n1-pro": {
@@ -502,26 +302,6 @@
      "a": "Ouvrez le carton devant le livreur et photographiez le cadre : le carbone supporte mal un choc de transport, et une fissure ne se répare pas comme une rayure. Serrez ensuite le guidon et les pédales au couple indiqué, gonflez les pneus, puis faites contrôler les freins par un atelier avant le premier trajet."
     }
    ]
-  },
-  "en": {
-   "title": "Engwe MapFour N1 Pro: Carbon City E-Bike in France 2026",
-   "description": "Engwe MapFour N1 Pro in France: carbon city e-bike weighing 19 kg, 80 Nm mid motor, 360 Wh battery, the listed promotional price and a range recalculated by us.",
-   "h1": "Engwe MapFour N1 Pro: the carbon city bike sheet",
-   "intro": "The MapFour N1 Pro combines a carbon frame, 19 kg and a mid motor for under €2,000 listed.",
-   "faqs": [
-    {
-     "q": "What does the Engwe MapFour N1 Pro cost?",
-     "a": "Engwe listed it at €1,699 on its French site on 12 December 2026, with a crossed-out price of €2,899. That is a promotional price that can change from week to week. Compare the price on the day, delivery included, and check that a workshop near you will service a bike bought online."
-    },
-    {
-     "q": "Is an Engwe legal in France?",
-     "a": "The MapFour N1 Pro is listed with a 250 W motor and assistance cut at 25 km/h: those are the limits of a pedal-assist e-bike, according to Service-Public. Some other models from the brand, more powerful or with a throttle, fall outside that category; check the sheet before buying."
-    },
-    {
-     "q": "What range from 360 Wh?",
-     "a": "Engwe quotes 100 km, a maximum figure. With our common rule, a 360 Wh battery gives a much shorter mixed-use estimate, enough for a daily city commute, tighter for long rides. The tool above turns it into days of commuting."
-    }
-   ]
   }
  },
  "canyon-pathlite-on": {
@@ -547,26 +327,6 @@
     {
      "q": "Quelle autonomie pour le Pathlite:ON 7 ?",
      "a": "Canyon annonce « jusqu’à 160 km » avec la batterie de 800 Wh des versions hautes, sans chiffre pour la batterie de 600 Wh de la version 7. Nous appliquons notre règle commune à ces 600 Wh : l’estimation en usage mixte est plus courte, mais comparable à celle des autres vélos."
-    }
-   ]
-  },
-  "en": {
-   "title": "Canyon Pathlite:ON 7: Step-Through Hybrid E-Bike, France",
-   "description": "Canyon Pathlite:ON 7 SUV step-through in France: equipped hybrid e-bike with a Bosch Performance Line CX motor, 600 Wh battery, 28.3 kg, list price and range.",
-   "h1": "Canyon Pathlite:ON 7 SUV: the step-through hybrid sheet",
-   "intro": "Sold online, the Canyon Pathlite:ON 7 SUV is a hybrid e-bike equipped for touring.",
-   "faqs": [
-    {
-     "q": "What does the Canyon Pathlite:ON 7 SUV cost?",
-     "a": "Canyon listed the step-through version 7 at €2,999 on its French site on 12 December 2026. The Pathlite:ON SUV range goes up to €5,999 for version 9, with an 800 Wh battery and higher-end parts. Canyon sells direct: there is no store for a test ride."
-    },
-    {
-     "q": "Is the Pathlite:ON good for leisure rides?",
-     "a": "Yes, that is its purpose: mudguards, rack, lights and tyres wide enough for greenways and easy tracks. The step-through frame makes frequent stops easier. Its 28.3 kg weight is felt mostly when storing it or loading it onto a car, less on the road."
-    },
-    {
-     "q": "What range does the Pathlite:ON 7 have?",
-     "a": "Canyon quotes “up to 160 km” with the 800 Wh battery of the higher versions, with no figure for the 600 Wh battery of version 7. We apply our common rule to those 600 Wh: the mixed-use estimate is shorter, but comparable with the other bikes."
     }
    ]
   }
@@ -598,26 +358,6 @@
     {
      "q": "LD 920 E ou LD 940 E Connect : lequel acheter ?",
      "a": "Prenez le LD 920 E si un cadre haut vous convient : moteur et batterie sont identiques, et vous gardez 300 €. Le LD 940 E Connect se justifie pour son cadre bas, plus facile à enjamber avec un siège enfant ou un manteau, et pour son antivol électronique commandé par l’application."
-    }
-   ]
-  },
-  "en": {
-   "title": "Btwin LD 920 E and 940 E: Decathlon E-Bike in France",
-   "description": "Btwin LD 920 E and LD 940 E Connect, Decathlon’s electric city bikes in France with automatic gears: 694 Wh battery, high or low frame, list price and range.",
-   "h1": "Btwin LD 920 E and 940 E: the sheet",
-   "intro": "A Decathlon city bike with automatic gears, in a high (920) or step-through (940) frame.",
-   "faqs": [
-    {
-     "q": "What do the Btwin LD 920 E and LD 940 E Connect cost?",
-     "a": "Decathlon listed the high-frame LD 920 E at €2,499.99 and the step-through LD 940 E Connect at €2,799.99 on its French pages on 12 December 2026, with no discount. Both share the motor and battery; the second adds the app and the electronic lock. A local grant can lower the price."
-    },
-    {
-     "q": "How do the LD 940 E’s automatic gears work?",
-     "a": "The Owuru motor, at the pedals, includes a continuously variable transmission: it adjusts the gearing by itself according to speed and effort. So there is no gear lever. It is comfortable in town, at traffic lights and on short climbs, and it reduces the wear of a chain jumping between sprockets."
-    },
-    {
-     "q": "Is the LD 920 E or LD 940 E heavy?",
-     "a": "Decathlon quotes 26 kg for the LD 920 E and 26.5 kg for the LD 940 E Connect, in size L with the battery. That is heavy for a city bike, because of the large battery and the automatic motor. If the bike has to go up a floor every day, try lifting it in the store."
     }
    ]
   }

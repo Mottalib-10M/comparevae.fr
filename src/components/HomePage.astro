@@ -15,7 +15,8 @@ import { PAGES } from '../lib/guides';
 import { DUELS } from '../lib/duels';
 import { helpers } from '../lib/helpers';
 import { P } from '../lib/engine/params';
-import { VELOS, lienVelo, nomVelo, MARQUES, AIDES, R, parMarque, parRecherche, type Velo } from '../lib/engine';
+import { AIDES_FICHES, VELOS, lienVelo, nomVelo, MARQUES, AIDES, R, parMarque, parRecherche, type Velo } from '../lib/engine';
+import { optionsVille } from '../lib/minis/aide';
 import { AUTHOR_NAME } from '../data/site-config';
 import { faqSchema, organizationSchema, websiteSchema, webPageSchema } from '../lib/seo';
 interface Props { lang: Locale }
@@ -46,6 +47,7 @@ const besoins: Array<[string, string, (v: Velo) => boolean]> = [
 const vus = new Set<string>();
 const tuiles = besoins.flatMap(([id, t, f]) => { const c = parRecherche(VELOS.filter(f)), v = c.find((y) => !vus.has(y.id)) ?? c[0]; if (!v) return []; vus.add(v.id); return [{ href: route(id, lang), t, s: label(id, lang), v }]; });
 const marques = Object.keys(MARQUES).filter((m) => parMarque(m).length).sort((a, b) => MARQUES[a].nom.localeCompare(MARQUES[b].nom, 'fr'));
+const page = (m: string) => PAGES.find((p) => p.group === 'catalogue' && p[lang] && p.id === `velo-electrique-${m === 'btwin' ? 'decathlon' : m}`);
 const guides = ['prime-velo-electrique', 'batterie-velo-electrique', 'assurance-velo-electrique', 'velo-electrique-occasion', 'speed-bike', 'fatbike-electrique'];
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources} hero={{ h1: x.h1, intro: (typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '') }}>
@@ -57,6 +59,14 @@ const guides = ['prime-velo-electrique', 'batterie-velo-electrique', 'assurance-
     </form>
     <p class="puces" data-resultat>{budgets.map((b) => <a data-lien-outil href={b.href}>{b.t}</a>)}{['velo-cargo-electrique', 'velo-electrique-pliant', 'vtt-electrique', 'velo-electrique-femme'].map((id) => <a href={route(id, lang)}>{label(id, lang)}</a>)}<a href={route('prime-velo-electrique', lang)}>{T('Mon aide à l’achat', 'My purchase grant')}</a><a href={route('comparatif-velo-electrique', lang)}>{T('Comparer deux vélos', 'Compare two bikes')}</a></p>
   </div>
+  <section class="bande-aide mt-8" aria-labelledby="t-aide">
+    <div><h2 id="t-aide" class="text-xl font-bold text-navy-900">{T('Quelle aide pour votre vélo électrique ?', 'Which grant for your e-bike?')}</h2><p class="mt-1 text-navy-800">{T(`L’État ne paie plus rien. Montant calculé pour ${AIDES.length} villes et régions, ${AIDES_FICHES.length} autres à confirmer. Choisissez la vôtre.`, `The state pays nothing any more. Amount worked out for ${AIDES.length} cities and regions, ${AIDES_FICHES.length} more to confirm. Choose yours.`)}</p></div>
+    <form action={route('prime-velo-electrique', lang)} class="recherche">
+      <label class="sr-only" for="ville">{T('Votre ville ou région', 'Your city or region')}</label>
+      <select id="ville" name="aide" class="champ-liste" required><option value="">{T('Votre ville ou région', 'Your city or region')}</option>{optionsVille(lang).map((o) => <option value={o.value}>{o.label}</option>)}</select>
+      <button type="submit">{T('Voir mon aide', 'See my grant')}</button>
+    </form>
+  </section>
   <section class="mt-10" aria-labelledby="t-top">
     <div class="rang-titre"><h2 id="t-top" class="titre-section text-xl font-bold text-navy-900">{T('Vélo électrique : les plus recherchés', 'E-bikes in France: most searched')}</h2><a href={tous}>{T(`Les ${VELOS.length} vélos`, `All ${VELOS.length} bikes`)}</a></div>
     <div class="velos mt-4">{top.map((v, i) => <article class:list={['contents', i > 3 && 'max-sm:hidden']}><VeloCarte v={v} lang={lang} eager={i < 2} /></article>)}</div>
@@ -76,15 +86,16 @@ const guides = ['prime-velo-electrique', 'batterie-velo-electrique', 'assurance-
   </section>}
   <section class="mt-10" aria-labelledby="t-outils">
     <h2 id="t-outils" class="titre-section text-xl font-bold text-navy-900">{T('Les outils pour décider', 'Tools to help you decide')}</h2>
-    <div class="mt-4 grid gap-3 sm:grid-cols-3">
+    <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
     <a href={route('prime-velo-electrique', lang)} class="outil-fort"><h3>{T('Quelle aide dans ma ville ?', 'Which grant in my city?')}</h3><span>{T(`${AIDES.length} villes et régions calculées. La vôtre n’y est pas ? On vous dit où vérifier.`, `${AIDES.length} cities and regions worked out. Yours is missing? We say where to check.`)}</span></a>
+    <a href={route('leasing-velo-electrique', lang)} class="outil-fort"><h3>{T('Acheter, louer ou payer en plusieurs fois ?', 'Buy, rent or pay in instalments?')}</h3><span>{T('Le coût total des trois, sur la durée où vous gardez le vélo.', 'The total cost of all three, over the time you keep the bike.')}</span></a>
     <a href={route('velo-electrique-ou-voiture', lang)} class="outil-fort"><h3>{T('Vélo ou voiture : combien j’économise ?', 'E-bike or car: how much do I save?')}</h3><span>{T('Votre trajet chiffré avec le barème kilométrique.', 'Your commute costed with the official mileage scale.')}</span></a>
     <a href={route('comparatif-velo-electrique', lang)} class="outil-fort"><h3>{T('Faire mon propre duel', 'Make my own comparison')}</h3><span>{T('Deux ou trois vélos côte à côte, ligne par ligne.', 'Two or three bikes side by side, line by line.')}</span></a>
     </div>
   </section>
   <section class="mt-10" aria-labelledby="t-marques">
     <h2 id="t-marques" class="titre-section text-xl font-bold text-navy-900">{T('Par marque', 'By brand')}</h2>
-    <ul class="puces puces-claires mt-4">{marques.map((m) => { const vs = parMarque(m); return <li><a href={vs.length === 1 && vs[0].chemin?.[lang] ? vs[0].chemin[lang]! : `${tous}?marque=${m}`}>{MARQUES[m].nom}{vs.length > 1 ? ` (${vs.length})` : ''}</a></li>; })}</ul>
+    <ul class="puces puces-claires mt-4">{marques.map((m) => { const vs = parMarque(m), pm = page(m); return <li><a href={pm ? route(pm.id, lang) : vs.length === 1 && vs[0].chemin?.[lang] ? vs[0].chemin[lang]! : `${tous}?marque=${m}`}>{MARQUES[m].nom}{vs.length > 1 ? ` (${vs.length})` : ''}</a></li>; })}</ul>
   </section>
   <p class="mt-6"><a href={tous} class="plus-cartes text-center">{T(`Les ${VELOS.length} vélos, avec recherche et filtres`, `All ${VELOS.length} bikes, with search and filters`)}</a></p>
   <section class="mt-10" aria-labelledby="t-guides">

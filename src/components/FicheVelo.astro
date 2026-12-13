@@ -1,7 +1,7 @@
 ---
 /** Fiche d'un vélo : grande photo et résumé côte à côte (prix, trois chiffres, points forts et faibles), puis la fiche
  *  technique, les versions et les résultats déjà calculés. Aucun simulateur : le duel à deux vélos a sa propre page. */
-import { velo, VELOS, luSur, R, autonomie, autoVelo, avecWh, prixParWh, coutRecharge, type Velo, type VeloWh } from '../lib/engine';
+import { velo, VELOS, apresAideIdf, luSur, R, autonomie, autoVelo, avecWh, prixParWh, coutRecharge, type Velo, type VeloWh } from '../lib/engine';
 import { formatMoney, formatNumber, displayDate } from '../lib/format';
 import AutreVelo from './AutreVelo.astro';
 import { fortsFaibles, trainPlie, annonce, NP, kg, lignes, type as typeVelo } from '../lib/duel';
@@ -17,6 +17,7 @@ const NPF = T('non publiée', 'not published');
 const ff = fortsFaibles(v, VELOS, lang);
 const usage = typeVelo(v, lang).toLowerCase();
 const recharges = (km: number) => Math.max(1, Math.floor(est! / (km * 2)));
+const net = apresAideIdf(v);
 const rang = w === null ? 0 : 1 + avecWh(VELOS).filter((x) => prixParWh(x) < prixParWh(w)).length;
 const calculs: Array<[string, string]> = w === null ? [] : [
   [T('En mode éco, sur le plat', 'Eco mode, flat ground'), `≈ ${n(autonomie(w.wh, 1))} km`],
@@ -37,6 +38,7 @@ const calculs: Array<[string, string]> = w === null ? [] : [
   <div data-resultat>
     <div class="mb-4"><AutreVelo v={v} lang={lang} /></div>
     <p class="fiche-prix"><strong>{eur(v.prix)}</strong> <span>{v.tarif ? T(`en offre, tarif normal ${eur(v.tarif)}`, `on offer, normal price ${eur(v.tarif)}`) : v.vendeur ? T(`chez ${v.vendeur}, revendeur`, `at ${v.vendeur}, a dealer`) : T('prix public', 'list price')}{v.prixMax && v.prixMax > v.prix ? T(`, jusqu’à ${eur(v.prixMax)} selon la version`, `, up to ${eur(v.prixMax)} depending on version`) : ''}</span></p>
+    {net && <p class="mt-1 text-navy-800">{T(`${eur(net.prix)} après l’aide d’Île-de-France. `, `${eur(net.prix)} after the Île-de-France grant. `)}<a class="font-semibold text-accent-700 underline" data-lien-outil href={`${route('prime-velo-electrique', lang)}?prix=${Math.round(v.prix)}&type=${v.categories[0] === 'cargo' ? 2 : v.categories[0] === 'pliant' ? 3 : 1}`}>{T('Et dans ma ville ?', 'And in my city?')}</a></p>}
     <dl class="trois">{[
       [T('Autonomie estimée', 'Estimated range'), est === null ? NPF : `≈ ${n(est)} km`],
       [T('Annoncée', 'Quoted'), annonce(v, lang) ?? NPF],

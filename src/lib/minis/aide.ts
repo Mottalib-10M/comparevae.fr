@@ -1,12 +1,14 @@
-import { AIDES, AIDES_FICHES, VILLES_CHERCHEES, MES_AIDES, aideN, montantAide, montantAideBas, R, P, type TypeVelo } from '../engine';
+import { AIDES, AIDES_FICHES, VILLES_CHERCHEES, AIDES_ARRETEES, MES_AIDES, aideN, montantAide, montantAideBas, R, P, type TypeVelo } from '../engine';
 const PLAFONDS = AIDES.map((a) => a.regles.vae?.plafond).filter((x): x is number => !!x);
 import { T, eur, EX, vers, dateL, type L } from './_kit';
 import type { MiniSpec, MiniOut } from '../mini-types';
 /** Aide locale à l'achat : montant selon la collectivité, le type de vélo et son prix (aides.json). */
 const TYPES: Array<[TypeVelo, string, string]> = [['vae', 'Vélo à assistance électrique', 'Electric bike'], ['cargo', 'Vélo cargo électrique', 'Electric cargo bike'], ['pliant', 'Vélo pliant', 'Folding bike'], ['occasion', 'Occasion ou reconditionné', 'Used or refurbished'], ['adapte', 'Vélo adapté (handicap)', 'Adapted bike (disability)']];
 /** Ville ou territoire en tête du libellé : le lecteur cherche « Angers », pas « Angers Loire Métropole ». */
-const VILLE: Record<string, string> = { idfm: 'Île-de-France', paris: 'Paris', lyon: 'Lyon', bordeaux: 'Bordeaux', toulouse: 'Toulouse', marseille: 'Marseille', nantes: 'Nantes', strasbourg: 'Strasbourg', montpellier: 'Montpellier', rouen: 'Rouen', toulon: 'Toulon', saintetienne: 'Saint-Étienne', angers: 'Angers', occitanie: 'Occitanie' };
+const VILLE: Record<string, string> = { idfm: 'Île-de-France', paris: 'Paris', lyon: 'Lyon', bordeaux: 'Bordeaux', toulouse: 'Toulouse', marseille: 'Marseille', nantes: 'Nantes', strasbourg: 'Strasbourg', montpellier: 'Montpellier', rouen: 'Rouen', toulon: 'Toulon', saintetienne: 'Saint-Étienne', angers: 'Angers', occitanie: 'Occitanie', limoges: 'Limoges', perigueux: 'Périgueux', nancy: 'Nancy', laroche: 'La Roche-sur-Yon', ca2bm: 'Berck, Le Touquet, Montreuil', pornic: 'Pornic', saintes: 'Saintes' };
 const HORS = 99;
+/** Villes et régions de l'outil, aussi proposées sur l'accueil. */
+export const optionsVille = (l: L) => [{ value: String(HORS), label: T(l, 'Ma ville n’est pas dans la liste', 'My town is not on the list') }, ...[...AIDES.map((a) => ({ value: String(a.n), label: VILLE[a.id] ?? a.nom[l] })), ...AIDES_FICHES.map((a) => ({ value: String(a.n), label: a.ville })), ...AIDES_ARRETEES.map((a) => ({ value: String(a.n), label: a.ville })), ...VILLES_CHERCHEES.map((a) => ({ value: String(a.n), label: a.ville }))].sort((x, y) => x.label.localeCompare(y.label, 'fr'))];
 export default (l: L): MiniSpec => ({
   title: T(l, 'Votre aide à l’achat', 'Your purchase grant'),
   cta: '',
@@ -14,7 +16,7 @@ export default (l: L): MiniSpec => ({
   ensuite: { texte: T(l, 'Déposez la demande sur le site de la collectivité, facture au nom du demandeur, dans le délai qu’elle fixe.', 'Apply on the local authority’s site, with the invoice in the applicant’s name, within the deadline it sets.') },
   memeEnsuite: 'Toutes les aides se demandent auprès de la collectivité, facture à l’appui : l’étape suivante ne change pas.',
   inputs: [
-    { id: 'aide', label: T(l, 'Où habitez-vous ?', 'Where do you live?'), def: 0, choisir: T(l, 'Choisir votre ville ou région', 'Choose your city or region'), options: [{ value: String(HORS), label: T(l, 'Ma ville n’est pas dans la liste', 'My town is not on the list') }, ...[...AIDES.map((a) => ({ value: String(a.n), label: VILLE[a.id] ?? a.nom[l] })), ...AIDES_FICHES.map((a) => ({ value: String(a.n), label: a.ville })), ...VILLES_CHERCHEES.map((a) => ({ value: String(a.n), label: a.ville }))].sort((x, y) => x.label.localeCompare(y.label, 'fr'))], remember: 'cvae-aide' },
+    { id: 'aide', label: T(l, 'Où habitez-vous ?', 'Where do you live?'), def: 0, choisir: T(l, 'Choisir votre ville ou région', 'Choose your city or region'), options: optionsVille(l), remember: 'cvae-aide' },
     { id: 'type', label: T(l, 'Type de vélo', 'Type of bike'), def: 1, showIf: (v) => v.aide < HORS, options: TYPES.map((t, i) => ({ value: String(i + 1), label: T(l, t[1], t[2]) })) },
     { id: 'prix', label: T(l, 'Prix payé, TTC', 'Price paid, incl. VAT'), def: EX.prix, max: 20000, unit: '€', remember: 'cvae-prix', showIf: (v) => v.aide < HORS },
     { id: 'tranche', label: T(l, 'Votre revenu fiscal par part (sur votre avis d’impôt)', 'Your reference tax income per share (on your tax notice)'), def: 1, options: [{ value: '1', label: T(l, 'Je ne sais pas', 'I don’t know') }, { value: '2', label: T(l, 'Tranche la plus aidée', 'Most-helped band') }, { value: '3', label: T(l, 'Tranche la moins aidée', 'Least-helped band') }, { value: '4', label: T(l, 'Au-dessus du plafond', 'Above the ceiling') }], showIf: (v) => !!aideN(v.aide)?.revenu, help: T(l, 'Revenu fiscal de référence ÷ nombre de parts (1 part si vous vivez seul) ; les seuils de votre collectivité s’affichent sous le montant.', 'Reference tax income ÷ number of shares (1 share if you live alone); your authority’s thresholds appear under the amount.') },
@@ -39,19 +41,29 @@ export default (l: L): MiniSpec => ({
         sources: `${P.sources.sp_bonus.label[l]} ; ${P.sources.sp_fmd.label[l]}`,
       };
     }
+    const fin = AIDES_ARRETEES.find((x) => x.n === v.aide);
+    if (fin) return {
+      head: [fin.nom, T(l, 'plus d’aide à l’achat', 'no purchase grant any more')], reponse: T(l, `${fin.ville} : aide arrêtée`, `${fin.ville}: grant ended`), ton: 'defavorable',
+      rows: [[T(l, 'Ce que dit la page officielle', 'What the official page says'), fin.texte[l]], [T(l, 'Ce qui reste', 'What is left'), T(l, `Votre commune peut avoir sa propre aide : appelez la mairie. Votre employeur peut verser jusqu’à ${eur(R.fmd.plafond_annuel, l)} par an.`, `Your town may have its own grant: call the town hall. Your employer may pay up to ${eur(R.fmd.plafond_annuel, l)} a year.`)]],
+      ensuite: { texte: T(l, 'Vérifiez sur la page officielle, une aide peut revenir.', 'Check the official page, a grant may come back.'), lien: [T(l, 'La page officielle →', 'The official page →'), fin.url] },
+      sources: T(l, `${fin.nom}, page lue le 13 décembre 2026`, `${fin.nom}, page read on 13 December 2026`),
+    };
     const f = AIDES_FICHES.find((x) => x.n === v.aide);
     if (f) return {
-      head: [T(l, `${f.nom} : montant annoncé par la fiche publique`, `${f.nom}: amount given by the public sheet`), T(l, `jusqu’à ${eur(f.max, l)}`, `up to ${eur(f.max, l)}`)],
+      ...(f.etat === 'close' ? { reponse: T(l, `${f.ville} : demandes closes pour l’instant`, `${f.ville}: applications closed for now`), ton: 'attention' as const } : {}),
+      head: [T(l, `${f.nom} : montant annoncé par ${f.officiel ? 'la collectivité' : 'la fiche publique'}`, `${f.nom}: amount given by ${f.officiel ? 'the local authority' : 'the public sheet'}`), T(l, `jusqu’à ${eur(f.max, l)}`, `up to ${eur(f.max, l)}`)],
       rows: [[T(l, 'Règle', 'Rule'), f.montant[l]], [T(l, 'Condition', 'Condition'), f.condition[l]]],
-      alert: T(l, `Fiche mise à jour le ${dateL(f.maj, l)} : confirmez auprès de la collectivité avant d’acheter.`, `Sheet updated on ${dateL(f.maj, l)}: confirm with the local authority before buying.`),
-      ensuite: { texte: T(l, 'Ouvrez la fiche : elle donne le contact et les pièces à fournir.', 'Open the sheet: it gives the contact and the documents needed.'), lien: [T(l, 'La fiche Mes aides →', 'The Mes aides sheet →'), f.url] },
-      sources: T(l, 'Mes aides, service public de France Travail (lu le 13 décembre 2026)', 'Mes aides, a France Travail public service (read on 13 December 2026)'),
+      alert: f.officiel ? T(l, 'À confirmer auprès de la collectivité avant d’acheter : le budget est limité.', 'Confirm with the local authority before buying: the budget is limited.') : T(l, `Fiche mise à jour le ${dateL(f.maj, l)} : confirmez auprès de la collectivité avant d’acheter.`, `Sheet updated on ${dateL(f.maj, l)}: confirm with the local authority before buying.`),
+      ensuite: { texte: T(l, 'Ouvrez la fiche : elle donne le contact et les pièces à fournir.', 'Open the sheet: it gives the contact and the documents needed.'), lien: [f.officiel ? T(l, 'La page officielle →', 'The official page →') : T(l, 'La fiche Mes aides →', 'The Mes aides sheet →'), f.url] },
+      sources: f.officiel ? T(l, `${f.nom}, site officiel (lu le 13 décembre 2026)`, `${f.nom}, official site (read on 13 December 2026)`) : T(l, 'Mes aides, service public de France Travail (lu le 13 décembre 2026)', 'Mes aides, a France Travail public service (read on 13 December 2026)'),
     };
     const a = aideN(v.aide);
     if (!a) return { head: [T(l, 'Aide', 'Grant'), T(l, 'collectivité à choisir', 'choose a local authority')], rows: [], vide: true };
     const t = TYPES[Math.max(0, Math.min(TYPES.length - 1, v.type - 1))][0];
     const m = montantAide(a, t, v.prix), r = a.regles[t], bas = montantAideBas(a, t, v.prix);
     const src = `${P.sources[a.source].label[l]} (${T(l, 'lu le', 'read on')} ${dateL(P.retrieved_at, l)})`;
+    if (r?.prixMax && v.prix > r.prixMax) return { head: [a.nom[l], T(l, `aide réservée aux vélos de ${eur(r.prixMax, l)} au plus`, `grant only for bikes of ${eur(r.prixMax, l)} or less`)], reponse: T(l, 'Pas d’aide à ce prix', 'No grant at this price'), ton: 'defavorable',
+      rows: [[T(l, 'Conditions', 'Conditions'), a.conditions[l]]], ensuite: { texte: T(l, 'Lisez le règlement avant de choisir le vélo.', 'Read the rules before choosing the bike.'), lien: [T(l, 'La page officielle de l’aide →', 'The grant’s official page →'), P.sources[a.source].url] }, sources: src };
     if (m === null || !r) return { head: [a.nom[l], T(l, 'pas d’aide pour ce type de vélo', 'no grant for this type of bike')], reponse: T(l, 'Pas d’aide pour ce vélo', 'No grant for this bike'), ton: 'defavorable',
       rows: [[T(l, 'Conditions', 'Conditions'), a.conditions[l]]], ensuite: { texte: T(l, 'Il n’existe plus d’aide de l’État depuis le 14 février 2025 : seules les collectivités en versent.', 'There has been no national grant since 14 February 2025: only local authorities pay one.'), lien: vers(l, 'prime-velo-electrique', 'Toutes les aides relevées', 'All the grants we checked') }, sources: src };
     const fourchette = bas !== null && bas < m, tr = a.revenu ? v.tranche : 2;

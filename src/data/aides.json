@@ -105,13 +105,15 @@
      "pct": 50,
      "plafond": 400,
      "base": "TTC",
-     "plancherTranche": 100
+     "plancherTranche": 100,
+     "prixMax": 3200
     },
     "pliant": {
      "pct": 50,
      "plafond": 400,
      "base": "TTC",
-     "plancherTranche": 100
+     "plancherTranche": 100,
+     "prixMax": 3200
     },
     "occasion": {
      "pct": 50,
@@ -580,6 +582,291 @@
     "fr": "VAE neuf acheté chez un professionnel installé en Occitanie, dossier dans les 6 mois, pas de revente dans les 12 mois ; se cumule avec l’aide de Toulouse Métropole.",
     "en": "New e-bike bought from a professional based in Occitanie, apply within 6 months, no resale within 12 months; can be combined with Toulouse Metropolis’s grant."
    }
+  },
+  {
+   "id": "limoges",
+   "n": 15,
+   "nom": {
+    "fr": "Limoges Métropole",
+    "en": "Limoges Metropolis"
+   },
+   "zone": {
+    "fr": "Habitants de Limoges Métropole",
+    "en": "Residents of Limoges Metropolis"
+   },
+   "source": "aide_limoges",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 25,
+     "plafond": 300,
+     "base": "TTC"
+    },
+    "pliant": {
+     "pct": 25,
+     "plafond": 300,
+     "base": "TTC"
+    },
+    "occasion": {
+     "pct": 25,
+     "plafond": 300,
+     "base": "TTC"
+    },
+    "cargo": {
+     "pct": 25,
+     "plafond": 450,
+     "base": "TTC"
+    },
+    "adapte": {
+     "pct": 25,
+     "plafond": 300,
+     "base": "TTC"
+    }
+   },
+   "revenu": {
+    "fr": "Revenu fiscal de référence par part de 26 740 € au plus.",
+    "en": "Reference tax income of €26,740 or less per share."
+   },
+   "conditions": {
+    "fr": "Nouvelle règle depuis le 12 octobre 2026 : vélo neuf ou d’occasion, acheté chez un vélociste partenaire. VTT et vélos de course exclus ; les étudiants de la Métropole peuvent demander l’aide.",
+    "en": "New rule since 12 October 2026: new or used bike, bought from a partner shop. Mountain and racing bikes excluded; students in the Metropolis may apply."
+   }
+  },
+  {
+   "id": "perigueux",
+   "n": 16,
+   "nom": {
+    "fr": "Grand Périgueux",
+    "en": "Greater Périgueux"
+   },
+   "zone": {
+    "fr": "Habitants des communes du Grand Périgueux",
+    "en": "Residents of the Greater Périgueux towns"
+   },
+   "source": "aide_perigueux",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 50,
+     "plafond": 250,
+     "base": "TTC"
+    },
+    "pliant": {
+     "pct": 50,
+     "plafond": 250,
+     "base": "TTC"
+    },
+    "occasion": {
+     "pct": 50,
+     "plafond": 150,
+     "base": "TTC"
+    },
+    "cargo": {
+     "pct": 50,
+     "plafond": 500,
+     "base": "TTC"
+    }
+   },
+   "revenu": null,
+   "conditions": {
+    "fr": "Demandez le chèque vélo AVANT d’acheter, chez un partenaire. Nombre limité en 2026 : 80 chèques pour un VAE neuf, 14 pour un cargo. Demandez s’il en reste. Un chèque par foyer, VTT et vélos de course exclus.",
+    "en": "Request the bike voucher BEFORE buying, from a partner shop. Limited number in 2026: 80 vouchers for new e-bikes, 14 for cargo bikes. Ask whether any are left. One per household, mountain and racing bikes excluded."
+   }
+  },
+  {
+   "id": "nancy",
+   "n": 17,
+   "nom": {
+    "fr": "Métropole du Grand Nancy",
+    "en": "Greater Nancy Metropolis"
+   },
+   "zone": {
+    "fr": "Habitants de la Métropole, majeurs",
+    "en": "Adult residents of the Metropolis"
+   },
+   "source": "aide_nancy",
+   "statut": "en_vigueur",
+   "regles": {
+    "cargo": {
+     "pct": 100,
+     "plafond": 700,
+     "base": "forfait",
+     "plancherTranche": 300
+    },
+    "adapte": {
+     "pct": 100,
+     "plafond": 700,
+     "base": "forfait",
+     "plancherTranche": 300
+    }
+   },
+   "revenu": {
+    "fr": "700 € jusqu’à 7 100 € de revenu fiscal de référence par part, 500 € jusqu’à 15 400 €, 300 € jusqu’à 21 980 €.",
+    "en": "€700 up to €7,100 of reference tax income per share, €500 up to €15,400, €300 up to €21,980."
+   },
+   "conditions": {
+    "fr": "Seulement un cargo, un longtail ou un vélo adapté au handicap : rien pour un vélo de ville. Entretien de conseil en mobilité obligatoire avant l’aide. Règlement de juillet 2024 : confirmez qu’il reste des crédits.",
+    "en": "Only a cargo, longtail or disability-adapted bike: nothing for a city bike. A mobility advice interview is compulsory first. Rules dated July 2024: confirm that funds remain."
+   }
+  },
+  {
+   "id": "laroche",
+   "n": 18,
+   "nom": {
+    "fr": "La Roche-sur-Yon Agglomération",
+    "en": "La Roche-sur-Yon area"
+   },
+   "zone": {
+    "fr": "Habitants majeurs de l’agglomération",
+    "en": "Adult residents of the area"
+   },
+   "source": "aide_laroche",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 100,
+     "plafond": 100,
+     "base": "forfait",
+     "prixMax": 1800
+    },
+    "occasion": {
+     "pct": 100,
+     "plafond": 50,
+     "base": "forfait",
+     "prixMax": 1200
+    },
+    "cargo": {
+     "pct": 20,
+     "plafond": 400,
+     "base": "TTC"
+    },
+    "adapte": {
+     "pct": 80,
+     "plafond": 400,
+     "base": "TTC"
+    }
+   },
+   "revenu": null,
+   "conditions": {
+    "fr": "VAE neuf de 1 800 € au plus, d’occasion de 1 200 € au plus, acheté chez un vélociste partenaire. L’aide double si votre employeur a signé le plan de déplacement (PDIE). Dans la limite du budget, pas de revente pendant 3 ans.",
+    "en": "New e-bike at most €1,800, used at most €1,200, bought from a partner shop. The grant doubles if your employer has joined the travel plan (PDIE). Within the budget, no resale for 3 years."
+   }
+  },
+  {
+   "id": "ca2bm",
+   "n": 19,
+   "nom": {
+    "fr": "Agglomération des 2 Baies en Montreuillois",
+    "en": "2 Baies en Montreuillois area"
+   },
+   "zone": {
+    "fr": "Berck, Le Touquet, Étaples, Montreuil et communes voisines",
+    "en": "Berck, Le Touquet, Étaples, Montreuil and nearby towns"
+   },
+   "source": "aide_ca2bm",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 100,
+     "plafond": 200,
+     "base": "forfait"
+    },
+    "occasion": {
+     "pct": 100,
+     "plafond": 200,
+     "base": "forfait"
+    }
+   },
+   "revenu": null,
+   "conditions": {
+    "fr": "250 € au lieu de 200 € si le vendeur est dans l’agglomération. Achats du 1er juillet 2025 au 31 décembre 2026 ; occasion en magasin seulement. La suite en 2027 n’est pas publiée au 13 décembre 2026.",
+    "en": "€250 instead of €200 if the shop is in the area. Purchases from 1 July 2025 to 31 December 2026; used bikes from a shop only. What happens in 2027 was not published as of 13 December 2026."
+   }
+  },
+  {
+   "id": "pornic",
+   "n": 20,
+   "nom": {
+    "fr": "Pornic agglo Pays de Retz",
+    "en": "Pornic agglo Pays de Retz"
+   },
+   "zone": {
+    "fr": "Habitants majeurs de l’agglomération de Pornic",
+    "en": "Adult residents of the Pornic area"
+   },
+   "source": "aide_pornic",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 30,
+     "plafond": 300,
+     "base": "TTC"
+    },
+    "pliant": {
+     "pct": 30,
+     "plafond": 300,
+     "base": "TTC"
+    },
+    "occasion": {
+     "pct": 30,
+     "plafond": 300,
+     "base": "TTC"
+    },
+    "cargo": {
+     "pct": 40,
+     "plafond": 600,
+     "base": "TTC"
+    },
+    "adapte": {
+     "pct": 40,
+     "plafond": 1000,
+     "base": "TTC"
+    }
+   },
+   "revenu": {
+    "fr": "Revenu fiscal de référence par part de 15 600 € au plus (1 300 € par mois).",
+    "en": "Reference tax income of €15,600 or less per share (€1,300 a month)."
+   },
+   "conditions": {
+    "fr": "Une aide par foyer, vélo neuf ou d’occasion ; l’occasion s’achète chez un professionnel. Règlement applicable au 1er janvier 2026.",
+    "en": "One grant per household, new or used bike; used bikes must come from a professional. Rules in force from 1 January 2026."
+   }
+  },
+  {
+   "id": "saintes",
+   "n": 21,
+   "nom": {
+    "fr": "Saintes Grandes Rives l’Agglo",
+    "en": "Saintes Grandes Rives area"
+   },
+   "zone": {
+    "fr": "Habitants majeurs de l’agglomération de Saintes",
+    "en": "Adult residents of the Saintes area"
+   },
+   "source": "aide_saintes",
+   "statut": "en_vigueur",
+   "regles": {
+    "vae": {
+     "pct": 100,
+     "plafond": 200,
+     "base": "forfait"
+    },
+    "occasion": {
+     "pct": 100,
+     "plafond": 200,
+     "base": "forfait"
+    },
+    "cargo": {
+     "pct": 100,
+     "plafond": 400,
+     "base": "forfait"
+    }
+   },
+   "revenu": null,
+   "conditions": {
+    "fr": "Achat chez un vélociste de l’agglomération, dossier dans les 30 jours. « Occasion » ne vaut que pour un vélo reconditionné. Une aide par foyer, dans la limite du budget de l’année.",
+    "en": "Buy from a shop in the area, apply within 30 days. “Used” only covers refurbished bikes. One grant per household, within the year’s budget."
+   }
   }
  ],
  "_autres": "Territoires lus sur « Mes aides » (France Travail, service public) le 2026-12-13, pas sur le site de la collectivité : montant annoncé par la fiche, date de mise à jour de la fiche affichée, aucun calcul.",
@@ -598,7 +885,8 @@
     "fr": "Achat dans un commerce du Grand Reims. Les dossiers 2026 se sont clos le 31 octobre : attendez l’annonce de la campagne 2027.",
     "en": "Buy from a shop in Grand Reims. Applications for 2026 closed on 31 October: wait for the 2027 scheme to be announced."
    },
-   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/communaute-urbaine-du-grand-reims/subvention-pour-l-achat-de-velo-grand-reims"
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/communaute-urbaine-du-grand-reims/subvention-pour-l-achat-de-velo-grand-reims",
+   "etat": "close"
   },
   {
    "n": 102,
@@ -705,12 +993,14 @@
     "fr": "20 % du prix : 200 € au plus pour un VAE, 300 € pour un cargo",
     "en": "20% of the price: €200 at most for an e-bike, €300 for a cargo bike"
    },
-   "maj": "2025-07-29",
+   "maj": "2025-12-01",
    "condition": {
-    "fr": "Avoir 18 ans et habiter l’agglomération.",
-    "en": "Be 18 or over and live in the area."
+    "fr": "Achats jusqu’au 31 octobre 2026 seulement, dossier avant le 31 décembre 2026. Pour un achat aujourd’hui, attendez le règlement suivant.",
+    "en": "Purchases until 31 October 2026 only, file by 31 December 2026. For a purchase today, wait for the next rules."
    },
-   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/agglomeration-epinal/aide-a-l-achat-d-un-velo-electrique-agglomeration-epinal"
+   "url": "https://www.agglo-epinal.fr/wp-content/uploads/2025/12/reglement-octroi-subvention-vae-2026.pdf",
+   "officiel": true,
+   "etat": "close"
   },
   {
    "n": 109,
@@ -745,22 +1035,6 @@
    "url": "https://mes-aides.francetravail.fr/transport-et-mobilite/acheter-ou-louer-un-velo/agglomeration-de-brive/aide-a-l-achat-de-velo-electrique-agglo-de-brive"
   },
   {
-   "n": 111,
-   "ville": "La Roche-sur-Yon",
-   "nom": "La Roche-sur-Yon Agglomération",
-   "max": 200,
-   "montant": {
-    "fr": "100 € ; 200 € si votre employeur a signé le plan de déplacement",
-    "en": "€100; €200 if your employer has joined the travel plan"
-   },
-   "maj": "2025-07-29",
-   "condition": {
-    "fr": "VAE neuf de 1 500 € au plus, acheté chez un vélociste partenaire.",
-    "en": "New e-bike of €1,500 at most, bought from a partner shop."
-   },
-   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/mairie-de-la-roche-sur-yon/aide-communale-a-l-acquisition-d-un-velo-a-assistance-electrique-la-roche-sur-yon"
-  },
-  {
    "n": 112,
    "ville": "Saumur",
    "nom": "Saumur Val de Loire",
@@ -775,6 +1049,153 @@
     "en": "Reference tax income of €15,400 per share at most; apply within two months."
    },
    "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/agglomeration-de-saumur-val-de-loire/aide-a-l-achat-d-un-velo-a-assistance-electrique-agglomeration-saumur-val-de-loire"
+  },
+  {
+   "n": 113,
+   "ville": "Poitiers",
+   "nom": "Grand Poitiers",
+   "max": 400,
+   "montant": {
+    "fr": "250 €, ou 400 € avec un quotient familial de 1 000 € au plus",
+    "en": "€250, or €400 with a family quotient of €1,000 or less"
+   },
+   "maj": "2026-12-13",
+   "condition": {
+    "fr": "L’opération 2026 est close. La prochaine est annoncée pour le printemps 2027 : le chèque se demande avant d’acheter.",
+    "en": "The 2026 round is closed. The next one is announced for spring 2027: request the voucher before buying."
+   },
+   "url": "https://www.grandpoitiers.fr/au-quotidien/deplacements/velos-et-mobilites-actives/aide-a-lachat-dun-velo-a-assistance-electrique-vae",
+   "officiel": true,
+   "etat": "close"
+  },
+  {
+   "n": 114,
+   "ville": "Bourges",
+   "nom": "Bourges Plus",
+   "max": 200,
+   "montant": {
+    "fr": "50 % du prix, 200 € au plus",
+    "en": "50% of the price, €200 at most"
+   },
+   "maj": "2026-12-13",
+   "condition": {
+    "fr": "Vélo de 2 500 € au plus, acheté chez un vélociste de l’agglomération en 2026 ; revenu fiscal de référence de 34 467 € par part au plus.",
+    "en": "Bike at most €2,500, bought from a shop in the area in 2026; reference tax income of €34,467 per share at most."
+   },
+   "url": "https://www.agglo-bourgesplus.fr/site/aide-achat-velo",
+   "officiel": true
+  },
+  {
+   "n": 115,
+   "ville": "Centre-Val de Loire (communes rurales)",
+   "nom": "Région Centre-Val de Loire",
+   "max": 200,
+   "montant": {
+    "fr": "25 % du prix, 200 € au plus ; 500 € pour un vélo adapté au handicap",
+    "en": "25% of the price, €200 at most; €500 for a disability-adapted bike"
+   },
+   "maj": "2026-09-01",
+   "condition": {
+    "fr": "Seulement dans 57 communautés de communes rurales, vélo de plus de 600 €. Demandez à la Région s’il reste des crédits en 2026.",
+    "en": "Only in 57 rural community areas, bike over €600. Ask the Region whether 2026 funds remain."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/region-centre-val-de-loire/mobilite-rurale-velo-a-assistance-electrique-centre-val-de-loire"
+  },
+  {
+   "n": 116,
+   "ville": "Dunkerque",
+   "nom": "Communauté urbaine de Dunkerque",
+   "max": 450,
+   "montant": {
+    "fr": "à partir de 80 €, jusqu’à 450 € pour les revenus les plus bas",
+    "en": "from €80, up to €450 for the lowest incomes"
+   },
+   "maj": "2026-06-22",
+   "condition": {
+    "fr": "La fiche parle d’achats jusqu’au 31 décembre 2025 : demandez la règle de 2026. Vélo neuf, acheté dans l’agglomération.",
+    "en": "The sheet covers purchases until 31 December 2025: ask for the 2026 rule. New bike, bought in the area."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/communaute-urbaine-de-dunkerque-grand-littoral/aide-a-l-achat-d-un-velo-communaute-urbaine-de-dunkerque"
+  },
+  {
+   "n": 117,
+   "ville": "Valenciennes",
+   "nom": "Valenciennes Métropole",
+   "max": 400,
+   "montant": {
+    "fr": "jusqu’à 400 €",
+    "en": "up to €400"
+   },
+   "maj": "2025-07-30",
+   "condition": {
+    "fr": "La fiche couvre les achats de 2025 : demandez si l’aide existe en 2026. VTT et gravel exclus.",
+    "en": "The sheet covers 2025 purchases: ask whether the grant exists in 2026. Mountain and gravel bikes excluded."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/valenciennes-metropole/aide-a-l-acquisition-d-un-velo-ou-d-une-trottinette-electriquerenouvellementvalenciennes-metropole"
+  },
+  {
+   "n": 118,
+   "ville": "Les Sables-d’Olonne",
+   "nom": "Ville des Sables-d’Olonne",
+   "max": 200,
+   "montant": {
+    "fr": "25 % du prix : 150 € au plus pour un VAE, 200 € pour un cargo",
+    "en": "25% of the price: €150 at most for an e-bike, €200 for a cargo bike"
+   },
+   "maj": "2026-04-23",
+   "condition": {
+    "fr": "Revenu fiscal de 13 489 € au plus, achat en Vendée, pas sur internet.",
+    "en": "Tax income of €13,489 at most, bought in Vendée, not online."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/mairie-les-sables-d-olonne/subvention-velo-les-sables-d-olonne"
+  },
+  {
+   "n": 119,
+   "ville": "Monteux (Sorgues du Comtat)",
+   "nom": "Les Sorgues du Comtat",
+   "max": 120,
+   "montant": {
+    "fr": "20 % du prix, 120 € au plus",
+    "en": "20% of the price, €120 at most"
+   },
+   "maj": "2026-05-12",
+   "condition": {
+    "fr": "VAE neuf, une seule aide par demandeur.",
+    "en": "New e-bike, one grant per applicant."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/communaute-d-agglomeration-les-sorgues-du-comtat/subvention-acquisition-velo-a-assistance-electrique-communaute-d-agglomeration-les-sorgues-du-comtat"
+  },
+  {
+   "n": 120,
+   "ville": "Mauguio (Pays de l’Or)",
+   "nom": "Pays de l’Or",
+   "max": 200,
+   "montant": {
+    "fr": "200 € au plus",
+    "en": "€200 at most"
+   },
+   "maj": "2025-07-29",
+   "condition": {
+    "fr": "Sans condition de ressources, pour les habitants à l’année.",
+    "en": "No income condition, for year-round residents."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/pays-de-l-or/aide-velo-cargo-ou-velo-adapte-communaute-d-agglomeration-du-pays-de-l-or"
+  },
+  {
+   "n": 121,
+   "ville": "Cournon-d’Auvergne",
+   "nom": "Ville de Cournon-d’Auvergne",
+   "max": 200,
+   "montant": {
+    "fr": "jusqu’à 200 €",
+    "en": "up to €200"
+   },
+   "maj": "2025-07-29",
+   "condition": {
+    "fr": "Sous condition de ressources.",
+    "en": "Subject to an income condition."
+   },
+   "url": "https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule/mairie-de-cournon-d-auvergne/aide-pour-l-achat-d-un-velo-a-assistance-electrique-cournon-d-auvergne"
   }
  ],
  "_cherchees": "Grandes villes cherchées le 2026-12-13 : aucune page officielle de 2026 donnant un montant n'a été trouvée. `fait` : ce qui a été lu sur un site officiel.",
@@ -821,13 +1242,6 @@
    "url": null
   },
   {
-   "n": 206,
-   "ville": "Nancy",
-   "agglo": "Métropole du Grand Nancy",
-   "fait": null,
-   "url": null
-  },
-  {
    "n": 207,
    "ville": "Metz",
    "agglo": "Eurométropole de Metz",
@@ -843,6 +1257,98 @@
     "en": "A grant existed and was extended in 2024; we found no text for 2026."
    },
    "url": null
+  },
+  {
+   "n": 209,
+   "ville": "Tours",
+   "agglo": "Tours Métropole Val de Loire",
+   "fait": null,
+   "url": null
+  },
+  {
+   "n": 210,
+   "ville": "Le Havre",
+   "agglo": "Le Havre Seine Métropole",
+   "fait": null,
+   "url": null
+  },
+  {
+   "n": 211,
+   "ville": "Annecy",
+   "agglo": "Grand Annecy",
+   "fait": {
+    "fr": "Le règlement que nous avons trouvé date de 2022. Rien pour 2026.",
+    "en": "The rules we found date from 2022. Nothing for 2026."
+   },
+   "url": "https://aide-velo.grandannecy.fr/uploads/R%C3%A8glement%20subvention_V2_2022_17.03.2022.pdf"
+  },
+  {
+   "n": 212,
+   "ville": "La Rochelle",
+   "agglo": "l’agglomération de La Rochelle",
+   "fait": null,
+   "url": null
+  },
+  {
+   "n": 213,
+   "ville": "Amiens",
+   "agglo": "Amiens Métropole",
+   "fait": null,
+   "url": null
+  },
+  {
+   "n": 214,
+   "ville": "Le Mans",
+   "agglo": "Le Mans Métropole",
+   "fait": null,
+   "url": null
+  },
+  {
+   "n": 215,
+   "ville": "Brest",
+   "agglo": "Brest métropole",
+   "fait": null,
+   "url": null
+  },
+  {
+   "n": 216,
+   "ville": "Chambéry",
+   "agglo": "Grand Chambéry",
+   "fait": null,
+   "url": null
+  }
+ ],
+ "_arretees": "Aides arrêtées, d'après la page officielle (lue le 2026-12-13).",
+ "arretees": [
+  {
+   "n": 301,
+   "ville": "Grenoble",
+   "nom": "Grenoble-Alpes Métropole et SMMAG",
+   "texte": {
+    "fr": "Le dispositif est arrivé à son terme après trois ans. Seules les demandes reçues jusqu’au 30 septembre sont traitées.",
+    "en": "The scheme came to an end after three years. Only applications received by 30 September are processed."
+   },
+   "url": "https://aidevelo.mobilites-m.fr/"
+  },
+  {
+   "n": 302,
+   "ville": "Orléans",
+   "nom": "Orléans Métropole",
+   "texte": {
+    "fr": "Orléans Métropole a mis fin à son chèque VAE en octobre 2022 et soutient depuis la réparation et l’occasion.",
+    "en": "Orléans Metropolis ended its e-bike voucher in October 2022 and has since supported repair and second-hand bikes."
+   },
+   "url": "https://dev.orleans-metropole.fr/fileadmin/orleans-metropole/MEDIA/presse/OM-Arre__t_che__que_VAE.pdf"
+  },
+  {
+   "n": 303,
+   "ville": "Pays de la Loire (aide régionale)",
+   "nom": "Région Pays de la Loire",
+   "texte": {
+    "fr": "La Région n’a pas poursuivi son aide aux abonnés Aléop à partir du 1er janvier 2025. Nantes, Angers, La Roche-sur-Yon, Saumur et Pornic ont chacune la leur.",
+    "en": "The Region did not continue its grant for Aléop subscribers from 1 January 2025. Nantes, Angers, La Roche-sur-Yon, Saumur and Pornic each have their own."
+   },
+   "url": "https://www.paysdelaloire.fr/les-aides/aide-lachat-dun-velo-pliant-ou-assistance-electrique-vae-pour-les-abonnes-aleop"
   }
  ]
 }

@@ -4,8 +4,13 @@
   {"page": "/en/e-bike-grant-france/", "chiffre": "End of the Strasbourg e-bike grant and Montpellier used-bike grant (31 December 2026)", "source": "strasbourg.eu/aides-achat ; montpellier.fr", "relireLe": "2027-01-02"},
   {"page": "/fr/velo-electrique-ou-voiture/", "chiffre": "Plafond 2027 du forfait mobilités durables et barème kilométrique 2027", "source": "Service-Public A14046 ; economie.gouv.fr, barème kilométrique", "relireLe": "2027-02-15"},
   {"page": "/fr/batterie-velo-electrique/", "chiffre": "Prix du kWh Tarif Bleu au 1er février 2027", "source": "EDF, grille Tarif Bleu ; délibération CRE", "relireLe": "2027-02-02"},
-  {"page": "/fr/prime-velo-electrique/", "chiffre": "Douze territoires repris de « Mes aides » (France Travail) ; campagne 2027 du Grand Reims", "source": "mes-aides.francetravail.fr, fiches liées dans src/data/aides.json (autres)", "relireLe": "2027-02-01"},
+  {"page": "/fr/prime-velo-electrique/", "chiffre": "Territoires repris de « Mes aides » (France Travail) ; campagne 2027 du Grand Reims", "source": "mes-aides.francetravail.fr, fiches liées dans src/data/aides.json (autres)", "relireLe": "2027-02-01"},
   {"page": "/fr/tous-les-velos/", "chiffre": "Prix publics des 54 vélos", "source": "velos.json (url, prixUrl, lu)", "relireLe": "2027-03-13"},
   {"page": "/fr/cube-ams-hybrid-one44/", "chiffre": "Prix et caractéristiques du millésime 2027 du Cube AMS Hybrid ONE44", "source": "cube.eu/fr-fr, page du modèle", "relireLe": "2027-03-13"},
-  {"page": "/en/cube-ams-hybrid-one44/", "chiffre": "Prix et caractéristiques du millésime 2027 du Cube AMS Hybrid ONE44", "source": "cube.eu/fr-fr, page du modèle", "relireLe": "2027-03-13"}
+  {"page": "/fr/prime-velo-electrique/", "chiffre": "CA2BM (Berck, Le Touquet) : règle des achats jusqu’au 31 décembre 2026", "source": "ca2bm.fr, règlement VAE", "relireLe": "2027-01-04"},
+  {"page": "/fr/prime-velo-electrique/", "chiffre": "Aides locales : règlements 2027 (Grand Périgueux, Épinal, Saintes, Pornic, Lyon, Limoges)", "source": "sites des collectivités cités sur la page", "relireLe": "2027-01-18"},
+  {"page": "/fr/prime-velo-electrique/", "chiffre": "Grand Poitiers et Grand Reims : ouverture de l’opération 2027", "source": "grandpoitiers.fr ; Mes aides", "relireLe": "2027-03-22"},
+  {"page": "/fr/leasing-velo-electrique/", "chiffre": "Taux d’usure du premier trimestre 2027", "source": "banque-france.fr", "relireLe": "2027-01-04"},
+  {"page": "/fr/leasing-velo-electrique/", "chiffre": "Plafond 2027 du forfait mobilités durables", "source": "service-public.gouv.fr", "relireLe": "2027-01-04"},
+  {"page": "/fr/velo-electrique-decathlon/", "chiffre": "Prix des gammes Decathlon, Moustache et O2feel", "source": "decathlon.fr, moustachebikes.com, o2feel.com", "relireLe": "2027-02-15"}
 ]

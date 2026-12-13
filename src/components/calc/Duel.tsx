@@ -35,6 +35,6 @@ export function Tableau({ vs, l }: { vs: Velo[]; l: L }) {
   );
 }
 export function Verdict({ vs, l }: { vs: Velo[]; l: L }) { return <p className="verdict">{verdict(vs, l)}</p>; }
-export function PourQui({ vs, l }: { vs: Velo[]; l: L }) {
-  return <ul className="space-y-2">{pourQui(vs, l).map(([v, t]) => <li key={v.id}><a href={lienVelo(v, l)} className="font-semibold underline">{nomVelo(v)}</a>{l === 'fr' ? ' : ' : ': '}{t}.</li>)}</ul>;
+export function PourQui({ vs, l, raisons }: { vs: Velo[]; l: L; raisons?: Array<string | null> }) {
+  return <ul className="space-y-2">{pourQui(vs, l, raisons).map(([v, t]) => <li key={v.id}><a href={lienVelo(v, l)} className="font-semibold underline">{nomVelo(v)}</a>{l === 'fr' ? ' : ' : ': '}{t}.</li>)}</ul>;
 }

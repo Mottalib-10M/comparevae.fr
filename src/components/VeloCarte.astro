@@ -2,15 +2,15 @@
 /** Grande carte photo d'un vélo : marque, nom, prix, autonomie estimée, poids. Trois chiffres au plus.
  *  Vélo sans page (`chemin` null) dans le catalogue (`panneau`) : un clic sur la carte ouvre sa fiche complète dans une
  *  fenêtre (GrilleVelos). Le <details> ne sert que sans JavaScript. */
-import { autoVelo, lienVelo, nomVelo, luSur, parRecherche, VELOS, type Velo } from '../lib/engine';
+import { autoVelo, lienVelo, nomVelo, luSur, parRecherche, apresAideIdf, VELOS, type Velo } from '../lib/engine';
 import { kg, lignes, trainPlie, type as typeVelo } from '../lib/duel';
 import { formatMoney, formatNumber, displayDate } from '../lib/format';
 import { route, type Locale } from '../i18n/routes';
 import { LANG_TAGS } from '../data/site-config';
-interface Props { v: Velo; lang: Locale; panneau?: boolean; eager?: boolean; titre?: 'h2' | 'h3' }
-const { v, lang, panneau = false, eager = false, titre: H = 'h3' } = Astro.props;
+interface Props { v: Velo; lang: Locale; panneau?: boolean; eager?: boolean; titre?: 'h2' | 'h3'; /** Ligne « après l'aide » : absente des vélos proches d'une fiche, qui la calcule déjà pour le sien. */ apres?: boolean }
+const { v, lang, panneau = false, eager = false, titre: H = 'h3', apres = true } = Astro.props;
 const fr = lang === 'fr', T = (a: string, b: string) => (fr ? a : b);
-const est = autoVelo(v);
+const est = autoVelo(v), net = apres ? apresAideIdf(v) : null;
 const petit = v.photo.fichier.replace('/photos/', '/photos/petit/'), h = Math.round(480 * v.photo.hauteur / v.photo.largeur);
 const voir = T('Voir la fiche', 'See the full sheet');
 const deplie = panneau && !v.chemin?.[lang];
@@ -24,6 +24,7 @@ const data = { 'data-prix': v.prix, 'data-auto': est === null ? 0 : Math.round(e
   <span class="velo-prix">{formatMoney(v.prix, 0, lang)}{v.tarif && <small> {T('offre', 'offer')}</small>}</span>
   <span class="velo-chiffres"><span>{est === null ? T('autonomie non publiée', 'range not published') : `≈ ${formatNumber(est, 0, lang)} km`}</span><span>{kg(v, lang) ?? T('poids non publié', 'weight not published')}</span></span>
   {v.cadreBas && !v.photoCadreBas && <span class="velo-bas">{T(`Existe en cadre bas${v.cadreBasPrix ? ` : ${v.cadreBasPrix.fr}` : ''}. La photo montre l’autre version.`, `Comes in a step-through version${v.cadreBasPrix ? `: ${v.cadreBasPrix.en}` : ''}. The photo shows the other one.`)}</span>}
+  {net && <span class="velo-note">{T('Après l’aide d’Île-de-France : ', 'After the Île-de-France grant: ')}{formatMoney(net.prix, 0, lang)}</span>}
   {v.prixBas && <span class="velo-note">{T('En cadre bas : ', 'Step-through: ')}{formatMoney(v.prixBas, 0, lang)}</span>}
   {v.categories[0] === 'pliant' && <span class="velo-note">{v.plie ? T(`Plié : ${v.plie.fr}`, `Folded: ${v.plie.en}`) : T('Plié : cotes non publiées', 'Folded size not published')}<br />{T('Bagage gratuit en TGV : ', 'Free luggage on the TGV: ')}{v.plie ? trainPlie(v, lang) : T('à mesurer', 'measure it')}</span>}
   {!deplie && <span class="velo-voir">{voir}</span>}

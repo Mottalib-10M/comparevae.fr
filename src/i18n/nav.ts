@@ -9,10 +9,10 @@ const CORE: Record<Locale, Record<string, string>> = {
 };
 // Menu court (§17.9) : 4 rubriques, 7 liens au plus chacune ; les fiches et les duels sont dans le pied de page.
 const RUBRIQUES: Array<{ g: Group; fr: [string, string]; en: [string, string] }> = [
-  { g: 'catalogue', fr: ['Modèles', 'Tout le catalogue, les moins chers, un duel'], en: ['Models', 'Full catalogue, cheapest bikes, head to head'] },
+  { g: 'catalogue', fr: ['Modèles', 'Tout le catalogue, les moins chers, par marque'], en: ['Models', 'Full catalogue, cheapest bikes, head to head'] },
   { g: 'duel', fr: ['Duels', 'Deux vélos face à face, ou le vôtre'], en: ['Comparisons', 'Two or three bikes side by side'] },
   { g: 'usage', fr: ['Par usage', 'Ville, pliant, cargo, balades, VTT'], en: ['By use', 'City, folding, cargo, leisure, mountain'] },
-  { g: 'regles', fr: ['Règles et aides', 'Aides par ville, vélo ou voiture, assurance, batterie'], en: ['Rules and grants', 'Grants by city, e-bike or car, insurance, battery'] },
+  { g: 'regles', fr: ['Règles et aides', 'Aides par ville, leasing, vélo ou voiture, assurance'], en: ['Rules and grants', 'Grants by city, leasing, e-bike or car, insurance'] },
 ];
 const de = (g: Group, lang: Locale) => [...(g === 'duel' ? [link('comparatif-velo-electrique', lang)] : []), ...PAGES.filter((p) => p.group === g && p[lang] && p.id !== 'comparatif-velo-electrique').map((p) => link(p.id, lang))];
 export const label = (id: string, lang: Locale) => CORE[lang][id] ?? pageById(id)?.[lang]?.nav ?? pageById(id)?.fr.nav ?? id;

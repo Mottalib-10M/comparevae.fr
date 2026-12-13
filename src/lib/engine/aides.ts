@@ -5,7 +5,9 @@ export type TypeVelo = 'vae' | 'cargo' | 'pliant' | 'occasion' | 'adapte';
 /** `paliers` : plafond qui dépend du prix ([prix TTC au plus, plafond], dans l'ordre), sinon `plafond`. */
 export interface Regle { pct: number; plafond: number; base: 'HT' | 'TTC' | 'forfait'; paliers?: Array<[number, number]>;
   /** Plafond de la tranche de revenus la moins aidée (encore éligible) : le montant va alors de lui à `plafond`. */
-  plancherTranche?: number }
+  plancherTranche?: number;
+  /** Prix du vélo au-delà duquel l'aide n'est plus versée. */
+  prixMax?: number }
 export interface Aide {
   id: string; n: number; nom: { fr: string; en: string }; zone: { fr: string; en: string };
   source: string; statut: 'en_vigueur' | 'suspendue' | 'terminee';
@@ -18,10 +20,14 @@ export const AIDES = (DATA.aides as unknown as Aide[]).slice().sort((a, b) => a.
 export const aideN = (n: number) => AIDES.find((a) => a.n === n);
 export const aide = (id: string) => { const a = AIDES.find((x) => x.id === id); if (!a) throw new Error(`Aide inconnue : ${id}`); return a; };
 /** Autres territoires : fiche du service public « Mes aides » (France Travail), montrée telle quelle avec sa date, sans calcul. */
-export interface AideFiche { n: number; ville: string; nom: string; max: number; montant: { fr: string; en: string }; maj: string; condition: { fr: string; en: string }; url: string }
+export interface AideFiche { n: number; ville: string; nom: string; max: number; montant: { fr: string; en: string }; maj: string; condition: { fr: string; en: string }; url: string;
+  /** Lu sur le site de la collectivité (sinon : fiche Mes aides) ; `close` : pas de dossier possible aujourd'hui. */ officiel?: boolean; etat?: 'close' }
 export const AIDES_FICHES = DATA.autres as AideFiche[];
 /** Grandes villes cherchées sans trouver de montant publié pour 2026 : réponse datée plutôt qu'une absence. */
 export interface VilleCherchee { n: number; ville: string; agglo: string; fait: { fr: string; en: string } | null; url: string | null }
+/** Aides arrêtées, d'après la page officielle. */
+export interface AideArretee { n: number; ville: string; nom: string; texte: { fr: string; en: string }; url: string }
+export const AIDES_ARRETEES = DATA.arretees as AideArretee[];
 export const VILLES_CHERCHEES = DATA.cherchees as VilleCherchee[];
 /** Recherche par commune du même service public, pour une ville absente des deux listes. */
 export const MES_AIDES = 'https://mes-aides.francetravail.fr/transport/acheter-ou-louer-un-vehicule';
@@ -29,7 +35,7 @@ export const TVA = DATA.tva as number;
 /** Montant d'une aide pour un vélo payé `prixTTC` : pourcentage de la base (HT ou TTC) dans la limite du plafond. */
 export function montantAide(a: Aide, type: TypeVelo, prixTTC: number): number | null {
   const r = a.regles[type];
-  if (!r || a.statut !== 'en_vigueur') return null;
+  if (!r || a.statut !== 'en_vigueur' || (r.prixMax && prixTTC > r.prixMax)) return null;
   const plafond = r.paliers?.find(([max]) => prixTTC <= max)?.[1] ?? r.plafond;
   if (r.base === 'forfait') return Math.min(plafond, Math.max(0, prixTTC));
   const base = r.base === 'HT' ? prixTTC / (1 + TVA) : prixTTC;
@@ -42,4 +48,12 @@ export function montantAideBas(a: Aide, type: TypeVelo, prixTTC: number): number
   if (r.base === 'forfait') return Math.min(r.plancherTranche, Math.max(0, prixTTC));
   const base = r.base === 'HT' ? prixTTC / (1 + TVA) : prixTTC;
   return Math.min(r.plancherTranche, Math.max(0, base) * r.pct / 100);
+}
+/** Prix après l'aide d'Île-de-France Mobilités, la seule grande aide sans condition de revenu ; null si le vélo n'entre pas
+ *  dans ses types (VTT, fatbike, 45 km/h : non vérifié). Montré avec son hypothèse sur les cartes, les fiches et les duels. */
+export function apresAideIdf(v: { categories: string[]; prix: number; vitesseKmh: number }): { prix: number; aide: number } | null {
+  const c = v.categories[0];
+  if (v.vitesseKmh > 25 || !['ville', 'trekking', 'pliant', 'cargo'].includes(c)) return null;
+  const m = montantAide(aide('idfm'), c === 'cargo' ? 'cargo' : c === 'pliant' ? 'pliant' : 'vae', v.prix)!;
+  return { prix: v.prix - m, aide: m };
 }

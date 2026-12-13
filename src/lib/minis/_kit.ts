@@ -13,6 +13,7 @@ export const WEG: Record<string, [string, string]> = {
   home: ['/fr/', '/en/'],
   'velo-electrique-ou-voiture': ['/fr/velo-electrique-ou-voiture/', '/en/e-bike-vs-car-cost/'],
   'prime-velo-electrique': ['/fr/prime-velo-electrique/', '/en/e-bike-grant-france/'],
+  'leasing-velo-electrique': ['/fr/leasing-velo-electrique/', '/en/e-bike-leasing-france/'],
   'speed-bike': ['/fr/speed-bike/', '/en/speed-pedelec-france/'],
   'assurance-velo-electrique': ['/fr/assurance-velo-electrique/', '/en/e-bike-insurance-france/'],
   'batterie-velo-electrique': ['/fr/batterie-velo-electrique/', '/en/e-bike-battery-range/'],
