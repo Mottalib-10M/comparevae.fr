@@ -22,6 +22,7 @@ export function lignes(v: Velo, l: L): Array<[string, string]> {
   const est = autoVelo(v), eco = autoVelo(v, 1), fort = autoVelo(v, 3);
   return [
     [v.vendeur ? T(l, 'Prix chez un revendeur', 'Dealer price') : T(l, 'Prix public', 'List price'), v.tarif ? `${eur(v.tarif, l)} ; ${T(l, 'en offre à', 'on offer at')} ${eur(v.prix, l)}` : v.prixMax && v.prixMax > v.prix ? `${eur(v.prix, l)} ${T(l, 'à', 'to')} ${eur(v.prixMax, l)}` : eur(v.prix, l)],
+    ...(v.prixBas ? [[T(l, 'Prix en cadre bas', 'Step-through price'), eur(v.prixBas, l)] as [string, string]] : []),
     [T(l, 'Batterie', 'Battery'), v.wh === null ? NPF(l) : v.whMax && v.whMax > v.wh ? `${num(v.wh, l)} ${T(l, 'à', 'to')} ${num(v.whMax, l)} Wh` : `${num(v.wh, l)} Wh`],
     [T(l, 'Autonomie estimée, mode mixte', 'Estimated range, mixed mode'), est === null ? T(l, 'non calculée', 'not worked out') : `${num(est, l)} km`],
     [T(l, 'Du mode fort au mode éco', 'From high to eco mode'), eco === null || fort === null ? T(l, 'non calculée', 'not worked out') : `${num(fort, l)} ${T(l, 'à', 'to')} ${num(eco, l)} km`],

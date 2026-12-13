@@ -24,7 +24,7 @@ export default (l: L): MiniSpec => ({
     if (v.aide === HORS || ville) {
       const etape1 = T(l, `1. Cherchez ${ville ? ville.ville : 'votre commune'} sur Mes aides →`, `1. Search ${ville ? ville.ville : 'your town'} on Mes aides →`);
       return {
-        head: [ville ? T(l, `Recherche faite le 13 décembre 2026 sur les pages officielles : ${ville.agglo} et la ville.`, `Official pages searched on 13 December 2026: ${ville.agglo} and the city.`) : T(l, 'Elle a peut-être une aide. Voici comment le savoir.', 'It may have a grant. Here is how to find out.'), ''],
+        head: [ville ? T(l, `Nous avons cherché le 13 décembre 2026 sur le web une page officielle de la ville, de ${ville.agglo} ou de la région avec un montant, sans en trouver. Une aide peut exister.`, `On 13 December 2026 we searched the web for an official page from the city, ${ville.agglo} or the region stating an amount, and found none. A grant may still exist.`) : T(l, 'Elle a peut-être une aide. Voici comment le savoir.', 'It may have a grant. Here is how to find out.'), T(l, 'Trois étapes.', 'Three steps.')],
         reponse: ville ? T(l, `${ville.ville} : aucun montant publié trouvé pour 2026`, `${ville.ville}: no published amount found for 2026`) : T(l, 'Votre ville n’est pas dans notre liste', 'Your town is not on our list'),
         alert: T(l, 'N’achetez pas encore : certaines aides se demandent avant l’achat.', 'Do not buy yet: some grants must be requested before the purchase.'),
         rows: [
@@ -34,7 +34,7 @@ export default (l: L): MiniSpec => ({
           ...(ville?.fait ? [[T(l, 'À savoir', 'Good to know'), ville.fait[l]] as [string, string]] : []),
         ],
         liens: { [etape1]: MES_AIDES, ...(ville?.url ? { [T(l, 'À savoir', 'Good to know')]: ville.url } : {}) },
-        ensuite: { texte: T(l, 'Gardez la facture à votre nom et achetez chez un professionnel : presque toutes les aides que nous avons lues l’exigent.', 'Keep an invoice in your own name and buy from a professional: almost every grant we read requires it.') },
+        ensuite: { texte: T(l, 'Une fois la réponse obtenue, achetez chez un professionnel et gardez la facture à votre nom : presque toutes les aides que nous avons lues l’exigent.', 'Once you have the answer, buy from a professional and keep an invoice in your own name: almost every grant we read requires it.') },
         note: T(l, `Pour situer : les ${AIDES.length} aides que nous avons calculées vont de ${eur(Math.min(...PLAFONDS), l)} à ${eur(Math.max(...PLAFONDS), l)} au maximum, souvent selon les revenus. Beaucoup de communes n’en versent aucune. L’État ne verse plus rien depuis le ${dateL(R.bonus_etat_fin, l)}.`, `For reference: the ${AIDES.length} grants we work out range from ${eur(Math.min(...PLAFONDS), l)} to ${eur(Math.max(...PLAFONDS), l)} at most, often depending on income. Many towns pay none. The national government has paid nothing since ${dateL(R.bonus_etat_fin, l)}.`),
         sources: `${P.sources.sp_bonus.label[l]} ; ${P.sources.sp_fmd.label[l]}`,
       };

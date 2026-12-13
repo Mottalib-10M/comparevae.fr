@@ -37,6 +37,8 @@ export interface Velo {
   photoCadreBas?: boolean;
   /** Nom de la version à cadre bas quand il diffère du modèle (VanMoof S6 Open). */
   cadreBasNom?: string;
+  /** Prix de la version à cadre bas quand il diffère de `prix`. */
+  prixBas?: number;
   /** Dimensions plié publiées par la marque (pliants). */
   plie?: { fr: string; en: string };
   /** Ce que vaut le prix affiché pour la version à cadre bas (relevé chez la marque). */

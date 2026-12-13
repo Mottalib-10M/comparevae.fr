@@ -3,7 +3,7 @@
  *  Vélo sans page (`chemin` null) dans le catalogue (`panneau`) : un clic sur la carte ouvre sa fiche complète dans une
  *  fenêtre (GrilleVelos). Le <details> ne sert que sans JavaScript. */
 import { autoVelo, lienVelo, nomVelo, luSur, parRecherche, VELOS, type Velo } from '../lib/engine';
-import { kg, lignes, type as typeVelo } from '../lib/duel';
+import { kg, lignes, trainPlie, type as typeVelo } from '../lib/duel';
 import { formatMoney, formatNumber, displayDate } from '../lib/format';
 import { route, type Locale } from '../i18n/routes';
 import { LANG_TAGS } from '../data/site-config';
@@ -23,8 +23,9 @@ const data = { 'data-prix': v.prix, 'data-auto': est === null ? 0 : Math.round(e
   <H class="velo-nom">{v.modele}</H>
   <span class="velo-prix">{formatMoney(v.prix, 0, lang)}{v.tarif && <small> {T('offre', 'offer')}</small>}</span>
   <span class="velo-chiffres"><span>{est === null ? T('autonomie non publiée', 'range not published') : `≈ ${formatNumber(est, 0, lang)} km`}</span><span>{kg(v, lang) ?? T('poids non publié', 'weight not published')}</span></span>
-  {v.cadreBas && !v.photoCadreBas && <span class="velo-bas">{T(`Existe en cadre bas${v.cadreBasNom ? ` (${v.cadreBasNom})` : ''} ; la photo montre l’autre version.`, `Comes in a step-through version${v.cadreBasNom ? ` (${v.cadreBasNom})` : ''}; the photo shows the other one.`)}</span>}
-  {v.categories[0] === 'pliant' && <span class="velo-note">{v.plie ? T(`Plié : ${v.plie.fr}`, `Folded: ${v.plie.en}`) : T('Plié : cotes non publiées', 'Folded size not published')}</span>}
+  {v.cadreBas && !v.photoCadreBas && <span class="velo-bas">{T(`Existe en cadre bas${v.cadreBasPrix ? ` : ${v.cadreBasPrix.fr}` : ''}. La photo montre l’autre version.`, `Comes in a step-through version${v.cadreBasPrix ? `: ${v.cadreBasPrix.en}` : ''}. The photo shows the other one.`)}</span>}
+  {v.prixBas && <span class="velo-note">{T('En cadre bas : ', 'Step-through: ')}{formatMoney(v.prixBas, 0, lang)}</span>}
+  {v.categories[0] === 'pliant' && <span class="velo-note">{v.plie ? T(`Plié : ${v.plie.fr}`, `Folded: ${v.plie.en}`) : T('Plié : cotes non publiées', 'Folded size not published')}<br />{T('Bagage gratuit en TGV : ', 'Free luggage on the TGV: ')}{v.plie ? trainPlie(v, lang) : T('à mesurer', 'measure it')}</span>}
   {!deplie && <span class="velo-voir">{voir}</span>}
   {deplie && (
     <details class="velo-plus">

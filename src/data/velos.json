@@ -531,7 +531,8 @@
     "fr": "cadre bas (LD 940 E Connect) : 2 799,99 €",
     "en": "step-through (LD 940 E Connect): €2,799.99"
    },
-   "cadreBasNom": "LD 940 E Connect"
+   "cadreBasNom": "LD 940 E Connect",
+   "prixBas": 2799.99
   },
   {
    "id": "btwin-f900e",
