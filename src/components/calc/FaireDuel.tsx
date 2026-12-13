@@ -1,7 +1,7 @@
 /** Outil « faire son propre duel » : deux ou trois vélos au choix, même tableau et même verdict que les duels écrits. L'état est dans
  *  l'adresse (?a=…&b=…&c=…) ; la page garde une seule adresse canonique, sans paramètre. */
 import { useEffect, useState } from 'react';
-import { VELOS, nomVelo, velo } from '../../lib/engine/velos';
+import { VELOS, nomVelo, nomCourt, velo } from '../../lib/engine/velos';
 import { proches } from '../../lib/duel';
 import { Face, Points, Tableau, Verdict, PourQui } from './Duel';
 type L = 'fr' | 'en';
@@ -28,7 +28,7 @@ export default function FaireDuel({ lang: l, depart, ecrits }: { lang: L; depart
     <label key={i}>{[T('Premier vélo', 'First bike'), T('Deuxième vélo', 'Second bike'), T('Troisième, si vous voulez', 'Third, if you like')][i]}
       <select className="champ-liste" value={ids[i] ?? ''} onChange={(e) => choisir(i, e.currentTarget.value)}>
         {i === 2 && <option value="">{T('Aucun', 'None')}</option>}
-        {OPTS.map((v) => <option key={v.id} value={v.id} disabled={ids.includes(v.id) && ids[i] !== v.id}>{nomVelo(v)}</option>)}
+        {OPTS.map((v) => <option key={v.id} value={v.id} disabled={ids.includes(v.id) && ids[i] !== v.id}>{nomCourt(v)}</option>)}
       </select>
     </label>);
   return (

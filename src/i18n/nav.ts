@@ -1,6 +1,6 @@
 import { route, type Locale } from './routes';
 import { pageById, PAGES } from '../lib/guides';
-import { VELOS, lienVelo, nomVelo } from '../lib/engine/velos';
+import { VELOS, lienVelo, nomCourt } from '../lib/engine/velos';
 import type { Group } from '../lib/guide-types';
 export interface NavLink { href: string; label: string } export interface NavCategory { label: string; links: NavLink[] }
 const CORE: Record<Locale, Record<string, string>> = {
@@ -26,8 +26,6 @@ export const footerColumns = (lang: Locale): NavCategory[] => [
   { label: lang === 'fr' ? 'Le site' : 'Site', links: ['home', 'method', 'about', 'contact', 'editorial', 'widget', 'terms', 'privacy', 'cookies'].map((i) => link(i, lang)) },
 ].filter((c) => c.links.length);
 export const popularLinks = (_lang: Locale): NavLink[] => [];
-/** Nom raccourci pour la liste du menu, assez étroite pour tenir à 1 024 px. */
-const court = (v: (typeof VELOS)[number]) => nomVelo(v).replace(/ (et|C:62|Family Hybrid|\(|SUV|biporteur).*$/, '');
 /** Choix « Votre vélo » du menu : chaque vélo du catalogue, sa page ou sa fenêtre. */
 export const navChoix = (lang: Locale) => ({ label: lang === 'fr' ? 'Votre vélo' : 'Your bike', choisir: lang === 'fr' ? 'Choisir un vélo' : 'Choose a bike',
-  options: VELOS.map((v) => ({ href: lienVelo(v, lang), label: court(v) })).sort((a, b) => a.label.localeCompare(b.label, 'fr')) });
+  options: VELOS.map((v) => ({ href: lienVelo(v, lang), label: nomCourt(v) })).sort((a, b) => a.label.localeCompare(b.label, 'fr')) });

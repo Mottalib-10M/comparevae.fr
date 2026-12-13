@@ -57,8 +57,6 @@ export interface PageDef {
   mini?: string;
   miniHref?: string;
   tool?: Tool;
-  /** Outil posé après les cartes et le texte court : le lecteur est venu pour les vélos (pages de marque). */
-  outilApres?: boolean;
   /** Valeurs données par la page à l'outil (fiche d'un vélo : le vélo). */
   outil?: Record<string, number>;
   verrou?: string[];

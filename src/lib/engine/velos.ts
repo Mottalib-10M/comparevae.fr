@@ -52,6 +52,8 @@ export const MARQUES = DATA.marques as unknown as Record<string, { nom: string; 
 /** Où le prix et la fiche ont été lus : « le site de Tern » ou « le site du revendeur My-Vélo ». */
 export const luSur = (v: Velo, l: 'fr' | 'en') => (v.vendeur ? (l === 'fr' ? `le site du revendeur ${v.vendeur}` : `the website of the dealer ${v.vendeur}`) : l === 'fr' ? `le site de ${MARQUES[v.marqueId].nom}` : `the website of ${MARQUES[v.marqueId].nom}`);
 export const nomVelo = (v: Velo) => `${v.marque} ${v.modele}`;
+/** Nom raccourci pour les listes déroulantes, assez étroit pour tenir sur un téléphone et dans le menu à 1 024 px. */
+export const nomCourt = (v: Velo) => nomVelo(v).replace(/ (et|C:62|Family Hybrid|\(|SUV|biporteur|GT$).*$/, '');
 /** Adresse d'un vélo : sa fiche dans la langue, sinon sa carte dans le catalogue. */
 export const CATALOGUE = { fr: '/fr/tous-les-velos/', en: '/en/all-e-bikes-france/' } as const;
 export const lienVelo = (v: Velo, l: 'fr' | 'en') => v.chemin?.[l] ?? `${CATALOGUE[l]}#${v.id}`;

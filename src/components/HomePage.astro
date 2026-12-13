@@ -15,7 +15,7 @@ import { PAGES } from '../lib/guides';
 import { DUELS } from '../lib/duels';
 import { helpers } from '../lib/helpers';
 import { P } from '../lib/engine/params';
-import { AIDES_FICHES, VELOS, lienVelo, nomVelo, MARQUES, AIDES, R, parMarque, parRecherche, type Velo } from '../lib/engine';
+import { AIDES_FICHES, VELOS, lienVelo, nomVelo, nomCourt, MARQUES, AIDES, R, parMarque, parRecherche, type Velo } from '../lib/engine';
 import { optionsVille } from '../lib/minis/aide';
 import { AUTHOR_NAME } from '../data/site-config';
 import { faqSchema, organizationSchema, websiteSchema, webPageSchema } from '../lib/seo';
@@ -54,7 +54,7 @@ const guides = ['prime-velo-electrique', 'batterie-velo-electrique', 'assurance-
   <div slot="outil">
     <form action={tous} class="recherche" role="search" data-recherche>
       <label class="sr-only" for="q">{T('Quel vélo cherchez-vous ?', 'Which bike are you looking for?')}</label>
-      <select id="q" class="champ-liste"><option value="">{T('Choisir un vélo', 'Choose a bike')}</option>{[...VELOS].sort((a, b) => nomVelo(a).localeCompare(nomVelo(b), 'fr')).map((v) => <option value={lienVelo(v, lang)}>{nomVelo(v)}</option>)}</select>
+      <select id="q" class="champ-liste"><option value="">{T('Choisir un vélo', 'Choose a bike')}</option>{[...VELOS].sort((a, b) => nomVelo(a).localeCompare(nomVelo(b), 'fr')).map((v) => <option value={lienVelo(v, lang)}>{nomCourt(v)}</option>)}</select>
       <button type="submit">{T('Ouvrir', 'Open')}</button>
     </form>
     <p class="puces" data-resultat>{budgets.map((b) => <a data-lien-outil href={b.href}>{b.t}</a>)}{['velo-cargo-electrique', 'velo-electrique-pliant', 'vtt-electrique', 'velo-electrique-femme'].map((id) => <a href={route(id, lang)}>{label(id, lang)}</a>)}<a href={route('prime-velo-electrique', lang)}>{T('Mon aide à l’achat', 'My purchase grant')}</a><a href={route('comparatif-velo-electrique', lang)}>{T('Comparer deux vélos', 'Compare two bikes')}</a></p>

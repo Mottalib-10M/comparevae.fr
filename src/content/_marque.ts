@@ -11,5 +11,5 @@ export const tableGamme = (h: Helpers, m: 'btwin' | 'moustache' | 'o2feel', sour
   `Prix lus sur ${h.src(source, nom)} le ${h.date(G.lu)}`, ['l', 'l', 'r']);
 export function marque(id: string, order: number, m: string, related: string[], sources: string[], prix: number, t: PageText & { visible: (h: Helpers) => string }): PageDef {
   const { visible, ...fr } = t;
-  return defineGuide({ id, group: 'catalogue', order: order + 10, mini: 'aide', tool: 'mini', outil: { prix }, outilApres: true, velos: parMarque(m).map((v) => v.id), related, sources, visible, fr, en: null });
+  return defineGuide({ id, group: 'catalogue', order: order + 10, lienOutil: { id: 'prime-velo-electrique', q: `prix=${prix}&type=1`, fr: 'Calculer l’aide de ma ville', en: 'Work out my city’s grant' }, velos: parMarque(m).map((v) => v.id), related, sources, visible, fr, en: null });
 }
