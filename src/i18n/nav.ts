@@ -3,25 +3,26 @@ import { pageById, PAGES } from '../lib/guides';
 import type { Group } from '../lib/guide-types';
 export interface NavLink { href: string; label: string } export interface NavCategory { label: string; links: NavLink[] }
 const CORE: Record<Locale, Record<string, string>> = {
-  fr: { home: 'Tous les vélos', method: 'Méthode et sources', about: 'À propos', widget: 'Intégrer le calculateur', contact: 'Contact', editorial: 'Politique éditoriale', privacy: 'Confidentialité', terms: 'Mentions légales', cookies: 'Cookies' },
-  en: { home: 'All bikes', method: 'Method and sources', about: 'About', widget: 'Embed the calculator', contact: 'Contact', editorial: 'Editorial policy', privacy: 'Privacy', terms: 'Legal notice', cookies: 'Cookies' },
+  fr: { home: 'Accueil', method: 'Méthode et sources', about: 'À propos', widget: 'Intégrer le calculateur', contact: 'Contact', editorial: 'Politique éditoriale', privacy: 'Confidentialité', terms: 'Mentions légales', cookies: 'Cookies' },
+  en: { home: 'Home', method: 'Method and sources', about: 'About', widget: 'Embed the calculator', contact: 'Contact', editorial: 'Editorial policy', privacy: 'Privacy', terms: 'Legal notice', cookies: 'Cookies' },
 };
-// Menu court (trame 2026-11-25, §17.9) : 4 rubriques nommées d'après la situation du lecteur, 7 liens au plus chacune.
+// Menu court (§17.9) : 4 rubriques, 7 liens au plus chacune ; les fiches et les duels sont dans le pied de page.
 const RUBRIQUES: Array<{ g: Group; fr: [string, string]; en: [string, string] }> = [
+  { g: 'catalogue', fr: ['Modèles', 'Tout le catalogue, les moins chers, un duel'], en: ['Models', 'Full catalogue, cheapest bikes, head to head'] },
   { g: 'usage', fr: ['En ville, au travail', 'Ville, pliant, cargo, cadre bas'], en: ['City and commuting', 'City, folding, cargo, step-through'] },
   { g: 'sport', fr: ['Balades et chemins', 'Balades et retraite, VTT, fatbike, occasion'], en: ['Leisure and trails', 'Leisure rides, mountain, fat bike, used'] },
-  { g: 'marque', fr: ['Marques', 'Les gammes et leurs prix'], en: ['Brands', 'Ranges and their prices'] },
-  { g: 'regles', fr: ['Règles, aides, coût', 'Aides locales, speed bike, assurance, batterie'], en: ['Rules, grants, cost', 'Local grants, speed pedelec, insurance, battery'] },
+  { g: 'regles', fr: ['Règles, aides, coût', 'Aides par ville, vélo ou voiture, assurance, batterie'], en: ['Rules, grants, cost', 'Grants by city, e-bike or car, insurance, battery'] },
 ];
-export const label = (id: string, lang: Locale) => CORE[lang][id] ?? pageById(id)?.[lang].nav ?? id;
+const de = (g: Group, lang: Locale) => PAGES.filter((p) => p.group === g && p[lang]).map((p) => link(p.id, lang));
+export const label = (id: string, lang: Locale) => CORE[lang][id] ?? pageById(id)?.[lang]?.nav ?? pageById(id)?.fr.nav ?? id;
 const link = (id: string, lang: Locale): NavLink => ({ href: route(id, lang), label: label(id, lang) });
 export const navCategories = (lang: Locale): Array<NavCategory & { sub: string }> =>
-  RUBRIQUES.map((c) => ({ label: c[lang][0], sub: c[lang][1], links: PAGES.filter((p) => p.group === c.g).slice(0, 7).map((p) => link(p.id, lang)) })).filter((c) => c.links.length);
+  RUBRIQUES.map((c) => ({ label: c[lang][0], sub: c[lang][1], links: de(c.g, lang).slice(0, 7) })).filter((c) => c.links.length);
 export const navDirect = (_lang: Locale): NavLink[] => [];
-const MODELES: Record<Locale, string> = { fr: 'Fiches des vélos', en: 'Bike sheets' };
 export const footerColumns = (lang: Locale): NavCategory[] => [
-  ...RUBRIQUES.map((c) => ({ label: c[lang][0], links: PAGES.filter((p) => p.group === c.g).map((p) => link(p.id, lang)) })),
-  { label: MODELES[lang], links: PAGES.filter((p) => p.group === 'modele').map((p) => link(p.id, lang)) },
+  ...RUBRIQUES.map((c) => ({ label: c[lang][0], links: de(c.g, lang) })),
+  { label: lang === 'fr' ? 'Fiches des vélos' : 'Bike sheets', links: de('modele', lang) },
+  { label: 'Duels', links: de('duel', lang) },
   { label: lang === 'fr' ? 'Le site' : 'Site', links: ['home', 'method', 'about', 'contact', 'editorial', 'widget', 'terms', 'privacy', 'cookies'].map((i) => link(i, lang)) },
 ].filter((c) => c.links.length);
 export const popularLinks = (_lang: Locale): NavLink[] => [];

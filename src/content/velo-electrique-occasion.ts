@@ -2,7 +2,7 @@ import { defineGuide } from '../lib/guide-types';
 import { AIDES, autonomie } from '../lib/engine';
 const avecOccasion = () => AIDES.filter((a) => a.regles.occasion);
 export default defineGuide({
-  id: 'velo-electrique-occasion', group: 'sport', order: 4, mini: 'batterie', tool: 'mini', outil: { sante: 80 },
+  id: 'velo-electrique-occasion', group: 'sport', order: 4, lienOutil: { id: 'batterie-velo-electrique', q: 'sante=80', fr: 'Calculer l’autonomie qui reste', en: 'Work out the range that remains' },
   related: ['batterie-velo-electrique', 'prime-velo-electrique', 'debridage-velo-electrique'],
   sources: ['sp_immat', 'idfm_aide', 'aide_bordeaux', 'aide_toulouse', 'dgccrf_vae'],
   fr: {
@@ -10,7 +10,7 @@ export default defineGuide({
     title: 'Vélo électrique occasion : batterie, aides et pièges 2026',
     description: 'Vélo électrique d’occasion : l’autonomie qui reste selon l’état de la batterie, les aides locales qui acceptent l’occasion et les contrôles avant achat.',
     h1: 'Vélo électrique d’occasion : vérifier la batterie avant le prix',
-    intro: 'Sur un vélo électrique d’occasion, la batterie compte plus que le cadre. Entrez sa capacité et son état : l’outil donne l’autonomie qui reste.',
+    intro: 'Sur un vélo électrique d’occasion, la batterie compte plus que le cadre. À 80 % de sa capacité, il perd un kilomètre sur cinq.',
     resume: (h) => `Un vélo électrique d’occasion se juge d’abord à sa batterie. Une batterie lithium perd de la capacité avec les années et les cycles de charge ; à ${h.num(80)} % de sa capacité d’origine, elle ne donne plus que quatre kilomètres sur cinq. Avec notre règle commune, une batterie de ${h.num(500)} Wh en bon état offre environ ${h.num(autonomie(500, 2))} km en usage mixte, la même à ${h.num(80)} % environ ${h.num(autonomie(500, 2, 80))} km. Un vélociste peut mesurer cet état ; demandez-le, avec la facture d’origine et le numéro de marquage. Deuxième point : le vélo doit être resté un VAE. Service-Public interdit sur la voie publique un vélo dont l’assistance reste active au-delà de ${h.R.vae.vitesse_coupure_kmh} km/h, et un débridage ne se voit pas toujours. Troisième point : l’aide à l’achat. ${avecOccasion().length} des ${AIDES.length} collectivités dont nous avons lu le règlement acceptent un vélo d’occasion ou reconditionné, toujours acheté chez un professionnel ; aucune ne finance une vente entre particuliers.`,
     faqs: (h) => [
       { q: 'Quelle autonomie reste-t-il sur un vélo électrique d’occasion ?', a: `Elle dépend de l’état de la batterie, exprimé en pourcentage de sa capacité d’origine. Notre outil multiplie la capacité en Wh par cet état, puis la divise par la consommation de référence du site : ${h.conso(2)} en mixte. À ${h.num(70)} %, une batterie de ${h.num(500)} Wh donne environ ${h.num(autonomie(500, 2, 70))} km au lieu de ${h.num(autonomie(500, 2))}. Sans diagnostic, ne comptez pas sur le chiffre de l’annonce.` },
@@ -24,7 +24,7 @@ export default defineGuide({
     title: 'Used E-Bike in France: Battery, Grants and Traps in 2026',
     description: 'Buying a used e-bike in France: the range left depending on battery health, the local grants that accept used bikes and the checks to make before paying.',
     h1: 'Used e-bike: check the battery before the price',
-    intro: 'On a used e-bike the battery matters more than the frame. Enter its capacity and health: the tool gives the range that remains.',
+    intro: 'On a used e-bike the battery matters more than the frame. At 80% of its capacity, it loses one kilometre in five.',
     resume: (h) => `A used e-bike is judged first by its battery. A lithium battery loses capacity with age and charge cycles; at ${h.num(80)}% of its original capacity it only gives four kilometres out of five. With our common rule, a healthy ${h.num(500)} Wh battery offers about ${h.num(autonomie(500, 2))} km in mixed use, the same battery at ${h.num(80)}% about ${h.num(autonomie(500, 2, 80))} km. A bike shop can measure battery health; ask for it, along with the original invoice and the marking number. Second point: the bike must still be a legal e-bike. Service-Public, the official French information site, bans from public roads any bike whose assistance stays on above ${h.R.vae.vitesse_coupure_kmh} km/h, and unrestricting is not always visible. Third point: purchase grants. ${avecOccasion().length} of the ${AIDES.length} local authorities whose rules we read accept a used or refurbished bike, always bought from a professional; none funds a private sale.`,
     faqs: (h) => [
       { q: 'How much range is left on a used e-bike?', a: `It depends on battery health, given as a percentage of original capacity. Our tool multiplies capacity in Wh by that health figure, then divides by the site’s reference consumption: ${h.conso(2)} in mixed mode. At ${h.num(70)}%, a ${h.num(500)} Wh battery gives about ${h.num(autonomie(500, 2, 70))} km instead of ${h.num(autonomie(500, 2))}. Without a diagnostic, do not rely on the advert’s figure.` },

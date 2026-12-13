@@ -59,7 +59,7 @@ const sansAuto = VELOS.filter((v) => !v.autonomie);
       <p>It does not test bikes, gives no quality score or ranking, sells nothing and passes on no data. It does not replace a test ride at a bike shop or the full rules of a grant.</p>
       <h2>The pages and their tools</h2>
     </>)}
-    <ul>{PAGES.map((p) => <li><a href={route(p.id, lang)}>{p[lang].nav}</a>{fr ? ' : ' : ': '}{p[lang].card}</li>)}</ul>
+    <ul>{PAGES.filter((p) => p[lang]).map((p) => <li><a href={route(p.id, lang)}>{p[lang]!.nav}</a>{fr ? ' : ' : ': '}{p[lang]!.card}</li>)}</ul>
     <h2>{fr ? 'Toutes les sources' : 'All sources'}</h2>
     <ul>{sources.map((s) => <li><a href={s.url} target="_blank" rel="nofollow noopener noreferrer">{s.label[lang]}</a>{s.published ? ` (${H.date(s.published)})` : fr ? ' (sans date de publication)' : ' (no publication date)'}</li>)}</ul>
     <p>{fr ? 'Une erreur, un prix qui a changé ? Écrivez à' : 'A mistake, a price that has changed? Write to'} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>

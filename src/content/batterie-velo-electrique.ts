@@ -1,7 +1,7 @@
 import { defineGuide } from '../lib/guide-types';
-import { VELOS, autonomie } from '../lib/engine';
+import { VELOS, avecWh, autonomie } from '../lib/engine';
 /** Les vélos des fiches rangés par capacité : la batterie dit déjà beaucoup de l'autonomie. */
-const parWh = () => VELOS.slice().sort((a, b) => a.wh - b.wh);
+const parWh = () => avecWh(VELOS).sort((a, b) => a.wh - b.wh);
 export default defineGuide({
   id: 'batterie-velo-electrique', group: 'regles', order: 6, mini: 'batterie', tool: 'mini',
   related: ['comparatif-velo-electrique', 'velo-electrique-occasion', 'velo-electrique-ou-voiture'],

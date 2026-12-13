@@ -4,7 +4,7 @@
  */
 import type { Velo } from './engine/velos';
 export type Lang = 'fr' | 'en';
-export type Group = 'usage' | 'sport' | 'marque' | 'modele' | 'regles';
+export type Group = 'catalogue' | 'usage' | 'sport' | 'marque' | 'modele' | 'duel' | 'regles';
 export type Tool = 'mini';
 export interface FAQ { q: string; a: string }
 
@@ -20,8 +20,6 @@ export interface Helpers {
   v: (id: string) => Velo;
   /** Tableau de comparaison des vélos donnés (photo exclue) : prix, batterie, autonomie estimée, poids, moteur. */
   tableVelos: (ids: string[], caption?: string) => string;
-  /** Cartes avec photo des vélos donnés (lien vers leur fiche). */
-  cartes: (ids: string[]) => string;
   /** Autonomie estimée d'un vélo en mode mixte, arrondie (« 54 km »). */
   auto: (id: string, mode?: number) => string;
   /** Fourchette annoncée par la marque (« 40 à 120 km ») ou « non publiée ». */
@@ -62,11 +60,16 @@ export interface PageDef {
   /** Valeurs données par la page à l'outil (fiche d'un vélo : le vélo). */
   outil?: Record<string, number>;
   verrou?: string[];
+  /** Page sans outil à elle : bouton vers l'outil qui répond, avec les valeurs de la page dans l'adresse. */
+  lienOutil?: { id: string; q: string; fr: string; en: string };
   /** Vélos montrés en photo en tête de page (fiche : le vélo ; marque, catégorie : la gamme). */
   velos?: string[];
+  /** Duel : noms courts des deux vélos, pour les cartes et les liens. */
+  noms?: [string, string];
   related: string[];
   sources: string[];
   fr: PageText;
-  en: PageText;
+  /** null : page en français seulement (duels écrits). */
+  en: PageText | null;
 }
 export const defineGuide = (g: PageDef): PageDef => g;

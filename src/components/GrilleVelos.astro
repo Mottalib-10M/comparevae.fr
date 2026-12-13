@@ -1,0 +1,73 @@
+---
+/** Grille de grandes cartes avec filtres et tri. `complet` : le catalogue (recherche, marque, type, budget, autonomie,
+ *  cadre bas, tri), dont l'état se lit dans l'adresse (?type=, ?marque=, ?budget=, ?q=). Sans JavaScript, tout est affiché. */
+import { VELOS, MARQUES, autoVelo, velo, parRecherche, type Velo } from '../lib/engine';
+import { TYPES } from '../lib/duel';
+import { formatMoney } from '../lib/format';
+import type { Locale } from '../i18n/routes';
+import VeloCarte from './VeloCarte.astro';
+interface Props { ids: string[]; lang: Locale; complet?: boolean; tri?: 'prix' | 'auto' | 'poids' | 'rang' }
+const { ids, lang, complet = false, tri = complet ? 'rang' : 'prix' } = Astro.props;
+const fr = lang === 'fr', T = (a: string, b: string) => (fr ? a : b);
+const cle: Record<string, (v: Velo) => number> = { prix: (v) => v.prix, auto: (v) => -(autoVelo(v) ?? 0), poids: (v) => v.poidsKg ?? 999, rang: (v) => parRecherche(VELOS).indexOf(v) };
+const vs = ids.map(velo).sort((a, b) => cle[tri](a) - cle[tri](b));
+const budgets = [1500, 2000, 2500, 3000, 4000, 5000, 6000].filter((g) => vs.some((v) => v.prix <= g) && vs.some((v) => v.prix > g));
+const autos = [40, 60, 80].filter((g) => vs.some((v) => (autoVelo(v) ?? 0) >= g) && vs.some((v) => (autoVelo(v) ?? 0) < g));
+const types = Object.keys(TYPES).filter((t) => vs.some((v) => v.categories.includes(t as Velo['categories'][number])));
+const marques = [...new Set(vs.map((v) => v.marqueId))].sort((a, b) => MARQUES[a].nom.localeCompare(MARQUES[b].nom, 'fr'));
+const bas = vs.some((v) => v.cadreBas) && vs.some((v) => !v.cadreBas);
+const filtre = vs.length > 4;
+---
+<div data-grille>
+  {filtre && (
+    <form class="filtres" aria-label={T('Filtrer et trier les vélos', 'Filter and sort the bikes')}>
+      {complet && <label class="large">{T('Chercher un modèle', 'Search a model')}<input type="search" data-f="q" placeholder={T('Moustache, cargo, S6…', 'Moustache, cargo, S6…')} autocomplete="off" /></label>}
+      {budgets.length > 0 && <label>{T('Budget', 'Budget')}<select data-f="budget" class="champ-liste"><option value="">{T('Tous les prix', 'Any price')}</option>{budgets.map((g) => <option value={g}>{T('jusqu’à', 'up to')} {formatMoney(g, 0, lang)}</option>)}</select></label>}
+      {complet && <label>{T('Type', 'Type')}<select data-f="type" class="champ-liste"><option value="">{T('Tous les types', 'All types')}</option>{types.map((t) => <option value={t}>{TYPES[t][fr ? 0 : 1]}</option>)}</select></label>}
+      {marques.length > 2 && <label>{T('Marque', 'Brand')}<select data-f="marque" class="champ-liste"><option value="">{T('Toutes', 'All')}</option>{marques.map((m) => <option value={m}>{MARQUES[m].nom}</option>)}</select></label>}
+      {autos.length > 0 && <label>{T('Autonomie estimée', 'Estimated range')}<select data-f="auto" class="champ-liste"><option value="">{T('Peu importe', 'Any')}</option>{autos.map((g) => <option value={g}>{g} km {T('et plus', 'or more')}</option>)}</select></label>}
+      {bas && <label>{T('Cadre', 'Frame')}<select data-f="bas" class="champ-liste"><option value="">{T('Tous les cadres', 'All frames')}</option><option value="1">{T('Cadre bas', 'Step-through')}</option></select></label>}
+      <label>{T('Trier par', 'Sort by')}<select data-f="tri" class="champ-liste">
+        {complet && <option value="rang" selected={tri === 'rang'}>{T('Les plus recherchés', 'Most searched')}</option>}
+        <option value="prix" selected={tri === 'prix'}>{T('Prix croissant', 'Lowest price')}</option>
+        <option value="auto" selected={tri === 'auto'}>{T('Autonomie', 'Range')}</option>
+        <option value="poids" selected={tri === 'poids'}>{T('Poids, plus léger', 'Weight, lightest')}</option>
+      </select></label>
+    </form>
+  )}
+  <div data-resultat aria-live="polite">
+    {filtre && <p class="mt-4 text-sm font-semibold text-navy-900"><span data-nombre>{vs.length}</span> {T('vélos', 'bikes')}</p>}
+    <p data-vide hidden class="mt-3 text-navy-900">{T('Aucun vélo ne répond à tous ces choix. Montez le budget ou retirez un filtre.', 'No bike meets all these choices. Raise the budget or remove a filter.')}</p>
+    <div class="velos mt-3" data-cartes>{vs.map((v, i) => <VeloCarte v={v} lang={lang} panneau={complet} eager={i < 4} titre="h2" />)}</div>
+  </div>
+  <p class="mt-3 text-sm text-navy-700">{T('Prix public lu chez chaque marque ; autonomie estimée en mode mixte, avec la même règle pour tous ; n.c. : non communiqué par la marque.', 'List price read on each brand’s site; range estimated in mixed mode with one rule for all; n/a: not published by the brand.')}</p>
+</div>
+<script>
+  const simple = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  document.querySelectorAll<HTMLElement>('[data-grille]').forEach((g) => {
+    const f = g.querySelector('form'), boite = g.querySelector<HTMLElement>('[data-cartes]')!;
+    const ouvrir = () => { const c = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); const d = c && c.closest('[data-grille]') === g ? c.querySelector('details') : null; if (d) { d.open = true; c && c.scrollIntoView({ block: 'center' }); } };
+    ouvrir(); addEventListener('hashchange', ouvrir);
+    if (!f) return;
+    const ch = (k: string) => f.querySelector<HTMLInputElement | HTMLSelectElement>(`[data-f="${k}"]`), val = (k: string) => ch(k)?.value ?? '';
+    const cartes = [...boite.children] as HTMLElement[];
+    const nombre = g.querySelector('[data-nombre]'), vide = g.querySelector<HTMLElement>('[data-vide]');
+    const faire = () => {
+      const tri = val('tri') || 'prix', mots = simple(val('q')).split(/\s+/).filter(Boolean);
+      cartes.sort((a, b) => (tri === 'auto' ? -1 : 1) * (Number(a.dataset[tri]) - Number(b.dataset[tri]))).forEach((c) => boite.appendChild(c));
+      let n = 0;
+      cartes.forEach((c) => {
+        const d = c.dataset, texte = simple(`${d.nom} ${c.querySelector('.velo-marque')?.textContent}`);
+        const ok = (!val('budget') || Number(d.prix) <= Number(val('budget'))) && (!val('type') || d.types!.split(' ').includes(val('type'))) && (!val('marque') || d.marque === val('marque')) && (!val('auto') || Number(d.auto) >= Number(val('auto'))) && (!val('bas') || d.bas === '1') && mots.every((m) => texte.includes(m));
+        c.hidden = !ok; if (ok) n++;
+      });
+      if (nombre) nombre.textContent = String(n);
+      if (vide) vide.hidden = n > 0;
+    };
+    const q = new URLSearchParams(location.search); let lu = false;
+    ['q', 'budget', 'type', 'marque', 'auto', 'bas', 'tri'].forEach((k) => { const v = q.get(k), c = ch(k); if (v && c) { c.value = v; if (c.value !== v) c.value = ''; lu = true; } });
+    f.addEventListener('submit', (e) => e.preventDefault());
+    f.addEventListener('input', faire);
+    if (lu) faire();
+  });
+</script>

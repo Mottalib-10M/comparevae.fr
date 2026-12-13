@@ -3,7 +3,7 @@ import { ids, stats, nom } from './_cat';
 const bas = (v: { cadreBas: boolean }) => v.cadreBas;
 const S = () => stats(bas);
 export default defineGuide({
-  id: 'velo-electrique-femme', group: 'usage', order: 4, mini: 'choisir', tool: 'mini', outil: { cadre: 2 },
+  id: 'velo-electrique-femme', group: 'usage', order: 4,
   velos: ids(bas),
   related: ['velo-electrique-ville', 'velo-electrique-ou-voiture', 'comparatif-velo-electrique'],
   sources: ['sp_immat', 'dgccrf_vae'],

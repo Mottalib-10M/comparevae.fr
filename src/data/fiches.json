@@ -9,7 +9,7 @@
    "title": "Moustache Game 160 : prix, batterie et autonomie 2026",
    "description": "Moustache Game 160 : prix public de la marque, moteur Bosch CX de 120 Nm, batterie de 600 ou 750 Wh, poids et autonomie recalculée face aux autres e-VTT.",
    "h1": "Moustache Game 160 : la fiche du VTT électrique",
-   "intro": "Le Moustache Game 160 est le VTT électrique tout suspendu de la marque vosgienne. Choisissez votre trajet et votre assistance : l’autonomie s’affiche.",
+   "intro": "Le Moustache Game 160 est le VTT électrique tout suspendu de la marque vosgienne : fourche et amortisseur à grand débattement, moteur Bosch CX.",
    "faqs": [
     {
      "q": "Combien coûte un Moustache Game 160 ?",
@@ -29,7 +29,7 @@
    "title": "Moustache Game 160 in France: Price, Battery and Range",
    "description": "Moustache Game 160: the brand’s French list price, 120 Nm Bosch CX motor, 600 or 750 Wh battery, weight and recalculated range against other electric MTBs.",
    "h1": "Moustache Game 160: the electric mountain bike sheet",
-   "intro": "The Moustache Game 160 is the full-suspension e-MTB from the brand based in the Vosges. Choose your ride and assistance level: the range appears.",
+   "intro": "The Moustache Game 160 is the full-suspension e-MTB from the brand based in the Vosges: long-travel fork and shock, Bosch CX motor.",
    "faqs": [
     {
      "q": "How much does a Moustache Game 160 cost?",
@@ -56,7 +56,7 @@
    "title": "Specialized Turbo Levo 4 : prix, batterie, autonomie 2026",
    "description": "Specialized Turbo Levo 4 : prix public en France, moteur de 105 Nm, batterie de 840 Wh, poids, autonomie recalculée en km, comparaison avec les e-VTT.",
    "h1": "Specialized Turbo Levo 4 : la fiche du VTT électrique",
-   "intro": "Le Turbo Levo 4 porte la plus grosse batterie de nos fiches. Specialized donne son autonomie en heures ; voici une estimation en kilomètres.",
+   "intro": "Le Turbo Levo 4 porte une batterie de 840 Wh. Specialized donne son autonomie en heures ; la voici en kilomètres.",
    "faqs": [
     {
      "q": "Quel est le prix du Specialized Turbo Levo 4 en France ?",
@@ -76,7 +76,7 @@
    "title": "Specialized Turbo Levo 4 in France: Price, Battery, Range",
    "description": "Specialized Turbo Levo 4 in France: list price, 105 Nm motor, 840 Wh battery, weight, range recalculated in kilometres and comparison with other e-MTBs.",
    "h1": "Specialized Turbo Levo 4: the electric mountain bike sheet",
-   "intro": "The Turbo Levo 4 carries the largest battery on our sheets. Specialized quotes its range in hours; here is an estimate in kilometres.",
+   "intro": "The Turbo Levo 4 carries an 840 Wh battery. Specialized quotes its range in hours; here it is in kilometres.",
    "faqs": [
     {
      "q": "What does the Specialized Turbo Levo 4 cost in France?",
@@ -103,11 +103,11 @@
    "title": "Cube AMS Hybrid ONE44 : prix, poids, batterie et autonomie",
    "description": "Cube AMS Hybrid ONE44 : VTT électrique léger de 18,1 kg, moteur Bosch SX de 60 Nm, batterie de 400 Wh, prix public de la marque et autonomie recalculée.",
    "h1": "Cube AMS Hybrid ONE44 : la fiche du VTT électrique léger",
-   "intro": "Le Cube AMS Hybrid ONE44 est le plus léger de nos VTT électriques : 18,1 kg annoncés. En échange, une batterie plus petite ; l’outil chiffre l’écart.",
+   "intro": "Le Cube AMS Hybrid ONE44 est un VTT électrique léger : 18,1 kg annoncés, en échange d’une batterie plus petite.",
    "faqs": [
     {
      "q": "Combien pèse le Cube AMS Hybrid ONE44 ?",
-     "a": "Cube annonce 18,1 kg pour la version C:62 Pro 400X, sans préciser la taille pesée. C’est le poids le plus bas de nos fiches, environ 8 kg de moins qu’un VTT électrique à grosse batterie. La différence se sent surtout dans les portages et quand on roule sans assistance."
+     "a": "Cube annonce 18,1 kg pour la version C:62 Pro 400X, sans préciser la taille pesée. C’est environ 8 kg de moins que le Specialized Turbo Levo 4 à batterie de 840 Wh. La différence se sent surtout dans les portages et quand on roule sans assistance."
     },
     {
      "q": "Qu’est-ce qu’un VTT électrique léger ?",
@@ -123,11 +123,11 @@
    "title": "Cube AMS Hybrid ONE44 in France: Price, Weight and Range",
    "description": "Cube AMS Hybrid ONE44: a light 18.1 kg e-MTB, 60 Nm Bosch SX motor, 400 Wh battery, the brand’s French list price and range recalculated with our rule.",
    "h1": "Cube AMS Hybrid ONE44: the light e-MTB sheet",
-   "intro": "The Cube AMS Hybrid ONE44 is the lightest of our e-MTBs: 18.1 kg claimed. In return, a smaller battery; the tool puts a number on the gap.",
+   "intro": "The Cube AMS Hybrid ONE44 is a light e-MTB: 18.1 kg claimed, in return for a smaller battery.",
    "faqs": [
     {
      "q": "How much does the Cube AMS Hybrid ONE44 weigh?",
-     "a": "Cube claims 18.1 kg for the C:62 Pro 400X version, without saying which frame size was weighed. It is the lowest weight on our sheets, about 8 kg less than a big-battery e-MTB. You feel the difference most when carrying the bike and when riding without assistance."
+     "a": "Cube claims 18.1 kg for the C:62 Pro 400X version, without saying which frame size was weighed. That is about 8 kg less than the Specialized Turbo Levo 4 with its 840 Wh battery. You feel the difference most when carrying the bike and when riding without assistance."
     },
     {
      "q": "What is a light electric mountain bike?",
@@ -150,7 +150,7 @@
    "title": "Specialized Turbo Tero : prix, autonomie et fiche 2026",
    "description": "Specialized Turbo Tero 4.0 EQ : vélo électrique polyvalent équipé pour la ville, batterie de 710 Wh, cadre droit ou bas, prix de la marque, autonomie.",
    "h1": "Specialized Turbo Tero : la fiche du vélo polyvalent",
-   "intro": "Le Turbo Tero 4.0 EQ sert au trajet du travail comme aux chemins, garde-boue et éclairage compris. Entrez votre trajet pour voir les recharges.",
+   "intro": "Le Turbo Tero 4.0 EQ sert au trajet du travail comme aux chemins, garde-boue et éclairage compris.",
    "faqs": [
     {
      "q": "Quel est le prix du Specialized Turbo Tero 4.0 EQ ?",
@@ -170,7 +170,7 @@
    "title": "Specialized Turbo Tero in France: Price, Range and Specs",
    "description": "Specialized Turbo Tero 4.0 EQ: all-round e-bike equipped for town, 710 Wh battery, straight or step-through frame, French list price and recalculated range.",
    "h1": "Specialized Turbo Tero: the all-round e-bike sheet",
-   "intro": "The Specialized Turbo Tero in France, here the 4.0 EQ version, handles the commute and the trails, with mudguards and lights included. Enter your ride to see how often you charge.",
+   "intro": "The Specialized Turbo Tero in France, here the 4.0 EQ version, handles the commute and the trails, with mudguards and lights included.",
    "faqs": [
     {
      "q": "What is the price of the Specialized Turbo Tero 4.0 EQ?",
@@ -197,7 +197,7 @@
    "title": "UTO PRO20 (ex-Eovolt) : vélo électrique pliant, prix 2026",
    "description": "UTO PRO20, ex-Eovolt Afternoon Pro : vélo électrique pliant français de 21 kg, batterie de 352,8 Wh, moteur de 40 Nm, prix public et autonomie recalculée.",
    "h1": "UTO PRO20 (ex-Eovolt Afternoon Pro) : la fiche du pliant",
-   "intro": "L’UTO PRO20 est le vélo électrique pliant qu’Eovolt vendait sous le nom Afternoon Pro. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "intro": "L’UTO PRO20 est le vélo électrique pliant qu’Eovolt vendait sous le nom Afternoon Pro.",
    "faqs": [
     {
      "q": "Eovolt et UTO, est-ce la même marque ?",
@@ -217,7 +217,7 @@
    "title": "UTO PRO20 (ex-Eovolt) Folding E-Bike in France: Price 2026",
    "description": "UTO PRO20, the former Eovolt Afternoon Pro: a 21 kg French folding e-bike, 352.8 Wh battery, 40 Nm motor, the brand’s list price and recalculated range.",
    "h1": "UTO PRO20 (ex-Eovolt Afternoon Pro): the folding bike sheet",
-   "intro": "The UTO PRO20 is the folding e-bike Eovolt sold as the Afternoon Pro. Enter your ride: the tool shows how many days a charge lasts.",
+   "intro": "The UTO PRO20 is the folding e-bike Eovolt sold as the Afternoon Pro.",
    "faqs": [
     {
      "q": "Are Eovolt and UTO the same brand?",
@@ -244,7 +244,7 @@
    "title": "Tern GSD : vélo cargo électrique, prix et autonomie 2026",
    "description": "Tern GSD S10 : vélo cargo électrique rallongé pour deux enfants, moteur Bosch Cargo Line, batterie de 545 Wh doublable, ABS, prix public et autonomie.",
    "h1": "Tern GSD : la fiche du vélo cargo rallongé",
-   "intro": "Le Tern GSD porte deux enfants derrière la selle dans la longueur d’un vélo ordinaire. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "intro": "Le Tern GSD porte deux enfants derrière la selle dans la longueur d’un vélo ordinaire.",
    "faqs": [
     {
      "q": "Quel est le prix du Tern GSD en France ?",
@@ -264,7 +264,7 @@
    "title": "Tern GSD in France: Electric Cargo Bike, Price and Range",
    "description": "Tern GSD S10: an electric longtail cargo bike for two children, Bosch Cargo Line motor, 545 Wh battery that can be doubled, ABS, list price and range in France.",
    "h1": "Tern GSD: the longtail cargo bike sheet",
-   "intro": "The Tern GSD carries two children behind the saddle in the length of an ordinary bike. Enter your ride: the tool shows how many days a charge lasts.",
+   "intro": "The Tern GSD carries two children behind the saddle in the length of an ordinary bike.",
    "faqs": [
     {
      "q": "What is the price of the Tern GSD in France?",
@@ -291,7 +291,7 @@
    "title": "Btwin F900E : vélo cargo biporteur Decathlon, prix et avis",
    "description": "Btwin F900E, vélo cargo électrique biporteur de Decathlon, deux enfants : moteur Brose de 90 Nm, batterie de 630 Wh, 66 kg, prix public et autonomie en France.",
    "h1": "Btwin F900E : la fiche du vélo cargo biporteur",
-   "intro": "Le F900E est le biporteur de Decathlon, une caisse à l’avant pour deux enfants. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "intro": "Le F900E est le biporteur de Decathlon, une caisse à l’avant pour deux enfants.",
    "faqs": [
     {
      "q": "Quel est le prix du Btwin F900E famille ?",
@@ -311,7 +311,7 @@
    "title": "Btwin F900E: Decathlon Front-Box Cargo E-Bike in France",
    "description": "Btwin F900E, Decathlon’s electric front-box cargo bike in France for two children: 90 Nm Brose motor, 630 Wh battery, 66 kg, list price and recalculated range.",
    "h1": "Btwin F900E: the front-box cargo bike sheet",
-   "intro": "The F900E is Decathlon’s front-box cargo bike, with a box at the front for two children. Enter your ride: the tool shows how many days a charge lasts.",
+   "intro": "The F900E is Decathlon’s front-box cargo bike, with a box at the front for two children.",
    "faqs": [
     {
      "q": "What does the Btwin F900E family cost?",
@@ -338,7 +338,7 @@
    "title": "O2feel Equo 5 : vélo cargo longtail français, prix 2026",
    "description": "O2feel Equo 5 Adventure, vélo cargo électrique longtail de la marque française : moteur Shimano EP6 Cargo, batterie de 540 ou 835 Wh, prix public et autonomie.",
    "h1": "O2feel Equo 5 Adventure : la fiche du cargo rallongé",
-   "intro": "L’Equo 5 Adventure est le vélo cargo rallongé d’O2feel : les enfants voyagent à l’arrière. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "intro": "L’Equo 5 Adventure est le vélo cargo rallongé d’O2feel : les enfants voyagent à l’arrière.",
    "faqs": [
     {
      "q": "Quel est le prix de l’O2feel Equo 5 Adventure ?",
@@ -358,7 +358,7 @@
    "title": "O2feel Equo 5: French Longtail Cargo E-Bike, Price 2026",
    "description": "O2feel Equo 5 Adventure, the French brand’s electric longtail cargo bike: Shimano EP6 Cargo motor, 540 or 835 Wh battery, list price and range in France.",
    "h1": "O2feel Equo 5 Adventure: the longtail cargo bike sheet",
-   "intro": "The Equo 5 Adventure is O2feel’s longtail cargo bike: children ride on the back. Enter your ride: the tool shows how many days a charge lasts.",
+   "intro": "The Equo 5 Adventure is O2feel’s longtail cargo bike: children ride on the back.",
    "faqs": [
     {
      "q": "What does the O2feel Equo 5 Adventure cost?",
@@ -385,7 +385,7 @@
    "title": "Brompton Electric G Line : vélo pliant électrique, prix",
    "description": "Brompton Electric G Line, vélo électrique pliant à roues de 20 pouces : 19,5 kg, batterie de 345 Wh, jusqu’à 90 km annoncés, prix public et autonomie en France.",
    "h1": "Brompton Electric G Line : la fiche du pliant à grandes roues",
-   "intro": "Le G Line est le Brompton électrique à roues de 20 pouces, plus stable que le pliant classique. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "intro": "Le G Line est le Brompton électrique à roues de 20 pouces, plus stable que le pliant classique.",
    "faqs": [
     {
      "q": "Quel est le prix du Brompton Electric G Line ?",
@@ -405,7 +405,7 @@
    "title": "Brompton Electric G Line: Folding E-Bike in France, Price",
    "description": "Brompton Electric G Line, the folding e-bike with 20-inch wheels in France: 19.5 kg, 345 Wh battery, up to 90 km quoted, the brand’s list price and real range.",
    "h1": "Brompton Electric G Line: the big-wheel folding bike sheet",
-   "intro": "The G Line is Brompton’s electric folder with 20-inch wheels, steadier than the classic model. Enter your ride: the tool shows how many days a charge lasts.",
+   "intro": "The G Line is Brompton’s electric folder with 20-inch wheels, steadier than the classic model.",
    "faqs": [
     {
      "q": "What does the Brompton Electric G Line cost?",
@@ -432,7 +432,7 @@
    "title": "VanMoof S6 : vélo électrique urbain connecté, prix 2026",
    "description": "VanMoof S6, vélo électrique urbain connecté : moteur avant de 68 Nm, batterie de 487 Wh, 23,5 kg, antivol intégré, prix et autonomie recalculée en France.",
    "h1": "VanMoof S6 : la fiche du vélo de ville connecté",
-   "intro": "Le VanMoof S6 intègre antivol, alarme et localisation dans un cadre épuré. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "intro": "Le VanMoof S6 intègre antivol, alarme et localisation dans un cadre épuré.",
    "faqs": [
     {
      "q": "Quel est le prix du VanMoof S6 ?",
@@ -452,7 +452,7 @@
    "title": "VanMoof S6 in France: Connected City E-Bike, Price 2026",
    "description": "VanMoof S6 in France: connected city e-bike with a 68 Nm front motor, 487 Wh battery, 23.5 kg and built-in lock, the brand’s list price and recalculated range.",
    "h1": "VanMoof S6: the connected city bike sheet",
-   "intro": "The VanMoof S6 builds a lock, alarm and tracking into a clean frame. Enter your ride: the tool shows how many days a charge lasts.",
+   "intro": "The VanMoof S6 builds a lock, alarm and tracking into a clean frame.",
    "faqs": [
     {
      "q": "What does the VanMoof S6 cost?",
@@ -479,7 +479,7 @@
    "title": "Engwe MapFour N1 Pro : vélo électrique carbone, prix 2026",
    "description": "Engwe MapFour N1 Pro, vélo électrique de ville en carbone : 19 kg, moteur au pédalier de 80 Nm, batterie de 360 Wh, prix affiché et autonomie en France.",
    "h1": "Engwe MapFour N1 Pro : la fiche du vélo de ville en carbone",
-   "intro": "Le MapFour N1 Pro réunit cadre carbone, 19 kg et moteur au pédalier pour moins de 2 000 € affichés. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "intro": "Le MapFour N1 Pro réunit cadre carbone, 19 kg et moteur au pédalier pour moins de 2 000 € affichés.",
    "faqs": [
     {
      "q": "Quel est le prix de l’Engwe MapFour N1 Pro ?",
@@ -499,7 +499,7 @@
    "title": "Engwe MapFour N1 Pro: Carbon City E-Bike in France 2026",
    "description": "Engwe MapFour N1 Pro in France: carbon city e-bike weighing 19 kg, 80 Nm mid motor, 360 Wh battery, the listed promotional price and a range recalculated by us.",
    "h1": "Engwe MapFour N1 Pro: the carbon city bike sheet",
-   "intro": "The MapFour N1 Pro combines a carbon frame, 19 kg and a mid motor for under €2,000 listed. Enter your ride: the tool shows how many days a charge lasts.",
+   "intro": "The MapFour N1 Pro combines a carbon frame, 19 kg and a mid motor for under €2,000 listed.",
    "faqs": [
     {
      "q": "What does the Engwe MapFour N1 Pro cost?",
@@ -526,7 +526,7 @@
    "title": "Canyon Pathlite:ON 7 : VTC électrique cadre bas, prix 2026",
    "description": "Canyon Pathlite:ON 7 SUV à cadre bas, VTC électrique : moteur Bosch Performance Line CX, batterie de 600 Wh, 28,3 kg, prix en France et autonomie recalculée.",
    "h1": "Canyon Pathlite:ON 7 SUV : la fiche du VTC à cadre bas",
-   "intro": "Vendu en ligne, le Canyon Pathlite:ON 7 SUV est un VTC électrique équipé pour la randonnée. Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "intro": "Vendu en ligne, le Canyon Pathlite:ON 7 SUV est un VTC électrique équipé pour la randonnée.",
    "faqs": [
     {
      "q": "Quel est le prix du Canyon Pathlite:ON 7 SUV ?",
@@ -546,7 +546,7 @@
    "title": "Canyon Pathlite:ON 7: Step-Through Hybrid E-Bike, France",
    "description": "Canyon Pathlite:ON 7 SUV step-through in France: equipped hybrid e-bike with a Bosch Performance Line CX motor, 600 Wh battery, 28.3 kg, list price and range.",
    "h1": "Canyon Pathlite:ON 7 SUV: the step-through hybrid sheet",
-   "intro": "Sold online, the Canyon Pathlite:ON 7 SUV is a hybrid e-bike equipped for touring. Enter your ride: the tool shows how many days a charge lasts.",
+   "intro": "Sold online, the Canyon Pathlite:ON 7 SUV is a hybrid e-bike equipped for touring.",
    "faqs": [
     {
      "q": "What does the Canyon Pathlite:ON 7 SUV cost?",
@@ -573,7 +573,7 @@
    "title": "Btwin LD 920 E et 940 E : vélo électrique Decathlon, prix",
    "description": "Btwin LD 920 E et LD 940 E Connect, vélos de ville électriques Decathlon à vitesses automatiques : batterie de 694 Wh, cadre haut ou bas, prix en France.",
    "h1": "Btwin LD 920 E et 940 E : la fiche",
-   "intro": "Un vélo de ville Decathlon à vitesses automatiques, en cadre haut (920) ou bas (940). Entrez votre trajet : l’outil dit combien de jours tient une charge.",
+   "intro": "Un vélo de ville Decathlon à vitesses automatiques, en cadre haut (920) ou bas (940).",
    "faqs": [
     {
      "q": "Quel est le prix des Btwin LD 920 E et LD 940 E Connect ?",
@@ -585,7 +585,7 @@
     },
     {
      "q": "Le LD 920 E ou le LD 940 E est-il lourd ?",
-     "a": "Decathlon annonce 26 kg pour le LD 920 E et 26,5 kg pour le LD 940 E Connect, en taille L et batterie comprise. C’est dans la moyenne haute des vélos de ville électriques de nos fiches, à cause de la grosse batterie et du moteur automatique. Si le vélo doit monter un étage chaque jour, essayez de le porter en magasin."
+     "a": "Decathlon annonce 26 kg pour le LD 920 E et 26,5 kg pour le LD 940 E Connect, en taille L et batterie comprise. C’est lourd pour un vélo de ville, à cause de la grosse batterie et du moteur automatique. Si le vélo doit monter un étage chaque jour, essayez de le porter en magasin."
     }
    ]
   },
@@ -593,7 +593,7 @@
    "title": "Btwin LD 920 E and 940 E: Decathlon E-Bike in France",
    "description": "Btwin LD 920 E and LD 940 E Connect, Decathlon’s electric city bikes in France with automatic gears: 694 Wh battery, high or low frame, list price and range.",
    "h1": "Btwin LD 920 E and 940 E: the sheet",
-   "intro": "A Decathlon city bike with automatic gears, in a high (920) or step-through (940) frame. Enter your ride: the tool shows how many days a charge lasts.",
+   "intro": "A Decathlon city bike with automatic gears, in a high (920) or step-through (940) frame.",
    "faqs": [
     {
      "q": "What do the Btwin LD 920 E and LD 940 E Connect cost?",
@@ -605,7 +605,7 @@
     },
     {
      "q": "Is the LD 920 E or LD 940 E heavy?",
-     "a": "Decathlon quotes 26 kg for the LD 920 E and 26.5 kg for the LD 940 E Connect, in size L with the battery. That is at the heavier end of the city e-bikes on our sheets, because of the large battery and the automatic motor. If the bike has to go up a floor every day, try lifting it in the store."
+     "a": "Decathlon quotes 26 kg for the LD 920 E and 26.5 kg for the LD 940 E Connect, in size L with the battery. That is heavy for a city bike, because of the large battery and the automatic motor. If the bike has to go up a floor every day, try lifting it in the store."
     }
    ]
   }

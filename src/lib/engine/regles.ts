@@ -57,3 +57,6 @@ export function bilanTrajet(t: Trajet): BilanTrajet {
   const moisRetour = gainAn > 0 ? Math.ceil(net / (gainAn / 12)) : null;
   return { kmAn, voiture, veloAn, achatAn, energie, fmd, economie, gainAn, net, moisRetour };
 }
+
+/** Cotes pliées (« 86 × 69,5 × 46 cm ») comparées, triées, à la limite SNCF du vélo plié porté en bagage. */
+export const passeTrain = (txt: string) => { const c = (txt.match(/[\d,]+/g) ?? []).map((n) => parseFloat(n.replace(',', '.'))).sort((a, b) => a - b); const lim = [...R.train_plie.dims_cm].sort((a, b) => a - b); return c.length === 3 && c.every((n, i) => n <= lim[i]); };

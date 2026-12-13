@@ -2,7 +2,7 @@ import { defineGuide } from '../lib/guide-types';
 import { ids, stats, nom } from './_cat';
 const S = () => stats('ville');
 export default defineGuide({
-  id: 'velo-electrique-ville', group: 'usage', order: 1, mini: 'choisir', tool: 'mini', outil: { type: 1 },
+  id: 'velo-electrique-ville', group: 'usage', order: 1,
   velos: ids('ville'),
   related: ['velo-electrique-ou-voiture', 'velo-electrique-femme', 'prime-velo-electrique'],
   sources: ['sp_immat', 'sp_fmd', 'dgccrf_vae'],

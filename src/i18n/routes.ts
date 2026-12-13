@@ -3,7 +3,7 @@ import { PAGES } from '../lib/guides';
 export const LOCALES = ['fr', 'en'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'fr';
-const R = (id: string, fr: string, en: string, noindex = false): RouteDef<Locale> => ({ id, paths: { fr: `/fr/${fr}/`, en: `/en/${en}/` }, ...(noindex ? { noindex } : {}) });
+const R = (id: string, fr: string, en: string | null, noindex = false): RouteDef<Locale> => ({ id, paths: { fr: `/fr/${fr}/`, ...(en ? { en: `/en/${en}/` } : {}) }, ...(noindex ? { noindex } : {}) });
 /** Pages de base. Fiches de race, guides et pages outil viennent de `src/content/` (lib/guides.ts). */
 const CORE: RouteDef<Locale>[] = [
   { id: 'home', paths: { fr: '/fr/', en: '/en/' } },
@@ -18,7 +18,7 @@ const CORE: RouteDef<Locale>[] = [
 ];
 export const ROUTES: RouteDef<Locale>[] = [
   CORE[0],
-  ...PAGES.map((p) => R(p.id, p.fr.slug, p.en.slug)),
+  ...PAGES.map((p) => R(p.id, p.fr.slug, p.en?.slug ?? null)),
   ...CORE.slice(1),
 ];
-export const { NOINDEX_PATHS, route, altPaths } = makeRouter(LOCALES, ROUTES);
+export const { NOINDEX_PATHS, route, hasRoute, altPaths } = makeRouter(LOCALES, ROUTES);

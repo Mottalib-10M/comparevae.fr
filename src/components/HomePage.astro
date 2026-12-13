@@ -1,79 +1,108 @@
 ---
 /**
- * Accueil (page pilier, MASTERFACTORY §5) : l'outil « quel vélo pour moi » dans le bandeau, puis les vélos en photo par
- * usage, les quatre questions d'avant l'achat, les règles en quatre chiffres, le tableau de toutes les fiches et le texte
- * de fond replié. Texte dans src/content/accueil.ts.
+ * Accueil (page pilier) : recherche et boutons de budget ou de besoin dans le bandeau, les deux outils forts, les plus
+ * recherchés, les moins chers, le besoin en photo, les duels, les marques, les guides, puis le texte long replié.
+ * Sur téléphone, 4 cartes par section (les suivantes portent « plus-tard »). Texte dans src/content/accueil.ts.
  */
 import PageLayout from '../layouts/PageLayout.astro';
-import MiniSim from './calc/MiniSim';
 import Clamp from './Clamp.astro';
-import CartesVelos from './CartesVelos.astro';
+import VeloCarte from './VeloCarte.astro';
+import DuelCarte from './DuelCarte.astro';
 import { HOME } from '../content/accueil';
+import { label } from '../i18n/nav';
 import { route, type Locale } from '../i18n/routes';
+import { PAGES } from '../lib/guides';
+import { DUELS } from '../lib/duels';
 import { helpers } from '../lib/helpers';
 import { P } from '../lib/engine/params';
-import { VELOS, R } from '../lib/engine';
+import { VELOS, MARQUES, AIDES, R, parMarque, parRecherche, type Velo } from '../lib/engine';
 import { AUTHOR_NAME } from '../data/site-config';
-import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+import { faqSchema, organizationSchema, websiteSchema, webPageSchema } from '../lib/seo';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const x = HOME[lang];
 const H = helpers(lang);
 const path = route('home', lang);
+const fr = lang === 'fr', T = (a: string, b: string) => (fr ? a : b);
 const resume = x.resume(H).replace(/<[^>]+>/g, '');
 const body = x.body(H).replace(/<(\/?)h2>/g, '<$1h3>');
 const faqs = x.faqs(H).map((f) => ({ ...f, q: f.q.replace(/<[^>]+>/g, ''), a: f.a.replace(/<[^>]+>/g, '') }));
 const sources = HOME.sources.map((k) => ({ name: P.sources[k].label[lang], url: P.sources[k].url }));
-const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
-const fr = lang === 'fr';
-const questions = [
-  { id: 'velo-electrique-ou-voiture', t: fr ? 'Rentable face à la voiture ?' : 'Worth it against the car?', d: fr ? 'Votre trajet chiffré avec le barème kilométrique.' : 'Your commute costed with the mileage scale.' },
-  { id: 'prime-velo-electrique', t: fr ? 'Quelle aide chez moi ?' : 'Which grant where I live?', d: fr ? 'L’État n’aide plus depuis 2025 : voici les aides des villes et régions.' : 'No national grant since 2025: here are the cities’ and regions’ grants.' },
-  { id: 'speed-bike', t: fr ? 'Vélo ou cyclomoteur ?' : 'Bicycle or moped?', d: fr ? 'Trois chiffres de la fiche décident de tout.' : 'Three figures on the sheet decide everything.' },
-  { id: 'batterie-velo-electrique', t: fr ? 'Combien de kilomètres ?' : 'How many kilometres?', d: fr ? 'La batterie en Wh, avec la même règle pour tous.' : 'The battery in Wh, one rule for all.' },
-];
-const groupes: Array<[string, string, string[]]> = [
-  [fr ? 'En ville et pour aller au travail' : 'In town and for commuting', 'ville', VELOS.filter((v) => v.categories.some((c) => c === 'ville' || c === 'trekking' || c === 'pliant')).map((v) => v.id)],
-  [fr ? 'Pour porter des enfants ou des courses' : 'For carrying children or shopping', 'cargo', VELOS.filter((v) => v.categories.includes('cargo')).map((v) => v.id)],
-  [fr ? 'Pour les chemins et la montagne' : 'For trails and mountains', 'vtt', VELOS.filter((v) => v.categories.some((c) => c === 'vtt' || c === 'fatbike')).map((v) => v.id)],
-  [fr ? 'Plus vite : le speed bike' : 'Faster: speed pedelecs', 'speed', VELOS.filter((v) => v.categories.includes('speed')).map((v) => v.id)],
+const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
+const tous = route('tous-les-velos', lang);
+const cherches = parRecherche(VELOS).filter((v) => MARQUES[v.marqueId].recherches);
+// Les plus recherchés : au plus deux vélos par marque, pour montrer plusieurs marques.
+const top = cherches.filter((v) => cherches.filter((y) => y.marqueId === v.marqueId).indexOf(v) < 2).slice(0, 8);
+const pasChers = VELOS.slice().sort((a, b) => a.prix - b.prix).slice(0, 4);
+const budgets = [2000, 3000, 4000].map((b) => ({ href: `${tous}?budget=${b}`, t: `${T('Moins de', 'Under')} ${H.eur(b)}` }));
+const besoins: Array<[string, string, (v: Velo) => boolean]> = [
+  ['velo-electrique-ville', T('Aller au travail', 'Getting to work'), (v) => v.categories[0] === 'ville'],
+  ['velo-electrique-femme', T('Cadre bas, facile à enjamber', 'Low step-through frame'), (v) => !!v.photoCadreBas],
+  ['velo-cargo-electrique', T('Porter des enfants', 'Carrying children'), (v) => v.categories[0] === 'cargo'],
+  ['velo-electrique-pliant', T('Prendre le train', 'Taking the train'), (v) => v.categories[0] === 'pliant'],
+  ['vtt-electrique', T('Rouler en montagne', 'Riding in the mountains'), (v) => v.categories[0] === 'vtt'],
+  ['vtc-electrique', T('Se balader', 'Leisure rides'), (v) => v.categories[0] === 'trekking'],
 ];
 const vus = new Set<string>();
-const blocs = groupes.map(([t, k, ids]) => [t, k, ids.filter((id) => (vus.has(id) ? false : (vus.add(id), true)))] as [string, string, string[]]).filter((g) => g[2].length);
+const tuiles = besoins.flatMap(([id, t, f]) => { const c = parRecherche(VELOS.filter(f)), v = c.find((y) => !vus.has(y.id)) ?? c[0]; if (!v) return []; vus.add(v.id); return [{ href: route(id, lang), t, s: label(id, lang), v }]; });
+const marques = Object.keys(MARQUES).filter((m) => parMarque(m).length).sort((a, b) => MARQUES[a].nom.localeCompare(MARQUES[b].nom, 'fr'));
+const guides = ['speed-bike', 'batterie-velo-electrique', 'assurance-velo-electrique', 'velo-electrique-occasion', 'fatbike-electrique', 'debridage-velo-electrique'];
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources} hero={{ h1: x.h1, intro: (typeof x.intro === 'function' ? x.intro(H) : x.intro).replace(/<[^>]+>/g, '') }}>
-  <p slot="outil" data-chrome class="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-white [&_a]:text-white"><a href={route('velo-electrique-ou-voiture', lang)} class="underline">{fr ? 'Vélo ou voiture : combien j’économise →' : 'E-bike or car: how much I save →'}</a><a href={route('vtc-electrique', lang)} class="underline">{fr ? 'Balades et retraite : quel vélo →' : 'Leisure rides and retirement: which bike →'}</a><a href={route('prime-velo-electrique', lang)} class="underline">{fr ? 'Quelle aide chez moi →' : 'Which grant where I live →'}</a></p>
-  <div slot="outil" id="outil" data-outil class="carte-outil scroll-mt-24"><MiniSim client:load kind="choisir" lang={lang} idPrefix="home" /></div>
-  <section class="bande mb-10" aria-labelledby="t-questions">
-    <h2 id="t-questions" class="titre-section text-xl font-bold text-navy-900">{fr ? 'Quatre questions avant d’acheter' : 'Four questions before you buy'}</h2>
-    <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-chrome>
-      {questions.map((o) => (
-        <a href={route(o.id, lang)} class="carte-lien block rounded-md border-l-4 border-bleu bg-white p-4 no-underline">
-          <span class="block font-semibold text-navy-900 underline decoration-bleu decoration-2 underline-offset-2">{o.t}</span>
-          <span class="mt-1 block text-sm text-navy-800">{o.d}</span>
-        </a>
-      ))}
-    </div>
+  <div slot="outil">
+    <form action={tous} class="recherche" role="search">
+      <label class="sr-only" for="q">{T('Chercher un modèle', 'Search a model')}</label>
+      <input id="q" name="q" type="search" list="modeles" placeholder={T('Un modèle ou une marque', 'A model or a brand')} autocomplete="off" />
+      <datalist id="modeles">{VELOS.map((v) => <option value={`${v.marque} ${v.modele}`} />)}</datalist>
+      <button type="submit">{T('Chercher', 'Search')}</button>
+    </form>
+    <p class="puces">{budgets.map((b) => <a href={b.href}>{b.t}</a>)}{['velo-cargo-electrique', 'velo-electrique-pliant', 'vtt-electrique', 'velo-electrique-femme'].map((id) => <a href={route(id, lang)}>{label(id, lang)}</a>)}</p>
+  </div>
+  <section class="grid gap-3 sm:grid-cols-2" aria-label={T('Les deux calculs à faire avant d’acheter', 'Two sums to do before buying')}>
+    <a href={route('prime-velo-electrique', lang)} class="outil-fort"><strong>{T('Quelle aide dans ma ville ?', 'Which grant in my city?')}</strong><span>{T(`${AIDES.length} villes et régions lues une à une, votre montant calculé.`, `${AIDES.length} cities and regions read one by one, your amount worked out.`)}</span></a>
+    <a href={route('velo-electrique-ou-voiture', lang)} class="outil-fort"><strong>{T('Vélo ou voiture : combien j’économise ?', 'E-bike or car: how much do I save?')}</strong><span>{T('Votre trajet chiffré avec le barème kilométrique.', 'Your commute costed with the official mileage scale.')}</span></a>
   </section>
-  {blocs.map(([t, , ids], i) => <div class={i ? 'mt-10' : ''}><CartesVelos ids={ids} lang={lang} titre={t} /></div>)}
+  <section class="mt-10" aria-labelledby="t-top">
+    <h2 id="t-top" class="titre-section text-xl font-bold text-navy-900">{T('Les plus recherchés', 'Most searched')}</h2>
+    <div class="velos mt-4">{top.map((v, i) => <div class:list={['contents', i > 3 && 'plus-tard']}><VeloCarte v={v} lang={lang} eager={i < 2} /></div>)}</div>
+    <p class="mt-3 text-sm text-navy-700">{T('Ordre des recherches Google par marque en France, décembre 2025 à novembre 2026. ', 'Order of Google searches by brand in France, December 2025 to November 2026. ')}<a class="font-semibold text-accent-700 underline" href={tous}>{T(`Voir les ${VELOS.length} vélos`, `See all ${VELOS.length} bikes`)}</a></p>
+  </section>
+  <section class="mt-10" aria-labelledby="t-prix">
+    <h2 id="t-prix" class="titre-section text-xl font-bold text-navy-900">{T('Les moins chers', 'Cheapest')}</h2>
+    <div class="velos mt-4">{pasChers.map((v) => <VeloCarte v={v} lang={lang} />)}</div>
+    <p class="mt-3 text-sm"><a class="font-semibold text-accent-700 underline" href={route('velo-electrique-pas-cher', lang)}>{T('Tous les vélos à petit prix', 'All the lower-priced bikes')}</a></p>
+  </section>
+  <section class="mt-10" aria-labelledby="t-besoin">
+    <h2 id="t-besoin" class="titre-section text-xl font-bold text-navy-900">{T('Selon le besoin', 'By need')}</h2>
+    <div class="tuiles mt-4">{tuiles.map((o) => <a href={o.href} class="tuile"><img src={o.v.photo.fichier.replace('/photos/', '/photos/petit/')} width="480" height={Math.round(480 * o.v.photo.hauteur / o.v.photo.largeur)} alt={o.v.photo.alt[lang]} loading="lazy" decoding="async" /><span>{o.t}<small>{o.s}</small></span></a>)}</div>
+  </section>
+  {DUELS.length > 0 && <section class="mt-10" aria-labelledby="t-duels">
+    <h2 id="t-duels" class="titre-section text-xl font-bold text-navy-900">{T('Duels : lequel des deux ?', 'Head to head: which of the two?')}</h2>
+    <div class="velos mt-4">{DUELS.slice(0, 8).map((d, i) => <div class:list={['contents', i > 3 && 'plus-tard']}><DuelCarte d={d} lang={lang} /></div>)}</div>
+    <p class="mt-3"><a class="bouton" href={route('comparatif-velo-electrique', lang)}>{T('Faire mon propre duel', 'Make my own comparison')}</a></p>
+  </section>}
+  <section class="mt-10" aria-labelledby="t-marques">
+    <h2 id="t-marques" class="titre-section text-xl font-bold text-navy-900">{T('Par marque', 'By brand')}</h2>
+    <p class="puces puces-claires mt-4">{marques.map((m) => { const vs = parMarque(m); return <a href={vs.length === 1 && vs[0].chemin?.[lang] ? vs[0].chemin[lang]! : `${tous}?marque=${m}`}>{MARQUES[m].nom}{vs.length > 1 ? ` (${vs.length})` : ''}</a>; })}</p>
+  </section>
+  <section class="mt-10" aria-labelledby="t-guides">
+    <h2 id="t-guides" class="titre-section text-xl font-bold text-navy-900">{T('Avant d’acheter', 'Before you buy')}</h2>
+    <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">{guides.map((id) => <a href={route(id, lang)} class="carte-lien block rounded-md border-l-4 border-bleu bg-accent-50 p-3"><span class="block font-semibold text-navy-900">{label(id, lang)}</span><span class="mt-1 hidden text-sm text-navy-800 sm:block">{PAGES.find((p) => p.id === id)![lang]!.card}</span></a>)}</div>
+  </section>
   <section class="mt-10" aria-labelledby="t-regles">
-    <h2 id="t-regles" class="titre-section text-xl font-bold text-navy-900">{fr ? 'Ce qui fait un VAE, en quatre chiffres' : 'What makes a legal e-bike, in four figures'}</h2>
-    <dl class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="chiffre"><dt>{fr ? 'Puissance nominale du moteur, au plus' : 'Motor rated power, at most'}</dt><dd>{R.vae.puissance_max_w} W</dd></div>
-      <div class="chiffre"><dt>{fr ? 'Vitesse où l’assistance se coupe' : 'Speed at which assistance stops'}</dt><dd>{R.vae.vitesse_coupure_kmh} km/h</dd></div>
-      <div class="chiffre"><dt>{fr ? 'Forfait mobilités durables, plafond 2026' : 'Mobility allowance, 2026 cap'}</dt><dd>{H.eur(R.fmd.plafond_annuel)}</dd></div>
-      <div class="chiffre"><dt>{fr ? 'Aide de l’État depuis le 14 février 2025' : 'National grant since 14 February 2025'}</dt><dd>{H.eur(0)}</dd></div>
+    <h2 id="t-regles" class="titre-section text-xl font-bold text-navy-900">{T('Ce qui fait un VAE, en quatre chiffres', 'What makes a legal e-bike, in four figures')}</h2>
+    <dl class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div class="chiffre"><dt>{T('Puissance du moteur, au plus', 'Motor rated power, at most')}</dt><dd>{R.vae.puissance_max_w} W</dd></div>
+      <div class="chiffre"><dt>{T('L’assistance se coupe à', 'Assistance stops at')}</dt><dd>{R.vae.vitesse_coupure_kmh} km/h</dd></div>
+      <div class="chiffre"><dt>{T('Forfait mobilités durables, plafond 2026', 'Mobility allowance, 2026 cap')}</dt><dd>{H.eur(R.fmd.plafond_annuel)}</dd></div>
+      <div class="chiffre"><dt>{T('Aide de l’État depuis le 14 février 2025', 'National grant since 14 February 2025')}</dt><dd>{H.eur(0)}</dd></div>
     </dl>
-    <p class="mt-3 text-sm text-navy-700">{fr ? 'Sources : ' : 'Sources: '}<Fragment set:html={H.src('sp_immat', 'Service-Public, immatriculation')} />, <Fragment set:html={H.src('sp_fmd', fr ? 'Service-Public, forfait mobilités durables' : 'Service-Public, mobility allowance')} />, <Fragment set:html={H.src('sp_bonus', fr ? 'Service-Public, fin du bonus vélo' : 'Service-Public, end of the bike bonus')} />.</p>
-  </section>
-  <section class="mt-10" aria-labelledby="t-tableau">
-    <h2 id="t-tableau" class="titre-section text-xl font-bold text-navy-900">{fr ? `Les ${VELOS.length} vélos électriques côte à côte` : `The ${VELOS.length} e-bikes side by side`}</h2>
-    <Fragment set:html={H.tableVelos(VELOS.map((v) => v.id))} />
+    <p class="mt-3 text-sm text-navy-700">{T('Sources : ', 'Sources: ')}<Fragment set:html={H.src('sp_immat', T('Service-Public, immatriculation', 'Service-Public, registration'))} />, <Fragment set:html={H.src('sp_fmd', T('Service-Public, forfait mobilités durables', 'Service-Public, mobility allowance'))} />, <Fragment set:html={H.src('sp_bonus', T('Service-Public, fin du bonus vélo', 'Service-Public, end of the bike bonus'))} />.</p>
   </section>
   <Clamp text={resume} lang={lang} id="clamp-home" sentences={2} class="mt-8" />
-  <p class="mt-3 text-sm text-navy-700">{fr ? 'Site édité par' : 'Site published by'} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{fr ? ', comparateur indépendant : ne vend aucun vélo, aucune commission.' : ', independent comparison: sells no bike, takes no commission.'} · <a href={route('method', lang)} class="underline">{fr ? 'Méthode et sources' : 'Method and sources'}</a></p>
+  <p class="mt-3 text-sm text-navy-700">{T('Site édité par', 'Site published by')} <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>{T(', comparateur indépendant : ne vend aucun vélo, aucune commission.', ', independent comparison: sells no bike, takes no commission.')} · <a href={route('method', lang)} class="underline">{T('Méthode et sources', 'Method and sources')}</a></p>
   <details data-fond class="group mt-8 rounded-xl border border-navy-200 bg-white px-4 py-3">
-    <summary class="cursor-pointer list-none text-base font-semibold text-navy-900 [&::-webkit-details-marker]:hidden">{fr ? 'Le guide complet : choisir, comparer, payer moins ›' : 'The full guide: choosing, comparing, paying less ›'}</summary>
+    <summary class="cursor-pointer list-none text-base font-semibold text-navy-900 [&::-webkit-details-marker]:hidden">{T('Le guide complet : choisir, comparer, payer moins ›', 'The full guide: choosing, comparing, paying less ›')}</summary>
     <div class="prose prose-slate mt-4 max-w-none"><Fragment set:html={body} /></div>
   </details>
 </PageLayout>

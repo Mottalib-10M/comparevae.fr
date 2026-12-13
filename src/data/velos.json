@@ -3,7 +3,8 @@
  "marques": {
   "moustache": {
    "nom": "Moustache",
-   "url": "https://moustachebikes.com/fr-FR"
+   "url": "https://moustachebikes.com/fr-FR",
+   "recherches": 10000
   },
   "specialized": {
    "nom": "Specialized",
@@ -11,7 +12,8 @@
   },
   "cube": {
    "nom": "Cube",
-   "url": "https://www.cube.eu/fr-fr"
+   "url": "https://www.cube.eu/fr-fr",
+   "recherches": 1000
   },
   "uto": {
    "nom": "UTO (ex-Eovolt)",
@@ -23,11 +25,13 @@
   },
   "btwin": {
    "nom": "Btwin (Decathlon)",
-   "url": "https://www.decathlon.fr"
+   "url": "https://www.decathlon.fr",
+   "recherches": 1000
   },
   "o2feel": {
    "nom": "O2feel",
-   "url": "https://www.o2feel.com"
+   "url": "https://www.o2feel.com",
+   "recherches": 1000
   },
   "brompton": {
    "nom": "Brompton",
@@ -35,7 +39,8 @@
   },
   "vanmoof": {
    "nom": "VanMoof",
-   "url": "https://www.vanmoof.com/fr-FR"
+   "url": "https://www.vanmoof.com/fr-FR",
+   "recherches": 1000
   },
   "engwe": {
    "nom": "Engwe",
@@ -94,8 +99,8 @@
     "source": "https://commons.wikimedia.org/wiki/File:Cyclingworld_Europe_2025,_Meerbusch_%28P1045037%29.jpg"
    },
    "note": {
-    "fr": "Moustache est une marque française, installée dans les Vosges, et le Game est son VTT électrique tout suspendu. Le 160 désigne la version à grand débattement, pour les descentes engagées ; la famille commence avec le Game 150, plus sage. Depuis la génération actuelle, la batterie ne sort plus par une découpe du tube diagonal : la marque décrit un cadre « no-cut », batterie retirée par une trappe devant le moteur, ce qui rigidifie le cadre. Son moteur Bosch CX de 120 Nm est le plus coupleux de nos fiches. Le prix de la version d’entrée 160.7 tient avec la batterie de 600 Wh ; la même avec 750 Wh coûte un peu plus cher. Au-delà de 5 000 €, l’essai et le réseau de revendeurs comptent autant que la fiche.",
-    "en": "Moustache is a French brand based in the Vosges, and the Game is its full-suspension electric mountain bike. The 160 is the long-travel version, built for demanding descents; the family starts with the tamer Game 150. In the current generation the battery no longer comes out through a cut in the down tube: the brand describes a “no-cut” frame, with the battery removed through a hatch in front of the motor, which stiffens the frame. The 120 Nm Bosch CX motor is the strongest on our sheets. The entry 160.7 price is for the 600 Wh battery; the same bike with 750 Wh costs a little more. Above €5,000, a test ride and the dealer network matter as much as the sheet."
+    "fr": "Moustache est une marque française, installée dans les Vosges, et le Game est son VTT électrique tout suspendu. Le 160 désigne la version à grand débattement, pour les descentes engagées ; la famille commence avec le Game 150, plus sage. Depuis la génération actuelle, la batterie ne sort plus par une découpe du tube diagonal : la marque décrit un cadre « no-cut », batterie retirée par une trappe devant le moteur, ce qui rigidifie le cadre. Son moteur Bosch CX est annoncé à 120 Nm. Le prix de la version d’entrée 160.7 tient avec la batterie de 600 Wh ; la même avec 750 Wh coûte un peu plus cher. Au-delà de 5 000 €, l’essai et le réseau de revendeurs comptent autant que la fiche.",
+    "en": "Moustache is a French brand based in the Vosges, and the Game is its full-suspension electric mountain bike. The 160 is the long-travel version, built for demanding descents; the family starts with the tamer Game 150. In the current generation the battery no longer comes out through a cut in the down tube: the brand describes a “no-cut” frame, with the battery removed through a hatch in front of the motor, which stiffens the frame. The Bosch CX motor is rated at 120 Nm. The entry 160.7 price is for the 600 Wh battery; the same bike with 750 Wh costs a little more. Above €5,000, a test ride and the dealer network matter as much as the sheet."
    },
    "photoCadreBas": false
   },
@@ -143,8 +148,8 @@
     "source": "https://commons.wikimedia.org/wiki/File:S-Works_Turbo_Levo_4,_VELO_2025,_Berlin_%28P1047023%29.jpg"
    },
    "note": {
-    "fr": "Le Turbo Levo est le VTT électrique tout suspendu de Specialized, et le Levo 4 sa quatrième génération. La version Alloy, à cadre aluminium, ouvre la gamme ; la photo montre la version S-Works en carbone, même géométrie et même moteur, présentée en salon. Specialized développe son propre moteur, annoncé à 105 Nm, et une batterie de 840 Wh, la plus grosse de nos fiches, qu’une batterie d’appoint de 280 Wh peut prolonger. La marque n’annonce pas d’autonomie en kilomètres, seulement en heures de sortie : notre estimation est donc la seule en kilomètres. Le cadre permet de régler la géométrie (angle de direction, hauteur du boîtier, longueur des bases), ce qui en fait un vélo à ajuster selon le terrain plus qu’un vélo de balade.",
-    "en": "The Turbo Levo is Specialized’s full-suspension electric mountain bike, and the Levo 4 its fourth generation. The Alloy version, with an aluminium frame, opens the range; the photo shows the carbon S-Works version, with the same geometry and motor, displayed at a show. Specialized develops its own motor, rated at 105 Nm, and an 840 Wh battery, the largest on our sheets, which a 280 Wh range extender can stretch. The brand quotes range in hours of riding, not kilometres, so our estimate is the only figure in kilometres. The frame lets you adjust geometry (head angle, bottom bracket height, chainstay length), which makes it a bike to tune to the terrain rather than a leisure bike. Like every bike on this site within 250 W and 25 km/h, it needs no registration in France."
+    "fr": "Le Turbo Levo est le VTT électrique tout suspendu de Specialized, et le Levo 4 sa quatrième génération. La version Alloy, à cadre aluminium, ouvre la gamme ; la photo montre la version S-Works en carbone, même géométrie et même moteur, présentée en salon. Specialized développe son propre moteur, annoncé à 105 Nm, et une grosse batterie de 840 Wh, qu’une batterie d’appoint de 280 Wh peut prolonger. La marque n’annonce pas d’autonomie en kilomètres, seulement en heures de sortie : notre estimation est donc la seule en kilomètres. Le cadre permet de régler la géométrie (angle de direction, hauteur du boîtier, longueur des bases), ce qui en fait un vélo à ajuster selon le terrain plus qu’un vélo de balade.",
+    "en": "The Turbo Levo is Specialized’s full-suspension electric mountain bike, and the Levo 4 its fourth generation. The Alloy version, with an aluminium frame, opens the range; the photo shows the carbon S-Works version, with the same geometry and motor, displayed at a show. Specialized develops its own motor, rated at 105 Nm, and a large 840 Wh battery, which a 280 Wh range extender can stretch. The brand quotes range in hours of riding, not kilometres, so our estimate is the only figure in kilometres. The frame lets you adjust geometry (head angle, bottom bracket height, chainstay length), which makes it a bike to tune to the terrain rather than a leisure bike. Like every bike on this site within 250 W and 25 km/h, it needs no registration in France."
    },
    "photoCadreBas": false
   },
@@ -192,8 +197,8 @@
     "source": "https://commons.wikimedia.org/wiki/File:Cube_AMS_Hybrid_One44_C68X,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170854%29.jpg"
    },
    "note": {
-    "fr": "Le Cube AMS Hybrid ONE44 appartient à la famille des VTT électriques légers : moteur Bosch SX de 60 Nm au lieu des 85 à 120 Nm d’un e-VTT classique, batterie de 400 Wh fixée dans le cadre, et 18,1 kg annoncés par la marque, le poids le plus bas de nos fiches. L’idée est d’avoir un vélo qui se pilote presque comme un VTT sans moteur, quitte à garder moins de réserve : avec notre règle, 400 Wh donnent nettement moins de kilomètres qu’un Levo ou un Game. Cube propose une batterie d’appoint de 250 Wh pour les longues sorties. La photo, prise en 2024, montre une version haut de gamme C:68X de la même plateforme ONE44 ; la version d’entrée C:62 garde le même cadre en carbone et le même moteur.",
-    "en": "The Cube AMS Hybrid ONE44 belongs to the light e-MTB family: a 60 Nm Bosch SX motor instead of the 85 to 120 Nm of a classic e-MTB, a 400 Wh battery fixed in the frame, and 18.1 kg claimed by the brand, the lowest weight on our sheets. The idea is a bike that rides almost like an unpowered mountain bike, at the cost of less reserve: under our rule, 400 Wh gives clearly fewer kilometres than a Levo or a Game. Cube offers a 250 Wh range extender for long rides. The photo, taken in 2024, shows a high-end C:68X version of the same ONE44 platform; the entry C:62 version keeps the same carbon frame and motor. Within 250 W and 25 km/h, it is a bicycle in French law, with no registration."
+    "fr": "Le Cube AMS Hybrid ONE44 appartient à la famille des VTT électriques légers : moteur Bosch SX de 60 Nm au lieu des 85 à 120 Nm d’un e-VTT classique, batterie de 400 Wh fixée dans le cadre, et 18,1 kg annoncés par la marque. L’idée est d’avoir un vélo qui se pilote presque comme un VTT sans moteur, quitte à garder moins de réserve : avec notre règle, 400 Wh donnent nettement moins de kilomètres qu’un Levo ou un Game. Cube propose une batterie d’appoint de 250 Wh pour les longues sorties. La photo, prise en 2024, montre une version haut de gamme C:68X de la même plateforme ONE44 ; la version d’entrée C:62 garde le même cadre en carbone et le même moteur.",
+    "en": "The Cube AMS Hybrid ONE44 belongs to the light e-MTB family: a 60 Nm Bosch SX motor instead of the 85 to 120 Nm of a classic e-MTB, a 400 Wh battery fixed in the frame, and 18.1 kg claimed by the brand. The idea is a bike that rides almost like an unpowered mountain bike, at the cost of less reserve: under our rule, 400 Wh gives clearly fewer kilometres than a Levo or a Game. Cube offers a 250 Wh range extender for long rides. The photo, taken in 2024, shows a high-end C:68X version of the same ONE44 platform; the entry C:62 version keeps the same carbon frame and motor. Within 250 W and 25 km/h, it is a bicycle in French law, with no registration."
    },
    "photoCadreBas": false
   },
@@ -306,8 +311,8 @@
     "source": "https://commons.wikimedia.org/wiki/File:Eovolt_Afternoon_Pro,_Cycling_World_Europe_2025,_Meerbusch_%28P1045297%29.jpg"
    },
    "note": {
-    "fr": "L’UTO PRO20 est l’ancien Eovolt Afternoon Pro : la marque française de vélos pliants Eovolt s’appelle désormais UTO, et son ancien site renvoie vers le nouveau. La photo montre le vélo sous son ancien nom, en salon en 2025. C’est un pliant à roues de 20 pouces, avec un moteur Bafang dans le moyeu à deux vitesses de 40 Nm et une batterie de 352,8 Wh. La marque annonce « jusqu’à 70 km » et 21 kg batterie comprise : un poids qui se porte sur quelques marches, pas sur cinq étages. La version vendue au prix relevé est une édition limitée gris satiné, annoncée à 200 exemplaires ; la disponibilité peut donc changer vite. Pour un trajet qui combine train et vélo, c’est le seul pliant de nos fiches.",
-    "en": "The UTO PRO20 is the former Eovolt Afternoon Pro: the French folding-bike brand Eovolt is now called UTO, and its old website redirects to the new one. The photo shows the bike under its old name, at a show in 2025. It is a folder with 20-inch wheels, a 40 Nm two-speed Bafang hub motor and a 352.8 Wh battery. The brand quotes “up to 70 km” and 21 kg including the battery: a weight you can carry up a few steps, not five floors. The version sold at the recorded price is a limited satin-grey edition announced at 200 units, so availability may change quickly. For a commute that combines train and bike, it is the only folder on our sheets."
+    "fr": "L’UTO PRO20 est l’ancien Eovolt Afternoon Pro : la marque française de vélos pliants Eovolt s’appelle désormais UTO, et son ancien site renvoie vers le nouveau. La photo montre le vélo sous son ancien nom, en salon en 2025. C’est un pliant à roues de 20 pouces, avec un moteur Bafang dans le moyeu à deux vitesses de 40 Nm et une batterie de 352,8 Wh. La marque annonce « jusqu’à 70 km » et 21 kg batterie comprise : un poids qui se porte sur quelques marches, pas sur cinq étages. La version vendue au prix relevé est une édition limitée gris satiné, annoncée à 200 exemplaires ; la disponibilité peut donc changer vite. Plié, il convient à un trajet qui combine train et vélo, sous réserve de ses cotes.",
+    "en": "The UTO PRO20 is the former Eovolt Afternoon Pro: the French folding-bike brand Eovolt is now called UTO, and its old website redirects to the new one. The photo shows the bike under its old name, at a show in 2025. It is a folder with 20-inch wheels, a 40 Nm two-speed Bafang hub motor and a 352.8 Wh battery. The brand quotes “up to 70 km” and 21 kg including the battery: a weight you can carry up a few steps, not five floors. The version sold at the recorded price is a limited satin-grey edition announced at 200 units, so availability may change quickly. Folded, it suits a commute that combines train and bike, subject to its dimensions."
    },
    "carte": {
     "fr": "Pliant à petites roues de 20 pouces, pour adulte.",
@@ -370,8 +375,8 @@
     "source": "https://commons.wikimedia.org/wiki/File:GSD_S10_at_Eurobike_2025.png"
    },
    "note": {
-    "fr": "Le Tern GSD est un vélo cargo rallongé, ou longtail, compact : à peine plus long qu’un vélo ordinaire, il porte deux enfants ou de grosses sacoches à l’arrière. La version S10 de la photo appartient à la troisième génération, au cadre redessiné et plus rigide d’après Tern, avec un ABS Bosch, rare sur un vélo. Son moteur Bosch Cargo Line de 85 Nm est réglé pour les démarrages chargés. La batterie de 545 Wh peut être doublée pour atteindre 1 090 Wh, et la marque annonce alors 90 à 196 km. À 37,32 kg à vide, c’est le vélo le plus lourd de nos fiches. Le prix public de 6 850 € était remisé sur la boutique de la marque le jour de notre lecture ; la version P10, moins équipée, commence à 5 800 €.",
-    "en": "The Tern GSD is a compact longtail cargo bike: barely longer than an ordinary bike, it carries two children or big panniers at the back. The S10 version in the photo belongs to the third generation, with a frame Tern describes as redesigned and stiffer, and Bosch ABS, rare on a bicycle. Its 85 Nm Bosch Cargo Line motor is tuned for loaded starts. The 545 Wh battery can be doubled to 1,090 Wh, for which the brand quotes 90 to 196 km. At 37.32 kg empty, it is the heaviest bike on our sheets. The €6,850 list price was discounted on the brand’s own shop on the day we read it; the less equipped P10 version starts at €5,800."
+    "fr": "Le Tern GSD est un vélo cargo rallongé, ou longtail, compact : à peine plus long qu’un vélo ordinaire, il porte deux enfants ou de grosses sacoches à l’arrière. La version S10 de la photo appartient à la troisième génération, au cadre redessiné et plus rigide d’après Tern, avec un ABS Bosch, rare sur un vélo. Son moteur Bosch Cargo Line de 85 Nm est réglé pour les démarrages chargés. La batterie de 545 Wh peut être doublée pour atteindre 1 090 Wh, et la marque annonce alors 90 à 196 km. Il pèse 37,32 kg à vide. Le prix public de 6 850 € était remisé sur la boutique de la marque le jour de notre lecture ; la version P10, moins équipée, commence à 5 800 €.",
+    "en": "The Tern GSD is a compact longtail cargo bike: barely longer than an ordinary bike, it carries two children or big panniers at the back. The S10 version in the photo belongs to the third generation, with a frame Tern describes as redesigned and stiffer, and Bosch ABS, rare on a bicycle. Its 85 Nm Bosch Cargo Line motor is tuned for loaded starts. The 545 Wh battery can be doubled to 1,090 Wh, for which the brand quotes 90 to 196 km. It weighs 37.32 kg empty. The €6,850 list price was discounted on the brand’s own shop on the day we read it; the less equipped P10 version starts at €5,800."
    },
    "photoCadreBas": false
   },
@@ -423,8 +428,8 @@
     "source": "https://commons.wikimedia.org/wiki/File:VELO_2025,_Berlin_%28P1047029%29.jpg"
    },
    "note": {
-    "fr": "Le LD 920 E et le LD 940 E Connect sont le même vélo de ville électrique de Btwin, la marque de vélos de Decathlon, en deux cadres : haut et incliné pour le premier, bas pour le second, photographié ici. Leur moteur Owuru, placé au pédalier, change de rapport tout seul : pas de manette de vitesses, on pédale et le vélo s’adapte. La batterie de 694 Wh, intégrée au cadre, est la plus grosse des vélos de ville de nos fiches à moins de 3 000 €, et Decathlon annonce de 80 à 130 km. Le LD 920 E coûte 2 499,99 € et pèse 26 kg ; le LD 940 E Connect, 300 € de plus, ajoute une application et un antivol électronique. Le réseau de magasins Decathlon facilite l’essai et l’entretien.",
-    "en": "The LD 920 E and the LD 940 E Connect are the same electric city bike from Btwin, Decathlon’s bicycle brand, in two frames: a high sloping frame for the first, a step-through for the second, shown here. Their Owuru motor, at the pedals, changes gear by itself: there is no gear lever, you pedal and the bike adapts. The 694 Wh battery, built into the frame, is the largest of the city bikes on our sheets under €3,000, and Decathlon quotes 80 to 130 km. The LD 920 E costs €2,499.99 and weighs 26 kg; the LD 940 E Connect, €300 more, adds an app and an electronic lock. Decathlon’s network of stores makes test rides and servicing easy to find across France."
+    "fr": "Le LD 920 E et le LD 940 E Connect sont le même vélo de ville électrique de Btwin, la marque de vélos de Decathlon, en deux cadres : haut et incliné pour le premier, bas pour le second, photographié ici. Leur moteur Owuru, placé au pédalier, change de rapport tout seul : pas de manette de vitesses, on pédale et le vélo s’adapte. La batterie de 694 Wh, intégrée au cadre, est grosse pour un vélo de ville à moins de 3 000 €, et Decathlon annonce de 80 à 130 km. Le LD 920 E coûte 2 499,99 € et pèse 26 kg ; le LD 940 E Connect, 300 € de plus, ajoute une application et un antivol électronique. Le réseau de magasins Decathlon facilite l’essai et l’entretien.",
+    "en": "The LD 920 E and the LD 940 E Connect are the same electric city bike from Btwin, Decathlon’s bicycle brand, in two frames: a high sloping frame for the first, a step-through for the second, shown here. Their Owuru motor, at the pedals, changes gear by itself: there is no gear lever, you pedal and the bike adapts. The 694 Wh battery, built into the frame, is large for a city bike under €3,000, and Decathlon quotes 80 to 130 km. The LD 920 E costs €2,499.99 and weighs 26 kg; the LD 940 E Connect, €300 more, adds an app and an electronic lock. Decathlon’s network of stores makes test rides and servicing easy to find across France."
    },
    "carte": {
     "fr": "Photo : le LD 940 E Connect, à cadre bas.",
@@ -484,8 +489,8 @@
     "source": "https://commons.wikimedia.org/wiki/File:BTWin_cargo_pedelec,_Cycling_World_Europe_2025,_Meerbusch_%28P1045119%29.jpg"
    },
    "note": {
-    "fr": "Le F900E est le vélo cargo biporteur de Decathlon : une caisse à l’avant, avec banquette et ceintures pour les enfants, et une capote contre la pluie dans la version famille photographiée. Le moteur Brose S Mag de 90 Nm, au pédalier, est le plus puissant des cargos de nos fiches avec ceux de Tern. Decathlon annonce de 40 à 80 km avec la batterie de 630 Wh, selon le mode et la charge. Il pèse 66 kg : c’est un vélo qui se gare au rez-de-chaussée, pas qui se monte dans un escalier. La version sans capote, dite Box, coûte moins cher. Pour une famille qui veut remplacer une seconde voiture, c’est le cargo le plus facile à essayer en magasin.",
-    "en": "The F900E is Decathlon’s front-box cargo bike: a box at the front, with a bench and belts for children, and a rain canopy in the family version shown. The 90 Nm Brose S Mag mid motor is the strongest of the cargo bikes on our sheets alongside Tern’s. Decathlon quotes 40 to 80 km from the 630 Wh battery, depending on mode and load. It weighs 66 kg: this bike is parked on the ground floor, not carried up stairs. The version without a canopy, called Box, costs less. For a family replacing a second car, it is the cargo bike that is easiest to try in a store anywhere in France. Its low frame also makes stopping and starting with children on board much easier."
+    "fr": "Le F900E est le vélo cargo biporteur de Decathlon : une caisse à l’avant, avec banquette et ceintures pour les enfants, et une capote contre la pluie dans la version famille photographiée. Le moteur Brose S Mag, au pédalier, est annoncé à 90 Nm, de quoi démarrer chargé. Decathlon annonce de 40 à 80 km avec la batterie de 630 Wh, selon le mode et la charge. Il pèse 66 kg : c’est un vélo qui se gare au rez-de-chaussée, pas qui se monte dans un escalier. La version sans capote, dite Box, coûte moins cher. Pour une famille qui veut remplacer une seconde voiture, c’est le cargo le plus facile à essayer en magasin.",
+    "en": "The F900E is Decathlon’s front-box cargo bike: a box at the front, with a bench and belts for children, and a rain canopy in the family version shown. The Brose S Mag mid motor is rated at 90 Nm, enough to pull away loaded. Decathlon quotes 40 to 80 km from the 630 Wh battery, depending on mode and load. It weighs 66 kg: this bike is parked on the ground floor, not carried up stairs. The version without a canopy, called Box, costs less. For a family replacing a second car, it is the cargo bike that is easiest to try in a store anywhere in France. Its low frame also makes stopping and starting with children on board much easier."
    },
    "carte": {
     "fr": "Biporteur : caisse avant pour deux enfants.",

@@ -1,0 +1,17 @@
+---
+/** Carte d'un duel : les deux photos côte à côte, les noms, les prix. En anglais (duels écrits en français seulement),
+ *  la carte ouvre l'outil avec les deux vélos choisis. */
+import { velo } from '../lib/engine';
+import { formatMoney } from '../lib/format';
+import { route, type Locale } from '../i18n/routes';
+import type { DuelEcrit } from '../lib/duels';
+interface Props { d: DuelEcrit; lang: Locale }
+const { d, lang } = Astro.props;
+const vs = d.velos.map(velo);
+const href = lang === 'fr' ? route(d.id, 'fr') : `${route('comparatif-velo-electrique', lang)}?a=${d.velos[0]}&b=${d.velos[1]}`;
+---
+<a href={href} class="velo">
+  <span class="duo">{vs.map((v) => <img src={v.photo.fichier.replace('/photos/', '/photos/petit/')} width="480" height={Math.round(480 * v.photo.hauteur / v.photo.largeur)} alt={v.photo.alt[lang]} loading="lazy" decoding="async" />)}</span>
+  <h3 class="velo-nom">{d.noms[0]} {lang === 'fr' ? 'ou' : 'or'} {d.noms[1]}</h3>
+  <span class="velo-chiffres">{vs.map((v) => <span>{formatMoney(v.prix, 0, lang)}</span>)}</span>
+</a>
