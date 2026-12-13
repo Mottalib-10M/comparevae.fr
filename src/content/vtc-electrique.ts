@@ -4,7 +4,7 @@ import type { Velo } from '../lib/engine';
 const balade = (v: Velo) => (v.categories.includes('trekking') || v.categories.includes('ville')) && !v.categories.includes('speed') && !v.categories.includes('cargo');
 const S = () => stats(balade);
 export default defineGuide({
-  id: 'vtc-electrique', group: 'sport', order: 3, mini: 'balade', tool: 'mini', outil: { cadre: 2 },
+  id: 'vtc-electrique', group: 'usage', order: 9, mini: 'balade', tool: 'mini', outil: { cadre: 2 },
   related: ['velo-electrique-femme', 'batterie-velo-electrique', 'velo-electrique-ou-voiture'],
   sources: ['sp_immat', 'edf_bleu', 'dgec_carburants'],
   fr: {

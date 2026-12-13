@@ -1,6 +1,6 @@
 import { defineGuide } from '../lib/guide-types';
 export default defineGuide({
-  id: 'draisienne-electrique', group: 'sport', order: 3, lienOutil: { id: 'speed-bike', q: 'gaz=1', fr: 'Vérifier la catégorie d’un engin', en: 'Check a machine’s legal category' },
+  id: 'draisienne-electrique', group: 'regles', order: 9, lienOutil: { id: 'speed-bike', q: 'gaz=1', fr: 'Vérifier la catégorie d’un engin', en: 'Check a machine’s legal category' },
   related: ['fatbike-electrique', 'speed-bike', 'assurance-velo-electrique'],
   sources: ['sp_edpm', 'sp_immat', 'dgccrf_debridage'],
   fr: {

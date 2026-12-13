@@ -4,7 +4,7 @@
  */
 import type { Velo } from './engine/velos';
 export type Lang = 'fr' | 'en';
-export type Group = 'catalogue' | 'usage' | 'sport' | 'marque' | 'modele' | 'duel' | 'regles';
+export type Group = 'catalogue' | 'usage' | 'marque' | 'modele' | 'duel' | 'regles';
 export type Tool = 'mini';
 export interface FAQ { q: string; a: string }
 

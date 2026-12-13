@@ -55,7 +55,7 @@ const guides = ['prime-velo-electrique', 'batterie-velo-electrique', 'assurance-
       <select id="q" class="champ-liste"><option value="">{T('Choisir un vélo', 'Choose a bike')}</option>{[...VELOS].sort((a, b) => nomVelo(a).localeCompare(nomVelo(b), 'fr')).map((v) => <option value={lienVelo(v, lang)}>{nomVelo(v)}</option>)}</select>
       <button type="submit">{T('Ouvrir', 'Open')}</button>
     </form>
-    <p class="puces">{budgets.map((b) => <a data-lien-outil href={b.href}>{b.t}</a>)}{['velo-cargo-electrique', 'velo-electrique-pliant', 'vtt-electrique', 'velo-electrique-femme'].map((id) => <a href={route(id, lang)}>{label(id, lang)}</a>)}<a href={route('prime-velo-electrique', lang)}>{T('Mon aide à l’achat', 'My purchase grant')}</a><a href={route('comparatif-velo-electrique', lang)}>{T('Comparer deux vélos', 'Compare two bikes')}</a></p>
+    <p class="puces" data-resultat>{budgets.map((b) => <a data-lien-outil href={b.href}>{b.t}</a>)}{['velo-cargo-electrique', 'velo-electrique-pliant', 'vtt-electrique', 'velo-electrique-femme'].map((id) => <a href={route(id, lang)}>{label(id, lang)}</a>)}<a href={route('prime-velo-electrique', lang)}>{T('Mon aide à l’achat', 'My purchase grant')}</a><a href={route('comparatif-velo-electrique', lang)}>{T('Comparer deux vélos', 'Compare two bikes')}</a></p>
   </div>
   <section class="mt-10" aria-labelledby="t-top">
     <div class="rang-titre"><h2 id="t-top" class="titre-section text-xl font-bold text-navy-900">{T('Vélo électrique : les plus recherchés', 'E-bikes in France: most searched')}</h2><a href={tous}>{T(`Les ${VELOS.length} vélos`, `All ${VELOS.length} bikes`)}</a></div>

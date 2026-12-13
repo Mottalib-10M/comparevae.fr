@@ -2,7 +2,7 @@ import { defineGuide } from '../lib/guide-types';
 import { ids, stats, nom } from './_cat';
 const S = () => stats('vtt');
 export default defineGuide({
-  id: 'vtt-electrique', group: 'sport', order: 1,
+  id: 'vtt-electrique', group: 'usage', order: 7,
   velos: ids('vtt'),
   related: ['fatbike-electrique', 'batterie-velo-electrique', 'comparatif-velo-electrique'],
   sources: ['sp_immat', 'dgccrf_vae'],

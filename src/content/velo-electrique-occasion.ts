@@ -2,7 +2,7 @@ import { defineGuide } from '../lib/guide-types';
 import { AIDES, autonomie } from '../lib/engine';
 const avecOccasion = () => AIDES.filter((a) => a.regles.occasion);
 export default defineGuide({
-  id: 'velo-electrique-occasion', group: 'sport', order: 4, lienOutil: { id: 'batterie-velo-electrique', q: 'sante=80', fr: 'Calculer l’autonomie qui reste', en: 'Work out the range that remains' },
+  id: 'velo-electrique-occasion', group: 'catalogue', order: 10, lienOutil: { id: 'batterie-velo-electrique', q: 'sante=80', fr: 'Calculer l’autonomie qui reste', en: 'Work out the range that remains' },
   related: ['batterie-velo-electrique', 'prime-velo-electrique', 'debridage-velo-electrique'],
   sources: ['sp_immat', 'idfm_aide', 'aide_bordeaux', 'aide_toulouse', 'dgccrf_vae'],
   fr: {

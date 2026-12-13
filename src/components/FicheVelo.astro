@@ -35,6 +35,7 @@ const calculs: Array<[string, string]> = w === null ? [] : [
     <figcaption>{v.carte && <span class="block text-sm font-medium text-navy-900">{v.carte[lang]}</span>}{T('Photo : ', 'Photo: ')}<a href={v.photo.source} rel="nofollow noopener" target="_blank">{v.photo.auteur}</a>, <a href={v.photo.licenceUrl} rel="nofollow noopener" target="_blank">{v.photo.licence}</a>{T(', redimensionnée.', ', resized.')}</figcaption>
   </figure>
   <div data-resultat>
+    <div class="mb-4"><AutreVelo v={v} lang={lang} /></div>
     <p class="fiche-prix"><strong>{eur(v.prix)}</strong> <span>{v.tarif ? T(`en offre, tarif normal ${eur(v.tarif)}`, `on offer, normal price ${eur(v.tarif)}`) : v.vendeur ? T(`chez ${v.vendeur}, revendeur`, `at ${v.vendeur}, a dealer`) : T('prix public', 'list price')}{v.prixMax && v.prixMax > v.prix ? T(`, jusqu’à ${eur(v.prixMax)} selon la version`, `, up to ${eur(v.prixMax)} depending on version`) : ''}</span></p>
     <dl class="trois">{[
       [T('Autonomie estimée', 'Estimated range'), est === null ? NPF : `≈ ${n(est)} km`],
@@ -45,7 +46,6 @@ const calculs: Array<[string, string]> = w === null ? [] : [
       [T('Cadre bas', 'Step-through'), v.cadreBas ? T('oui', 'yes') : T('non', 'no')],
     ].map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
     {v.avant?.[lang] && <p class="verdict">{T('À savoir : ', 'Good to know: ')}{v.avant[lang]}{v.categories[0] === 'pliant' ? T(` Train, bagage gratuit en TGV INOUI : ${trainPlie(v, 'fr')}.`, ` Train, free luggage on TGV INOUI: ${trainPlie(v, 'en')}.`) : ''}</p>}
-    <div class="mt-4"><AutreVelo v={v} lang={lang} /></div>
   </div>
 </section>
 <div class="mt-8 grid gap-8 md:grid-cols-2">

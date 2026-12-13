@@ -1,7 +1,7 @@
 import { defineGuide } from '../lib/guide-types';
 import { ids } from './_cat';
 export default defineGuide({
-  id: 'fatbike-electrique', group: 'sport', order: 2, velos: ids('fatbike'), lienOutil: { id: 'speed-bike', q: 'w=1000', fr: 'Vérifier la catégorie d’un fatbike', en: 'Check a fat bike’s legal category' },
+  id: 'fatbike-electrique', group: 'usage', order: 8, velos: ids('fatbike'), lienOutil: { id: 'speed-bike', q: 'w=1000', fr: 'Vérifier la catégorie d’un fatbike', en: 'Check a fat bike’s legal category' },
   related: ['draisienne-electrique', 'debridage-velo-electrique', 'vtt-electrique'],
   sources: ['sp_immat', 'sp_assurance', 'dgccrf_debridage', 'dgccrf_vae'],
   fr: {
