@@ -3,7 +3,8 @@
  *  technique, les versions et les résultats déjà calculés. Aucun simulateur : le duel à deux vélos a sa propre page. */
 import { velo, VELOS, luSur, R, autonomie, autoVelo, avecWh, prixParWh, coutRecharge, type Velo, type VeloWh } from '../lib/engine';
 import { formatMoney, formatNumber, displayDate } from '../lib/format';
-import { fortsFaibles, trainPlie, kg, lignes, type as typeVelo } from '../lib/duel';
+import AutreVelo from './AutreVelo.astro';
+import { fortsFaibles, trainPlie, annonce, NP, kg, lignes, type as typeVelo } from '../lib/duel';
 import { route } from '../i18n/routes';
 import { LANG_TAGS } from '../data/site-config';
 interface Props { id: string; lang: 'fr' | 'en' }
@@ -12,6 +13,7 @@ const v: Velo = velo(id), w = v.wh === null ? null : (v as VeloWh);
 const fr = lang === 'fr', T = (a: string, b: string) => (fr ? a : b);
 const n = (x: number, d = 0) => formatNumber(x, d, lang), eur = (x: number, d = 0) => formatMoney(x, d, lang);
 const est = autoVelo(v), nom = `${v.marque} ${v.modele}`;
+const NPF = T('non publiée', 'not published');
 const ff = fortsFaibles(v, VELOS, lang);
 const usage = typeVelo(v, lang).toLowerCase();
 const recharges = (km: number) => Math.max(1, Math.floor(est! / (km * 2)));
@@ -34,16 +36,16 @@ const calculs: Array<[string, string]> = w === null ? [] : [
   </figure>
   <div data-resultat>
     <p class="fiche-prix"><strong>{eur(v.prix)}</strong> <span>{v.tarif ? T(`en offre, tarif normal ${eur(v.tarif)}`, `on offer, normal price ${eur(v.tarif)}`) : v.vendeur ? T(`chez ${v.vendeur}, revendeur`, `at ${v.vendeur}, a dealer`) : T('prix public', 'list price')}{v.prixMax && v.prixMax > v.prix ? T(`, jusqu’à ${eur(v.prixMax)} selon la version`, `, up to ${eur(v.prixMax)} depending on version`) : ''}</span></p>
-    <dl class="trois">
-      <div><dt>{T('Autonomie estimée', 'Estimated range')}</dt><dd>{est === null ? T('n.c.', 'n/a') : `≈ ${n(est)} km`}</dd></div>
-      <div><dt>{T('Poids', 'Weight')}</dt><dd>{kg(v, lang) ?? T('n.c.', 'n/a')}</dd></div>
-      <div><dt>{T('Batterie', 'Battery')}</dt><dd>{v.wh === null ? T('n.c.', 'n/a') : `${n(v.wh)} Wh`}</dd></div>
-    </dl>
-    {ff.forts.length > 0 && <><h2 class="forts">{T('Points forts', 'Strengths')}</h2><ul class="forts">{ff.forts.map((x) => <li>{x}</li>)}</ul></>}
-    {ff.faibles.length > 0 && <><h2 class="faibles">{T('Points faibles', 'Weaknesses')}</h2><ul class="faibles">{ff.faibles.map((x) => <li>{x}</li>)}</ul></>}
+    <dl class="trois">{[
+      [T('Autonomie estimée', 'Estimated range'), est === null ? NPF : `≈ ${n(est)} km`],
+      [T('Annoncée', 'Quoted'), annonce(v, lang) ?? NPF],
+      [T('Batterie', 'Battery'), v.wh === null ? NPF : `${n(v.wh)} Wh`],
+      [T('Poids', 'Weight'), kg(v, lang) ?? NP(lang)],
+      [T('Couple', 'Torque'), v.moteur.coupleNm ? `${n(v.moteur.coupleNm)} Nm` : NP(lang)],
+      [T('Cadre bas', 'Step-through'), v.cadreBas ? T('oui', 'yes') : T('non', 'no')],
+    ].map(([k, x]) => <div><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
     {v.avant?.[lang] && <p class="verdict">{T('À savoir : ', 'Good to know: ')}{v.avant[lang]}{v.categories[0] === 'pliant' ? T(` Train, bagage gratuit en TGV INOUI : ${trainPlie(v, 'fr')}.`, ` Train, free luggage on TGV INOUI: ${trainPlie(v, 'en')}.`) : ''}</p>}
-    {ff.n >= 5 && <p class="text-sm text-navy-700">{ff.forts.length + ff.faibles.length > 0 ? T(`Rang parmi les ${ff.n} vélos « ${usage} » du catalogue, sur les chiffres publiés.`, `Rank among the ${ff.n} “${usage}” bikes in the catalogue, on published figures.`) : T(`Ni devant ni derrière les ${ff.n} vélos « ${usage} » du catalogue sur les chiffres publiés.`, `Neither ahead of nor behind the ${ff.n} “${usage}” bikes in the catalogue on published figures.`)}</p>}
-    <a data-lien-outil class="bouton" href={`${route('comparatif-velo-electrique', lang)}?a=${v.id}`}>{T('Le comparer à un autre vélo', 'Compare it with another bike')}</a>
+    <div class="mt-4"><AutreVelo v={v} lang={lang} /></div>
   </div>
 </section>
 <div class="mt-8 grid gap-8 md:grid-cols-2">
@@ -55,6 +57,14 @@ const calculs: Array<[string, string]> = w === null ? [] : [
   <section aria-labelledby="t-calculs">
     <h2 id="t-calculs" class="titre-section text-xl font-bold text-navy-900">{T('À l’usage : déjà calculé', 'In use: already worked out')}</h2>
     {calculs.length > 0 ? <table class="lignes" data-pas-de-fiches><tbody>{calculs.map(([k, x]) => <tr><th scope="row">{k}</th><td>{x}</td></tr>)}</tbody></table> : <p class="mt-3 text-navy-800">{T(`${v.marque} ne publie pas la capacité de la batterie du ${v.modele} : nous n’estimons donc ni son autonomie ni le coût d’une recharge.`, `${v.marque} does not publish the battery capacity of the ${v.modele}, so we estimate neither its range nor the cost of a charge.`)}</p>}
-    <p class="mt-2 text-sm text-navy-700">{T('Même règle pour tous les vélos, expliquée dans la ', 'One rule for every bike, explained in the ')}<a class="underline" href={route('method', lang)}>{T('méthode', 'method')}</a>{T(`. Électricité au Tarif Bleu : ${n(R.electricite.prix_kwh, 4)} € le kWh.`, `. Electricity at the Tarif Bleu: €${n(R.electricite.prix_kwh, 4)} per kWh.`)}</p>
+    <p class="mt-2 text-sm text-navy-700">{T('Calculs : ', 'How we work it out: ')}<a class="underline" href={route('method', lang)}>{T('méthode', 'method')}</a>{T(`, Tarif Bleu à ${n(R.electricite.prix_kwh, 4)} € le kWh.`, `, Tarif Bleu at €${n(R.electricite.prix_kwh, 4)} per kWh.`)}</p>
   </section>
 </div>
+{ff.n >= 5 && <section class="mt-8" aria-labelledby="t-forces">
+  <h2 id="t-forces" class="titre-section text-xl font-bold text-navy-900">{T(`${v.modele} : forces et faiblesses`, `${v.modele}: strengths and weaknesses`)}</h2>
+  <div class="mt-3 grid gap-4 sm:grid-cols-2">
+    <div class="cadre-forts"><h3>{T('Points forts', 'Strengths')}</h3><ul class="forts">{ff.forts.length ? ff.forts.map((x) => <li>{x}</li>) : <li>{T('Aucun chiffre dans le premier tiers.', 'In the top third on no figure.')}</li>}</ul></div>
+    <div class="cadre-faibles"><h3>{T('Points faibles', 'Weaknesses')}</h3><ul class="faibles">{ff.faibles.length ? ff.faibles.map((x) => <li>{x}</li>) : <li>{T('Aucun chiffre dans le dernier tiers.', 'In the bottom third on no figure.')}</li>}</ul></div>
+  </div>
+  <p class="mt-2 text-sm text-navy-700">{T(`Rang parmi les ${ff.n} vélos « ${usage} ».`, `Rank among the ${ff.n} “${usage}” bikes.`)}</p>
+</section>}

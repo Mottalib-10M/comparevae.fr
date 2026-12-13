@@ -1,0 +1,15 @@
+---
+/** Choisir un second vélo parmi les plus proches (rien de choisi : l'outil en propose un) : ouvre l'outil « faire son propre duel » avec les deux (formulaire GET, sans JavaScript). */
+import { VELOS, nomVelo, type Velo } from '../lib/engine';
+import { proches } from '../lib/duel';
+import { route, type Locale } from '../i18n/routes';
+interface Props { v: Velo; lang: Locale; sauf?: string }
+const { v, lang, sauf } = Astro.props;
+const T = (a: string, b: string) => (lang === 'fr' ? a : b);
+const autres = proches(v, VELOS.filter((x) => x.id !== sauf), 8); // les plus proches ; l'outil propose tous les autres
+---
+<form action={route('comparatif-velo-electrique', lang)} class="autre filtres">
+  <input type="hidden" name="a" value={v.id} />
+  <label>{T(`Comparer le ${nomVelo(v)} à`, `Compare the ${nomVelo(v)} with`)}<select name="b" class="champ-liste"><option value="">{T('Un vélo proche', 'A similar bike')}</option>{autres.map((x) => <option value={x.id}>{nomVelo(x)}</option>)}</select></label>
+  <button type="submit" class="bouton">{T('Comparer', 'Compare')}</button>
+</form>

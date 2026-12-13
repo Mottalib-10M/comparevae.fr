@@ -37,10 +37,10 @@ export function lignes(v: Velo, l: L): Array<[string, string]> {
     [T(l, 'Catégorie légale', 'Legal category'), v.vitesseKmh > 25 ? T(l, 'cyclomoteur, 45 km/h', 'moped, 45 km/h') : T(l, 'vélo (VAE), 25 km/h', 'bicycle, 25 km/h')],
   ];
 }
-/** Lignes du tableau d'un duel : [libellé, valeur de a, valeur de b]. */
-export function tableau(a: Velo, b: Velo, l: L): Array<[string, string, string]> {
-  const la = new Map(lignes(a, l)), lb = new Map(lignes(b, l));
-  return [...new Set([...la.keys(), ...lb.keys()])].map((k) => [k, la.get(k) ?? '–', lb.get(k) ?? '–']);
+/** Lignes du tableau d'un duel : libellé, puis la valeur de chaque vélo (deux ou trois). */
+export function tableau(vs: Velo[], l: L): Array<[string, string[]]> {
+  const ls = vs.map((v) => new Map(lignes(v, l)));
+  return [...new Set(ls.flatMap((m) => [...m.keys()]))].map((k) => [k, ls.map((m) => m.get(k) ?? '–')]);
 }
 
 type Crit = { id: 'prix' | 'autonomie' | 'poids' | 'couple'; v: (x: Velo) => number | null; petit: boolean; /** Écart relatif sous lequel on ne tranche pas. */ min: number };
@@ -51,35 +51,36 @@ const CRIT: Crit[] = [
   { id: 'couple', v: (x) => x.moteur.coupleNm, petit: false, min: 0.15 },
 ];
 export interface Point { id: Crit['id']; titre: string; gagnant: Velo | null; detail: string }
-/** Les quatre critères du duel : qui est devant et de combien ; `gagnant` null = à égalité ou valeur non publiée. */
-export function points(a: Velo, b: Velo, l: L): Point[] {
+/** Les quatre critères du duel : qui est devant le suivant et de combien ; `gagnant` null = écart trop faible ou valeur non publiée. */
+export function points(vs: Velo[], l: L): Point[] {
   const titres = { prix: T(l, 'Moins cher', 'Cheaper'), autonomie: T(l, 'Va plus loin', 'Goes further'), poids: T(l, 'Plus léger', 'Lighter'), couple: T(l, 'Plus fort en côte', 'Stronger uphill') };
   const f = { prix: (n: number) => eur(n, l), autonomie: (n: number) => `${num(n, l)} km`, poids: (n: number) => `${num(n, l, 1)} kg`, couple: (n: number) => `${num(n, l)} Nm` };
   return CRIT.map((c) => {
-    const x = c.v(a), y = c.v(b), titre = titres[c.id];
-    if (x === null || y === null) return { id: c.id, titre, gagnant: null, detail: T(l, `non publié pour ${x === null ? nomVelo(a) : nomVelo(b)}`, `not published for ${x === null ? nomVelo(a) : nomVelo(b)}`) };
-    if (Math.abs(x - y) / Math.max(x, y) < c.min) return { id: c.id, titre, gagnant: null, detail: T(l, f[c.id](x) === f[c.id](y) ? `à égalité, ${f[c.id](x)}` : `presque pareil, ${f[c.id](x)} et ${f[c.id](y)}`, f[c.id](x) === f[c.id](y) ? `level, ${f[c.id](x)}` : `nearly the same, ${f[c.id](x)} and ${f[c.id](y)}`) };
-    const g = (x < y) === c.petit ? a : b, [w, p] = g === a ? [x, y] : [y, x];
-    return { id: c.id, titre, gagnant: g, detail: T(l, `${f[c.id](w)} contre ${f[c.id](p)}`, `${f[c.id](w)} against ${f[c.id](p)}`) + (c.id === 'prix' && (a.tarif || b.tarif) ? T(l, ', au tarif normal', ', at normal list price') : '') };
+    const titre = titres[c.id], muet = vs.find((v) => c.v(v) === null);
+    if (muet) return { id: c.id, titre, gagnant: null, detail: T(l, `non publié pour ${nomVelo(muet)}`, `not published for ${nomVelo(muet)}`) };
+    const [g, ...reste] = [...vs].sort((x, y) => (c.petit ? 1 : -1) * (c.v(x)! - c.v(y)!)), w = c.v(g)!, p = c.v(reste[0])!;
+    const autres = (mot: string) => reste.map((v) => f[c.id](c.v(v)!)).join(` ${mot} `);
+    if (Math.abs(w - p) / Math.max(w, p) < c.min) return { id: c.id, titre, gagnant: null, detail: f[c.id](w) === f[c.id](p) ? T(l, `à égalité, ${f[c.id](w)}`, `level, ${f[c.id](w)}`) : T(l, `presque pareil, ${f[c.id](w)} et ${f[c.id](p)}`, `nearly the same, ${f[c.id](w)} and ${f[c.id](p)}`) };
+    return { id: c.id, titre, gagnant: g, detail: T(l, `${f[c.id](w)} contre ${autres('et')}`, `${f[c.id](w)} against ${autres('and')}`) + (c.id === 'prix' && vs.some((v) => v.tarif) ? T(l, ', au tarif normal', ', at normal list price') : '') };
   });
 }
-/** Verdict en une phrase : le nombre de critères gagnés, jamais une note. */
-export function verdict(a: Velo, b: Velo, l: L): string {
-  const ps = points(a, b, l), de = (v: Velo) => ps.filter((p) => p.gagnant === v);
+/** Verdict en une phrase : les critères gagnés par chaque vélo, jamais une note. */
+export function verdict(vs: Velo[], l: L): string {
+  const ps = points(vs, l), de = (v: Velo) => ps.filter((p) => p.gagnant === v), dp = l === 'fr' ? ' :' : ':';
   const liste = (v: Velo) => de(v).map((p) => p.titre.toLowerCase()).join(', ');
-  const [x, y] = de(a).length >= de(b).length ? [a, b] : [b, a];
-  if (!de(x).length) return T(l, 'Presque pareils sur les quatre critères : choisissez à l’essai.', 'None of the four points separates them: decide on a test ride.');
-  if (!de(y).length) return T(l, `${nomVelo(x)} passe devant partout où les chiffres tranchent : ${liste(x)}.`, `${nomVelo(x)} leads wherever the figures decide: ${liste(x)}.`);
-  return T(l, `${nomVelo(x)} : ${liste(x)}. ${nomVelo(y)} : ${liste(y)}.`, `${nomVelo(x)}: ${liste(x)}. ${nomVelo(y)}: ${liste(y)}.`);
+  const g = vs.filter((v) => de(v).length).sort((x, y) => de(y).length - de(x).length);
+  if (!g.length) return T(l, 'Presque pareils sur les quatre critères : choisissez à l’essai.', 'None of the four points separates them: decide on a test ride.');
+  if (g.length === 1) return T(l, `${nomVelo(g[0])} passe devant partout où les chiffres tranchent : ${liste(g[0])}.`, `${nomVelo(g[0])} leads wherever the figures decide: ${liste(g[0])}.`);
+  return g.map((v) => `${nomVelo(v)}${dp} ${liste(v)}.`).join(' ');
 }
 /** Un conseil demande un écart net (CRIT.min) et un niveau qui le rend vrai : 23 kg ne se montent pas à l'étage, 60 km ne
  *  dispensent pas de recharger souvent, 45 Nm ne suffisent pas en côte chargé. */
 const NIVEAU: Record<Crit['id'], (x: number) => boolean> = { prix: () => true, autonomie: (x) => x >= 80, poids: (x) => x <= 20, couple: (x) => x >= 65 };
 const POUR: Record<Crit['id'], [string, string]> = { prix: ['le prix d’achat passe en premier', 'the purchase price comes first'], autonomie: ['vous voulez recharger moins souvent', 'you want to charge less often'], poids: ['vous devez le porter ou le monter chez vous', 'you have to lift or carry it'], couple: ['il y a des côtes ou une charge sur votre trajet', 'there are hills or a load on your route'] };
 /** « Pour qui » : chaque vélo avec les besoins que servent ses points forts. */
-export function pourQui(a: Velo, b: Velo, l: L): Array<[Velo, string]> {
-  const ps = points(a, b, l), i = l === 'en' ? 1 : 0;
-  return [a, b].map((v) => {
+export function pourQui(vs: Velo[], l: L): Array<[Velo, string]> {
+  const ps = points(vs, l), i = l === 'en' ? 1 : 0;
+  return vs.map((v) => {
     const r = ps.filter((p) => p.gagnant === v && NIVEAU[p.id](CRIT.find((c) => c.id === p.id)!.v(v)!)).map((p) => POUR[p.id][i]);
     return [v, r.length ? `${T(l, 'si', 'if')} ${r.length > 1 ? `${r.slice(0, -1).join(', ')} ${T(l, 'et', 'and')} ${r[r.length - 1]}` : r[0]}` : T(l, 'aucun de ces quatre chiffres ne suffit à le conseiller ; l’essai, le service et l’équipement décident', 'none of these four figures is enough to recommend it; a test ride, service and equipment decide')];
   });

@@ -445,6 +445,10 @@
     {
      "q": "Faut-il assurer un VanMoof S6 ?",
      "a": "L’assurance n’est pas obligatoire pour un vélo à assistance électrique, d’après Service-Public, mais un vélo de plus de 3 000 € est une cible de vol. L’alarme et la localisation intégrées aident à le retrouver ; une assurance vol reste à comparer avec la garantie de la marque."
+    },
+    {
+     "q": "VanMoof S6 ou S6 Open : lequel choisir ?",
+     "a": "Le S6 a un cadre droit, le S6 Open un cadre bas qui se monte sans lever la jambe. Le prix, le moteur et la batterie sont les mêmes d’après la marque. Prenez l’Open si vous portez un siège enfant à l’arrière ou roulez en manteau long ; le S6 convient mieux aux grands gabarits, à essayer."
     }
    ]
   },
@@ -492,6 +496,10 @@
     {
      "q": "Quelle autonomie avec 360 Wh ?",
      "a": "Engwe annonce 100 km, une valeur maximale. Avec notre règle commune, une batterie de 360 Wh donne une estimation bien plus courte en usage mixte, suffisante pour un trajet quotidien en ville, plus juste pour de longues balades. L’outil ci-dessus la convertit en jours de trajet."
+    },
+    {
+     "q": "Que vérifier à la livraison d’un Engwe N1 Pro ?",
+     "a": "Ouvrez le carton devant le livreur et photographiez le cadre : le carbone supporte mal un choc de transport, et une fissure ne se répare pas comme une rayure. Serrez ensuite le guidon et les pédales au couple indiqué, gonflez les pneus, puis faites contrôler les freins par un atelier avant le premier trajet."
     }
    ]
   },
@@ -586,6 +594,10 @@
     {
      "q": "Le LD 920 E ou le LD 940 E est-il lourd ?",
      "a": "Decathlon annonce 26 kg pour le LD 920 E et 26,5 kg pour le LD 940 E Connect, en taille L et batterie comprise. C’est lourd pour un vélo de ville, à cause de la grosse batterie et du moteur automatique. Si le vélo doit monter un étage chaque jour, essayez de le porter en magasin."
+    },
+    {
+     "q": "LD 920 E ou LD 940 E Connect : lequel acheter ?",
+     "a": "Prenez le LD 920 E si un cadre haut vous convient : moteur et batterie sont identiques, et vous gardez 300 €. Le LD 940 E Connect se justifie pour son cadre bas, plus facile à enjamber avec un siège enfant ou un manteau, et pour son antivol électronique commandé par l’application."
     }
    ]
   },
@@ -714,6 +726,10 @@
     {
      "q": "Peut-on faire 100 km avec le CGO600 Pro ?",
      "a": "Seulement dans des conditions idéales : plat, sans vent, aide au minimum. Avec une assistance moyenne, notre règle donne à ses 360 Wh à peu près la moitié de ce chiffre. La batterie se retire, ce qui permet de la recharger au bureau."
+    },
+    {
+     "q": "Quelle taille de CGO600 Pro commander sans l’essayer ?",
+     "a": "Tenways propose trois tailles ; la M vise les cyclistes de 1,65 à 1,80 m. Entre deux tailles, la plus petite rend le vélo plus maniable en ville, la plus grande soulage le dos sur un long trajet. Mesurez votre entrejambe pieds nus et comparez-la au tableau de géométrie de la marque avant de payer."
     }
    ]
   }
