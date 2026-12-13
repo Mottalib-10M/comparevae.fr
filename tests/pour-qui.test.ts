@@ -20,6 +20,11 @@ it('à trois vélos, le premier doit devancer nettement le deuxième', () => {
   expect(p.find((x) => x.id === 'autonomie')!.gagnant?.id).toBe('tenways-cargo-one');
   expect(p.find((x) => x.id === 'poids')!.detail).toContain(' et ');
 });
+it('duels écrits : une phrase à la main par vélo, jamais deux fois la même, sans phrase de repli', () => {
+  const t = PAGES.filter((x) => x.group === 'duel').flatMap((p) => p.raisons!);
+  expect(t.length).toBe(PAGES.filter((x) => x.group === 'duel').length * 2); expect(new Set(t).size).toBe(t.length);
+  for (const x of t) { expect(x.length, x).toBeGreaterThan(60); expect(x).not.toMatch(/prix d’achat passe en premier|essayez-le|aucun chiffre/); }
+});
 it('duels écrits : chaque vélo a une raison, et « s’il » est élidé', () => {
   for (const p of PAGES.filter((x) => x.group === 'duel')) for (const [v, t] of pourQui(p.velos!.map(velo), 'fr', p.raisons)) { expect(t, `${p.id} ${v.id}`).not.toContain('aucun de ces'); expect(t).not.toContain('si il'); }
 });

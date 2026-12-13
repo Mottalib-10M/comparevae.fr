@@ -68,8 +68,8 @@ export interface PageDef {
   visible?: (h: Helpers) => string;
   /** Duel : noms courts des deux vélos, pour les cartes et les liens. */
   noms?: [string, string];
-  /** Duel : pour qui, quand aucun chiffre ne départage nettement (équipement, réseau, entretien). */
-  raisons?: [string | null, string | null];
+  /** Duel écrit : pour qui est chaque vélo, une phrase écrite à la main par vélo. */
+  raisons?: [string, string];
   related: string[];
   sources: string[];
   fr: PageText;
