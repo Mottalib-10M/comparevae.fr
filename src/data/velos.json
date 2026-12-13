@@ -881,7 +881,10 @@
   {
    "id": "trek-verve-plus",
    "n": 14,
-   "chemin": null,
+   "chemin": {
+    "fr": "/fr/trek-verve-plus-3-lowstep/",
+    "en": null
+   },
    "marque": "Trek",
    "marqueId": "trek",
    "modele": "Verve+ 3 Lowstep",
@@ -920,12 +923,18 @@
     "source": "https://commons.wikimedia.org/wiki/File:Trek_Verve_e-bike.jpg"
    },
    "photoCadreBas": true,
-   "vendeur": "Matériel-vélo"
+   "vendeur": "Matériel-vélo",
+   "note": {
+    "fr": "Le Verve+ est le vélo de ville confortable de Trek, et le Lowstep sa version à cadre bas, celle de la photo. La troisième génération reçoit un moteur Bosch Performance Line de 75 Nm, une batterie de 545 Wh intégrée au tube et amovible, et neuf vitesses Shimano CUES. Ce qui le distingue d’un vélo urbain ordinaire, c’est le confort : fourche de 60 mm de débattement, tige de selle suspendue et pneus de 2,4 pouces résistants à la crevaison. Garde-boue, éclairage, béquille et porte-bagages de 25 kg sont montés d’origine. Il pèse 26,59 kg en taille M : un vélo de plain-pied. Le prix de 3 459 € est celui d’un revendeur français, Matériel-vélo, parce que Trek n’affichait pas de prix lisible le jour de notre passage ; le même magasin vend une version de 800 Wh, plus chère. Plusieurs tailles étaient épuisées : demandez la disponibilité avant de vous déplacer."
+   }
   },
   {
    "id": "cowboy-cross",
    "n": 15,
-   "chemin": null,
+   "chemin": {
+    "fr": "/fr/cowboy-cross/",
+    "en": null
+   },
    "marque": "Cowboy",
    "marqueId": "cowboy",
    "modele": "Cross",
@@ -970,12 +979,18 @@
    "cadreBasPrix": {
     "fr": "Cross ST, même prix",
     "en": "Cross ST, same price"
+   },
+   "note": {
+    "fr": "Le Cross est le modèle confortable de Cowboy, marque belge connue pour ses vélos de ville très dépouillés. Il en garde l’esprit, pas de vitesses, une courroie en carbone et une application qui verrouille et localise le vélo, mais ajoute ce qui manquait aux autres : une fourche et une tige de selle suspendues, des pneus de 60 mm et un porte-bagages intégré. La batterie de 540 Wh, amovible, pèse 3,3 kg et se recharge en un peu moins de quatre heures d’après la marque, qui annonce 60 à 120 km. Le moteur de 45 Nm est logé dans la roue arrière ; il convient aux villes peu pentues. À 27,9 kg, le Cross est lourd, et l’absence de petit développement se paie en côte avec une charge. Il va aux cyclistes de 1,65 à 1,95 m, et sa variante Cross ST, à cadre bas, est au même prix."
    }
   },
   {
    "id": "urban-arrow-family",
    "n": 16,
-   "chemin": null,
+   "chemin": {
+    "fr": "/fr/urban-arrow-family/",
+    "en": null
+   },
    "marque": "Urban Arrow",
    "marqueId": "urban-arrow",
    "modele": "Family",
@@ -1015,12 +1030,18 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Urban_Arrow,_Cyclingworld_Europe_2025,_Meerbusch_%28P1045016%29.jpg"
    },
-   "photoCadreBas": true
+   "photoCadreBas": true,
+   "note": {
+    "fr": "Le Family est le biporteur qui a rendu la caisse avant courante devant les écoles, et Urban Arrow le vend depuis plus de dix ans en le retouchant par petites étapes. La caisse est en mousse EPP, un matériau de casque, avec des ceintures à trois points ; la marque y place jusqu’à trois enfants, à partir de trois mois. Le vélo mesure 2,74 m de long et 70 cm de large pour 50 kg à vide, ce qui en fait l’un des biporteurs les moins lourds de notre catalogue. La version d’entrée à 4 999 € reçoit un moteur Bosch de 50 Nm, doux et suffisant sur le plat, juste en côte. Urban Arrow annonce 50 km sans publier la capacité de la batterie : nous n’estimons donc pas d’autonomie. Le poids total autorisé est de 250 kg. Avant tout achat, mesurez la porte du garage et le rayon de braquage dont vous disposez."
+   }
   },
   {
    "id": "tenways-cgo600-pro",
    "n": 17,
-   "chemin": null,
+   "chemin": {
+    "fr": "/fr/tenways-cgo600-pro/",
+    "en": null
+   },
    "marque": "Tenways",
    "marqueId": "tenways",
    "modele": "CGO600 Pro",
@@ -1059,12 +1080,18 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.fr",
     "source": "https://commons.wikimedia.org/wiki/File:Tenways_CGO600_Pro_Avocado_Green.jpg"
+   },
+   "note": {
+    "fr": "Le CGO600 Pro est le vélo qui a fait connaître Tenways : un cadre fin en aluminium, une seule vitesse, une courroie Gates et un moteur arrière discret. À 16 kg sans accessoires, il est le plus léger des vélos de notre catalogue, et il reste agréable moteur coupé. La marque ne cache pas sa limite : elle écrit que le Pro « convient pour le plat », et renvoie vers le CGO600 Plus, au même prix mais à huit vitesses, pour les pentes modérées. La batterie de 360 Wh est petite et amovible ; Tenways annonce jusqu’à 100 km, une valeur maximale que notre règle commune ramène plus bas. Garde-boue, béquille et porte-bagages font monter le poids à 18 kg ; la marque les offre par moments. Le vélo s’achète surtout en ligne, avec deux ans de garantie. Trois tailles existent, pour des cyclistes à partir de 1,65 m environ en taille M."
    }
   },
   {
    "id": "heybike-helio-f",
    "n": 18,
-   "chemin": null,
+   "chemin": {
+    "fr": "/fr/heybike-helio-f-pliant/",
+    "en": null
+   },
    "marque": "Heybike",
    "marqueId": "heybike",
    "modele": "Helio F",
@@ -1079,7 +1106,7 @@
    "moteur": {
     "nom": "Moteur dans le moyeu arrière, 250 W",
     "position": "roue_ar",
-    "coupleNm": null
+    "coupleNm": 40
    },
    "wh": 360,
    "whMax": null,
@@ -1112,6 +1139,9 @@
    "plie": {
     "fr": "90 × 52 × 66 cm",
     "en": "90 × 52 × 66 cm"
+   },
+   "note": {
+    "fr": "Le Helio F est un vélo électrique pliant à roues de 20 pouces, vendu par Heybike sur sa boutique européenne. Il se plie en X : on déverrouille, on replie, et une fermeture magnétique tient l’ensemble, qui mesure alors 90 × 52 × 66 cm. La marque annonce 18 kg, trois de moins que l’UTO PRO20 et un peu moins qu’un Brompton Electric G Line, pour un prix bien inférieur. L’équipement est correct : huit vitesses Shimano Altus, freins à disque hydrauliques Tektro, capteur de couple et pneus Schwalbe de 2 pouces. La batterie de 360 Wh se retire pour la charge ; les 80 à 120 km annoncés supposent une assistance faible. Ce prix a sa contrepartie : une marque jeune, peu de magasins et une revente incertaine. La photo montre la série décorée par un artiste, au même tarif que l’édition vintage. Plié, il dépasse de deux centimètres la largeur admise en bagage par la SNCF."
    }
   },
   {

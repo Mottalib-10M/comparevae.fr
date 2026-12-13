@@ -26,7 +26,7 @@ export interface Velo {
   prixUrl?: string;
   /** Revendeur français où prix et fiche ont été lus, quand la marque n'affiche pas de prix lisible ; sinon la marque. */
   vendeur?: string;
-  note?: { fr: string; en: string };
+  note?: { fr: string; /** Absent : fiche en français seulement. */ en?: string };
   /** Précision affichée sous la photo (version photographiée, format). */
   carte?: { fr: string; en: string };
   /** La photo montre un cadre bas (page cadre bas : seules ces photos y sont montrées). */

@@ -37,7 +37,7 @@ export function fiche(id: string, order: number): PageDef {
     id, group: 'modele', order, velos: [id],
     related: f.related, sources: ['sp_immat'],
     fr: { slug: v.chemin.fr.split('/')[2], nav: nom(v), card: `${h0(v, true)}`, title: f.fr.title, description: f.fr.description, h1: f.fr.h1, intro: f.fr.intro, resume: () => v.note!.fr, faqs: () => f.fr.faqs, body: (h) => corps(h, v, true) },
-    en: !f.en || !v.chemin.en ? null : { slug: v.chemin.en.split('/')[2], nav: nom(v), card: `${h0(v, false)}`, title: f.en.title, description: f.en.description, h1: f.en.h1, intro: f.en.intro, resume: () => v.note!.en, faqs: () => f.en!.faqs, body: (h) => corps(h, v, false) },
+    en: !f.en || !v.chemin.en ? null : { slug: v.chemin.en.split('/')[2], nav: nom(v), card: `${h0(v, false)}`, title: f.en.title, description: f.en.description, h1: f.en.h1, intro: f.en.intro, resume: () => v.note!.en!, faqs: () => f.en!.faqs, body: (h) => corps(h, v, false) },
   });
 }
 /** Ligne de carte : type, batterie, prix (texte court, sans chiffre inventé). */

@@ -609,5 +609,140 @@
     }
    ]
   }
+ },
+ "trek-verve-plus": {
+  "related": [
+   "duel-ld920-verve",
+   "velo-electrique-ville",
+   "velo-electrique-femme"
+  ],
+  "fr": {
+   "title": "Trek Verve+ 3 Lowstep : prix, batterie et poids en 2026",
+   "description": "Trek Verve+ 3 Lowstep, vélo électrique de ville à cadre bas : prix relevé en France, moteur Bosch de 75 Nm, batterie de 545 Wh, poids et autonomie recalculée.",
+   "h1": "Trek Verve+ 3 Lowstep : la fiche",
+   "intro": "Le vélo de ville confortable de Trek : cadre bas, moteur Bosch, suspension devant et sous la selle.",
+   "faqs": [
+    {
+     "q": "Quel est le prix du Trek Verve+ 3 Lowstep ?",
+     "a": "Le revendeur français Matériel-vélo l’affichait à 3 459 € avec la batterie de 545 Wh le 13 décembre 2026. Nous citons un revendeur parce que la page de Trek que nous avons lue ne donnait pas de prix. Les magasins Trek peuvent pratiquer un autre tarif : demandez un devis, antivol et montage compris."
+    },
+    {
+     "q": "Le Verve+ 3 est-il confortable sur les pavés ?",
+     "a": "Oui, c’est son point fort : fourche à 60 mm de débattement, tige de selle suspendue et pneus larges de 2,4 pouces. La position est droite. Cette douceur a un coût, le poids, 26,59 kg en taille M, qui se sent dès qu’il faut soulever le vélo."
+    },
+    {
+     "q": "Quelle différence entre les batteries de 545 et 800 Wh ?",
+     "a": "La même règle de calcul donne près de moitié plus de distance à la grosse batterie, pour quelques centaines d’euros et un peu de poids en plus. Pour un trajet de travail de moins de 15 km aller, celle de 545 Wh suffit plusieurs jours ; pour de longues balades, la seconde se justifie."
+    }
+   ]
+  }
+ },
+ "cowboy-cross": {
+  "related": [
+   "duel-vanmoof-cowboy",
+   "velo-electrique-ville",
+   "assurance-velo-electrique"
+  ],
+  "fr": {
+   "title": "Cowboy Cross : prix, autonomie et poids du vélo connecté",
+   "description": "Cowboy Cross, vélo électrique connecté à suspensions : prix en France, batterie amovible de 540 Wh, autonomie recalculée, poids de 27,9 kg et points faibles.",
+   "h1": "Cowboy Cross : la fiche du vélo électrique",
+   "intro": "Le Cowboy qui accepte les rues abîmées : suspensions, pneus larges, porte-bagages et batterie amovible.",
+   "faqs": [
+    {
+     "q": "Le Cowboy Cross a-t-il des vitesses ?",
+     "a": "Non. Une courroie relie directement le pédalier à la roue, et le moteur adapte son aide à la pente et au vent. C’est simple et presque sans entretien. En contrepartie, si la batterie est vide ou la côte raide, aucun petit développement ne vient soulager les jambes."
+    },
+    {
+     "q": "Où faire entretenir un Cowboy en France ?",
+     "a": "La marque propose des essais et une carte de magasins sur son site français. Vérifiez celui qui couvre votre ville avant de commander, parce qu’un vélociste ordinaire ne dispose ni des pièces ni du diagnostic de l’électronique."
+    },
+    {
+     "q": "Quelle différence entre le Cross et le Cruiser de Cowboy ?",
+     "a": "Le Cruiser est plus léger, 19,3 kg d’après la marque, et moins cher, à partir de 3 299 € ; il annonce 40 à 90 km. Le Cross ajoute les suspensions, les pneus épais, une batterie plus grosse et le porte-bagages. Le premier convient aux rues lisses, le second aux pavés et aux chemins."
+    }
+   ]
+  }
+ },
+ "urban-arrow-family": {
+  "related": [
+   "duel-f900e-family",
+   "velo-cargo-electrique",
+   "prime-velo-electrique"
+  ],
+  "fr": {
+   "title": "Urban Arrow Family : prix, poids et places du biporteur",
+   "description": "Urban Arrow Family, vélo cargo électrique biporteur : prix public en France, 50 kg à vide, trois enfants dans la caisse, moteur Bosch de 50 Nm, dimensions lues.",
+   "h1": "Urban Arrow Family : la fiche du biporteur",
+   "intro": "Le biporteur familial le plus connu : caisse avant en mousse, trois enfants au plus, 50 kg à vide.",
+   "faqs": [
+    {
+     "q": "Combien coûte un Urban Arrow Family en France ?",
+     "a": "La marque affichait 4 999 € TTC sur son site français le 13 décembre 2026, pour la version d’entrée. Ajoutez la tente de pluie, presque indispensable en hiver, et éventuellement une seconde banquette. Les versions FamilyNext, à moteur plus fort, coûtent davantage. Plusieurs villes versent une aide propre au cargo."
+    },
+    {
+     "q": "Quelle est l’autonomie de l’Urban Arrow Family ?",
+     "a": "Urban Arrow annonce environ 50 km, sans dire avec quelle batterie ni quelle charge. Comme la marque ne publie pas les wattheures de cette version, nous n’appliquons pas notre règle commune. Avec deux enfants et des côtes, comptez nettement moins et demandez la capacité exacte au revendeur."
+    },
+    {
+     "q": "Quelle place faut-il pour garer un Urban Arrow ?",
+     "a": "Le vélo mesure 274 cm de long, 70 cm de large et 110 cm de haut. Prévoyez un emplacement d’environ trois mètres et une porte d’au moins 80 cm, plus l’espace pour tourner : un biporteur braque moins court qu’un vélo classique."
+    }
+   ]
+  }
+ },
+ "tenways-cgo600-pro": {
+  "related": [
+   "duel-cgo600-n1",
+   "velo-electrique-pas-cher",
+   "velo-electrique-ville"
+  ],
+  "fr": {
+   "title": "Tenways CGO600 Pro : prix, poids et autonomie réelle 2026",
+   "description": "Tenways CGO600 Pro, vélo électrique léger à courroie : prix en France, 16 kg, batterie amovible de 360 Wh, autonomie recalculée et limites dans les côtes.",
+   "h1": "Tenways CGO600 Pro : la fiche",
+   "intro": "Un vélo de ville fin et léger, à courroie et vitesse unique, fait pour les rues plates.",
+   "faqs": [
+    {
+     "q": "Le Tenways CGO600 Pro pèse-t-il vraiment 16 kg ?",
+     "a": "C’est le poids net donné par la marque, batterie comprise mais sans garde-boue, béquille ni porte-bagages, avec une tolérance de 3 à 5 %. Équipé pour la pluie et le travail, il approche 18 kg. Cela reste une dizaine de kilos de moins qu’un vélo de ville à moteur central."
+    },
+    {
+     "q": "CGO600 Pro ou CGO600 Plus : lequel prendre ?",
+     "a": "Le Pro a une vitesse et une courroie : rien à régler, idéal sur le plat. Le Plus a huit vitesses, une chaîne et un moteur de 50 Nm au lieu de 40, pour des pentes modérées, avec deux kilos de plus. Les deux étaient au même prix le jour de notre lecture."
+    },
+    {
+     "q": "Peut-on faire 100 km avec le CGO600 Pro ?",
+     "a": "Seulement dans des conditions idéales : plat, sans vent, aide au minimum. Avec une assistance moyenne, notre règle donne à ses 360 Wh à peu près la moitié de ce chiffre. La batterie se retire, ce qui permet de la recharger au bureau."
+    }
+   ]
+  }
+ },
+ "heybike-helio-f": {
+  "related": [
+   "velo-electrique-pliant",
+   "duel-brompton-uto",
+   "velo-electrique-pas-cher"
+  ],
+  "fr": {
+   "title": "Heybike Helio F : prix, poids et taille plié du vélo pliant",
+   "description": "Heybike Helio F, vélo électrique pliant de 18 kg : prix en France, dimensions une fois plié, batterie amovible de 360 Wh, autonomie recalculée, train et coffre.",
+   "h1": "Heybike Helio F : la fiche du vélo pliant",
+   "intro": "Un pliant électrique de 18 kg à petit prix, qui se replie en X et tient par un aimant.",
+   "faqs": [
+    {
+     "q": "Le Heybike Helio F passe-t-il en bagage dans le train ?",
+     "a": "De justesse, non : plié, il mesure 90 × 52 × 66 cm d’après la marque, alors que SNCF Connect limite le vélo plié gratuit à 90 × 130 × 50 cm. Deux centimètres de trop en largeur ne seront pas toujours relevés, mais rien ne vous le garantit. Les règles des TER changent selon la région."
+    },
+    {
+     "q": "Le Helio F est-il un vélo autorisé sur route en France ?",
+     "a": "D’après sa fiche, oui : moteur de 250 W, assistance coupée à 25 km/h, capteur de couple qui ne déclenche l’aide qu’en pédalant. Ce sont les limites d’un vélo à assistance électrique selon Service-Public. Demandez le certificat de conformité à la norme EN 15194, exigé pour la plupart des aides."
+    },
+    {
+     "q": "Où essayer un Heybike en France ?",
+     "a": "La marque dit avoir des points de vente en Europe, dont la France, et publie leur liste sur son site. Vérifiez qu’un exemplaire du Helio F s’y trouve avant de vous déplacer. Sans essai, gardez l’emballage pendant le délai de rétractation de quatorze jours prévu pour un achat à distance."
+    }
+   ]
+  }
  }
 }
